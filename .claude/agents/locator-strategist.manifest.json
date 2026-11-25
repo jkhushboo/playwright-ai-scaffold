@@ -1,0 +1,12 @@
+{
+  "generatedBy": "npm run ai:sync",
+  "agent": "locator-strategist",
+  "source": ".github/agents/locator-strategist.agent.md",
+  "sourceHash": "a66813c61199170a",
+  "skillsLoaded": [
+    "locator-naming-convention",
+    "locator-source-strategy"
+  ],
+  "patternIds": [],
+  "promptVersion": "1c4f68f92aef"
+}

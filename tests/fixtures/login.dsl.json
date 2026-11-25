@@ -1,0 +1,57 @@
+{
+  "_comment": "Frozen fixture for tests/meta/generator-regression.spec.ts - do not 'improve' this file without also updating login.spec.golden.txt and explaining why in the commit. Validates against governance/dsl-schema.json.",
+  "testCaseId": "TC-001",
+  "name": "valid credentials reach the authenticated app shell",
+  "tag": "@generated",
+  "pageObject": "LoginPage",
+  "source": {
+    "file": "tests/fixtures/demo/inbox/TC-001-login.md"
+  },
+  "steps": [
+    {
+      "kind": "goto",
+      "sourceStep": 1
+    },
+    {
+      "kind": "act",
+      "locatorKey": "Login_EditUsername",
+      "action": "fill",
+      "value": "REPLACE_USERNAME",
+      "sourceStep": 2
+    },
+    {
+      "kind": "act",
+      "locatorKey": "Login_EditPassword",
+      "action": "fill",
+      "value": "REPLACE_PASSWORD",
+      "sourceStep": 2
+    },
+    {
+      "kind": "act",
+      "locatorKey": "Login_ButtonSignIn",
+      "action": "click",
+      "sourceStep": 2
+    },
+    {
+      "kind": "verify",
+      "locatorKey": "App_NavShell",
+      "action": "assertVisible",
+      "sourceStep": 2
+    },
+    {
+      "kind": "verify",
+      "locatorKey": "App_NavShell",
+      "action": "assertText",
+      "expected": "Welcome back",
+      "sourceStep": 2
+    },
+    {
+      "kind": "verify",
+      "locatorKey": "Login_TextError",
+      "action": "assertText",
+      "expected": "Invalid username or password",
+      "exact": true,
+      "sourceStep": 3
+    }
+  ]
+}

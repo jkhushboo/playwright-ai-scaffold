@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>OrangeHRM RCA POC Report</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #596579;
+      --line: #dce3ed;
+      --surface: #fff;
+      --canvas: #f3f6fb;
+      --blue: #185abd;
+      --blue-soft: #eaf2ff;
+      --amber: #895900;
+      --amber-soft: #fff4d8;
+      --green: #176b48;
+      --green-soft: #e7f6ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 16px/1.6 "Segoe UI", Arial, sans-serif;
+    }
+    a { color: var(--blue); }
+    code {
+      overflow-wrap: anywhere;
+      border-radius: 4px;
+      background: #f0f3f8;
+      padding: 2px 5px;
+      font: 0.9em Consolas, "Courier New", monospace;
+    }
+    .wrap { width: min(1050px, calc(100% - 32px)); margin: 36px auto 60px; }
+    header {
+      border-radius: 16px;
+      background: linear-gradient(125deg, #123f83, #2869c5);
+      color: white;
+      padding: 32px;
+      box-shadow: 0 12px 30px #173a7022;
+    }
+    header p { margin: 8px 0 0; color: #e3edff; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.2; }
+    h2 { margin: 0 0 16px; font-size: 1.35rem; }
+    h3 { margin: 0 0 10px; font-size: 1.1rem; }
+    section, article {
+      margin-top: 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      padding: 24px;
+      box-shadow: 0 3px 12px #2034540a;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .metric { border: 1px solid #ffffff3d; border-radius: 10px; padding: 12px 14px; }
+    .metric strong { display: block; font-size: 1.15rem; }
+    .metric span { color: #e3edff; font-size: 0.9rem; }
+    .pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .failed { color: #8d2929; background: #fdeaea; }
+    .rule { color: var(--amber); background: var(--amber-soft); }
+    .rca { color: var(--green); background: var(--green-soft); }
+    .callout { border-left: 4px solid var(--blue); background: var(--blue-soft); padding: 14px 16px; }
+    .caution { border-left: 4px solid #bc8619; background: #fff8e8; padding: 14px 16px; }
+    .test-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .test-head h2 { margin: 0; }
+    dl { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 8px 16px; margin: 0; }
+    dt { color: var(--muted); font-weight: 600; }
+    dd { margin: 0; overflow-wrap: anywhere; }
+    ul { padding-left: 22px; }
+    li + li { margin-top: 7px; }
+    .artifacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .artifacts a {
+      display: inline-block;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 5px 9px;
+      text-decoration: none;
+      background: #fff;
+    }
+    .artifacts a:hover { background: var(--blue-soft); }
+    figure { margin: 16px 0 0; }
+    figure img { display: block; max-width: 100%; max-height: 520px; border: 1px solid var(--line); border-radius: 8px; }
+    figcaption { margin-top: 6px; color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 20px; color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 20px, 1050px); margin-top: 10px; }
+      header, section, article { padding: 18px; }
+      dl { grid-template-columns: 1fr; gap: 2px; }
+      dd { margin-bottom: 9px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .wrap { width: 100%; margin: 0; }
+      header, section, article { box-shadow: none; break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+      .artifacts { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>OrangeHRM Root Cause Analysis</h1>
+      <p>AI-assisted evidence review of the isolated OrangeHRM RCA proof of concept.</p>
+      <div class="summary-grid" aria-label="Run summary">
+        <div class="metric"><strong>2 failed</strong><span>0 passed · 0 flaky · 0 skipped</span></div>
+        <div class="metric"><strong>17 Nov 2026, 12:09 UTC</strong><span>Latest headed POC run</span></div>
+        <div class="metric"><strong><span class="pill rule">heal-tests</span></strong><span>Rule-based analyzer verdict</span></div>
+      </div>
+    </header>
+
+    <section>
+      <h2>Executive summary</h2>
+      <p>Both selected <code>@rca-poc</code> tests failed as designed. TC-9001 intentionally expects the wrong Dashboard heading. TC-9002 intentionally requests a locator that does not exist. Neither failure demonstrates an OrangeHRM product defect.</p>
+      <div class="callout">
+        <strong>Keep the distinction clear:</strong> <code>heal-analyze</code> performs deterministic catalog matching. Its <code>product-defect-suspect</code> label for TC-9001 is rule-based. The evidence-based RCA concludes that this mismatch was deliberately introduced in the test. The tests were not changed to make the POC pass.
+      </div>
+    </section>
+
+    <article>
+      <div class="test-head">
+        <h2>TC-9001 — Dashboard heading assertion</h2>
+        <span class="pill failed">FAILED · INTENTIONAL</span>
+        <span class="pill rca">Assertion / test expectation</span>
+      </div>
+      <dl>
+        <dt>Test</dt><dd>Test case 1: intentionally wrong Dashboard heading assertion</dd>
+        <dt>Execution</dt><dd>Retry 0 · 46.6 seconds</dd>
+        <dt>Expected vs. actual</dt><dd><code>Employee Dashboard</code> vs. <code>Dashboard</code></dd>
+        <dt>Failure</dt><dd><code>expect(locator).toHaveText(expected) failed</code>; the Dashboard heading locator resolved, but its text did not match the deliberately incorrect expectation.</dd>
+        <dt>Rule-based cluster</dt><dd><span class="pill rule">product-defect-suspect</span> Text differs from the expected result.</dd>
+        <dt>Evidence-based root cause</dt><dd><span class="pill rca">Test expectation issue</span> The spec deliberately asks for a heading that does not match the observed application text. This is not evidence of a product defect.</dd>
+        <dt>Recommended action</dt><dd>Preserve the intentional POC failure. For a real acceptance test, confirm the expected heading against the approved requirement before asserting it.</dd>
+        <dt>Confidence</dt><dd>High for the immediate cause: the error context, trace sequence, test intent, and reported screenshot observation agree. The screenshot observation was not independently rendered during the initial RCA review.</dd>
+      </dl>
+      <div class="artifacts" aria-label="TC-9001 evidence files">
+        <a href="../../test-results/results.json">JSON results</a>
+        <a href="../../test-results/orangehrm-rca-OrangeHRM-RC-2db12-ssertion-tc-TC-9001-rca-poc-orangehrm-rca/error-context.md">Error context</a>
+        <a href="../../test-results/orangehrm-rca-OrangeHRM-RC-2db12-ssertion-tc-TC-9001-rca-poc-orangehrm-rca/trace.zip">Trace ZIP</a>
+        <a href="../../test-results/orangehrm-rca-OrangeHRM-RC-2db12-ssertion-tc-TC-9001-rca-poc-orangehrm-rca/video.webm">Retained video (not analyzed)</a>
+        <a href="../../test-results/orangehrm-rca-OrangeHRM-RC-2db12-ssertion-tc-TC-9001-rca-poc-orangehrm-rca/test-failed-1.png">Failure screenshot</a>
+      </div>
+    </article>
+
+    <article>
+      <div class="test-head">
+        <h2>TC-9002 — Missing employee search locator</h2>
+        <span class="pill failed">FAILED · INTENTIONAL</span>
+        <span class="pill rca">Locator / test script</span>
+      </div>
+      <dl>
+        <dt>Test</dt><dd>Test case 2: intentionally missing employee search locator</dd>
+        <dt>Execution</dt><dd>Retry 0 · 39.9 seconds</dd>
+        <dt>Failure</dt><dd><code>No selector matched for "OrangeHrmEmployeeList_InputSearchRcaInvalid"</code> within 10000 ms. The attempted candidate was <code>getByRole=textbox:name=Employee Search Missing</code>.</dd>
+        <dt>Rule-based cluster</dt><dd><span class="pill rule">locator</span> No locator repository candidate matched.</dd>
+        <dt>Evidence-based root cause</dt><dd><span class="pill rca">Intentional test locator issue</span> The Employee Information page loaded; the test then requested a deliberately nonexistent locator. This does not indicate a page-load or product failure.</dd>
+        <dt>Recommended action</dt><dd>Leave the POC locator unchanged. In a separate non-POC test, identify the intended field by its accessible label and verify the locator is unique; do not rely on the shared placeholder.</dd>
+        <dt>Confidence</dt><dd>High for the immediate cause: the explicit error, stack, page snapshot, trace sequence, test intent, and reported screenshot observation agree. The screenshot observation was not independently rendered during the initial RCA review.</dd>
+      </dl>
+      <div class="artifacts" aria-label="TC-9002 evidence files">
+        <a href="../../test-results/results.json">JSON results</a>
+        <a href="../../test-results/orangehrm-rca-OrangeHRM-RC-1ddbf--locator-tc-TC-9002-rca-poc-orangehrm-rca/error-context.md">Error context</a>
+        <a href="../../test-results/orangehrm-rca-OrangeHRM-RC-1ddbf--locator-tc-TC-9002-rca-poc-orangehrm-rca/trace.zip">Trace ZIP</a>
+        <a href="../../test-results/orangehrm-rca-OrangeHRM-RC-1ddbf--locator-tc-TC-9002-rca-poc-orangehrm-rca/video.webm">Retained video (not analyzed)</a>
+        <a href="../../test-results/orangehrm-rca-OrangeHRM-RC-1ddbf--locator-tc-TC-9002-rca-poc-orangehrm-rca/test-failed-1.png">Failure screenshot</a>
+      </div>
+    </article>
+
+    <section>
+      <h2>Evidence and analysis limitations</h2>
+      <ul>
+        <li><strong>Rule-based analysis:</strong> The catalog analyzer classified the run as <code>heal-tests</code>; it marked TC-9001 as <code>product-defect-suspect</code> and TC-9002 as <code>locator</code>.</li>
+        <li><strong>Evidence-based RCA:</strong> Reviewed the Playwright JSON results, per-test error contexts, and trace archives. The traces show navigation and interaction/expectation steps leading to each failure; no credentials or form values are reproduced.</li>
+        <li><strong>Screenshots:</strong> Available from the evidence links above. The initial RCA recorded screenshot observations supplied from an earlier review and explicitly noted they were not independently rendered at that time.</li>
+        <li><strong>Video:</strong> Both videos were retained but not inspected. No video-frame analysis is claimed.</li>
+      </ul>
+      <p><strong>Overall verdict:</strong> Both failures are intentional POC test-design failures. No application, environment, or framework defect is established by this run.</p>
+      <p><a href="orangehrm-rca-report.md">Read the original Markdown RCA report</a></p>
+    </section>
+
+    <footer>Generated from the OrangeHRM RCA findings and latest headed POC run results. Relative evidence links require this report to remain under <code>output/rca/</code>.</footer>
+  </main>
+</body>
+</html>

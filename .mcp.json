@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@0.0.83"
+      ]
+    },
+    "spider": {
+      "command": "node",
+      "args": [
+        "scripts/spider/py.cjs",
+        "spider_mcp"
+      ],
+      "env": {
+        "SPIDER_WEB": "spider"
+      }
+    }
+  }
+}

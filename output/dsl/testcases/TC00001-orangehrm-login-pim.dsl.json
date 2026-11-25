@@ -1,0 +1,96 @@
+{
+  "testCaseId": "TC00001",
+  "name": "OrangeHRM login opens the PIM Add Employee page",
+  "tag": "@generated",
+  "pageObject": "OrangeHrmLoginPage",
+  "source": {
+    "file": "testcases/inbox/TC00001-orangehrm-login-pim.md"
+  },
+  "preconditions": [
+    "OrangeHRM is deployed and accessible in the test environment.",
+    "A Test User account exists with the HR Administrator role and permission to access PIM.",
+    "The account has valid synthetic credentials supplied through APP_USERNAME and APP_PASSWORD for this run.",
+    "PIM is available and displays the Add Employee option after authentication."
+  ],
+  "testData": {
+    "username": "${ENV:APP_USERNAME}",
+    "password": "${ENV:APP_PASSWORD}",
+    "userRole": "HR Administrator"
+  },
+  "steps": [
+    {
+      "kind": "goto",
+      "path": "/web/index.php/auth/login",
+      "sourceStep": 1
+    },
+    {
+      "kind": "verify",
+      "locatorKey": "Login_EditUsername",
+      "action": "assertValue",
+      "expected": "${ENV:APP_USERNAME}",
+      "sourceStep": 1
+    },
+    {
+      "kind": "act",
+      "locatorKey": "Login_EditUsername",
+      "action": "fill",
+      "value": "${ENV:APP_USERNAME}",
+      "sourceStep": 2
+    },
+    {
+      "kind": "verify",
+      "locatorKey": "Login_EditUsername",
+      "action": "assertVisible",
+      "sourceStep": 2
+    },
+    {
+      "kind": "act",
+      "locatorKey": "Login_EditPassword",
+      "action": "fill",
+      "value": "${ENV:APP_PASSWORD}",
+      "sourceStep": 3
+    },
+    {
+      "kind": "verify",
+      "locatorKey": "Login_EditPassword",
+      "action": "assertVisible",
+      "sourceStep": 3
+    },
+    {
+      "kind": "act",
+      "locatorKey": "Login_ButtonLogin",
+      "action": "click",
+      "sourceStep": 4
+    },
+    {
+      "kind": "verify",
+      "locatorKey": "Pim_MenuPim",
+      "action": "assertVisible",
+      "sourceStep": 4
+    },
+    {
+      "kind": "act",
+      "locatorKey": "Pim_MenuPim",
+      "action": "click",
+      "sourceStep": 5
+    },
+    {
+      "kind": "verify",
+      "locatorKey": "Pim_LinkAddEmployee",
+      "action": "assertVisible",
+      "sourceStep": 5
+    },
+    {
+      "kind": "act",
+      "locatorKey": "Pim_LinkAddEmployee",
+      "action": "click",
+      "sourceStep": 6
+    },
+    {
+      "kind": "verify",
+      "locatorKey": "AddEmployee_TextHeading",
+      "action": "assertVisible",
+      "sourceStep": 6
+    }
+  ]
+}

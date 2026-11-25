@@ -1,0 +1,68 @@
+{
+  "page": "orangehrm-login",
+  "url": "/web/index.php/auth/login",
+  "env": "orangehrm",
+  "probedAt": "2026-11-17T11:32:00.952Z",
+  "locatorFileHash": "8078f6b420d3f611",
+  "results": {
+    "OrangeHrmLogin_Heading": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "getByRole=heading:name=Login",
+        "count": 1,
+        "sample": "<h5 data-v-7b563373=\"\" data-v-0af708be=\"\" class=\"oxd-text oxd-text--h5 orangehrm-login-title\"></h5>"
+      },
+      "fallbacks": []
+    },
+    "OrangeHrmLogin_InputUsername": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "getByRole=textbox:name=Username",
+        "count": 1,
+        "sample": "<input data-v-1f99f73c=\"\" class=\"oxd-input oxd-input--focus\" name=\"username\" placeholder=\"Username\" autofocus=\"\">"
+      },
+      "fallbacks": [
+        {
+          "candidate": "css=input[name='username']",
+          "count": 1
+        }
+      ]
+    },
+    "OrangeHrmLogin_InputPassword": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "getByRole=textbox:name=Password",
+        "count": 1,
+        "sample": "<input data-v-1f99f73c=\"\" class=\"oxd-input oxd-input--active\" type=\"password\" name=\"password\" placeholder=\"Password\">"
+      },
+      "fallbacks": [
+        {
+          "candidate": "css=input[name='password']",
+          "count": 1
+        }
+      ]
+    },
+    "OrangeHrmLogin_ButtonSubmit": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "getByRole=button:name=Login",
+        "count": 1,
+        "sample": "<button data-v-10d463b7=\"\" data-v-0af708be=\"\" type=\"submit\" class=\"oxd-button oxd-button--medium oxd-button--main orangehrm-login-button\"></button>"
+      },
+      "fallbacks": [
+        {
+          "candidate": "css=button[type='submit']",
+          "count": 1
+        }
+      ]
+    },
+    "OrangeHrmLogin_LinkPim": {
+      "dynamic": true,
+      "primary": {
+        "candidate": "getByRole=link:name=PIM",
+        "count": 0
+      },
+      "fallbacks": []
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "_comment": "Live Playwright MCP snapshot of OrangeHRM's PIM Employee List page. The RCA invalid locator is explicitly expected to match nothing.",
+  "app": "orangehrm",
+  "page": "orangehrm-employee-list",
+  "url": "/web/index.php/pim/viewEmployeeList",
+  "requiresAuth": true,
+  "elements": {
+    "OrangeHrmPim_MenuPim": {
+      "label": "PIM menu",
+      "elementClass": "Link",
+      "primary": {
+        "strategy": "getByRole",
+        "role": "link",
+        "name": "PIM"
+      },
+      "fallbacks": []
+    },
+    "OrangeHrmEmployeeList_LinkEmployeeList": {
+      "label": "Employee List navigation link",
+      "elementClass": "Link",
+      "primary": {
+        "strategy": "getByRole",
+        "role": "link",
+        "name": "Employee List"
+      },
+      "fallbacks": []
+    },
+    "OrangeHrmEmployeeList_Heading": {
+      "label": "Employee Information heading",
+      "elementClass": "ReadOnlyField",
+      "primary": {
+        "strategy": "getByRole",
+        "role": "heading",
+        "name": "Employee Information"
+      },
+      "fallbacks": []
+    },
+    "OrangeHrmEmployeeList_InputSearch": {
+      "label": "Employee name search field",
+      "elementClass": "EditBox",
+      "primary": {
+        "strategy": "css",
+        "value": "div.oxd-input-group:has(label.oxd-label:text-is('Employee Name')) input[placeholder='Type for hints...']"
+      },
+      "fallbacks": []
+    },
+    "OrangeHrmEmployeeList_InputSearchRcaInvalid": {
+      "label": "Intentionally invalid employee search locator for the RCA POC",
+      "elementClass": "EditBox",
+      "primary": {
+        "strategy": "getByRole",
+        "role": "textbox",
+        "name": "Employee Search Missing"
+      },
+      "fallbacks": [],
+      "expectedMissing": "POC-only selector; the live Employee List exposes no textbox with this accessible name."
+    }
+  }
+}

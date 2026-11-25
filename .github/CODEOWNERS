@@ -1,0 +1,24 @@
+# The gates that decide whether AI-generated tests may merge, and the rules the assistants follow,
+# change only with the automation lead's review - a PR must not be able to weaken the check it is
+# judged by. Replace the team with the client project's QA automation leads.
+/scripts/ci/                    @your-org/qa-automation-leads
+/scripts/verifyGenerated.ts     @your-org/qa-automation-leads
+/scripts/locatorProbe.ts        @your-org/qa-automation-leads
+/scripts/validateDsl.ts         @your-org/qa-automation-leads
+/scripts/ai/                    @your-org/qa-automation-leads
+/src/reviewer/                  @your-org/qa-automation-leads
+/src/learning/                  @your-org/qa-automation-leads
+/src/healer/errorCatalog.json   @your-org/qa-automation-leads
+/governance/                    @your-org/qa-automation-leads
+/evals/                         @your-org/qa-automation-leads
+/.github/workflows/             @your-org/qa-automation-leads
+/.github/agents/                @your-org/qa-automation-leads
+/.github/prompts/               @your-org/qa-automation-leads
+/.claude/                       @your-org/qa-automation-leads
+/.learnings/config.json         @your-org/qa-automation-leads
+/.learnings/patterns/           @your-org/qa-automation-leads
+/quarantine.json                @your-org/qa-automation-leads
+/AGENTS.md                      @your-org/qa-automation-leads
+/CLAUDE.md                      @your-org/qa-automation-leads
+/vendor/spider/                 @your-org/qa-automation-leads
+/scripts/spider/                @your-org/qa-automation-leads

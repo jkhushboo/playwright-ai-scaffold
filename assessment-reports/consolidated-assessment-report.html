@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Consolidated Assessment Report: 10 Copilot Agent Skills</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2b3a;
+      --muted: #526579;
+      --navy: #143654;
+      --blue: #176b87;
+      --line: #d7e1e8;
+      --soft: #f3f7fa;
+      --paper: #fff;
+      --accent: #e7f2f5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #edf2f6;
+      color: var(--ink);
+      font: 16px/1.58 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 40px));
+      margin: 36px auto;
+      padding: clamp(24px, 5vw, 64px);
+      background: var(--paper);
+      box-shadow: 0 12px 36px rgba(20, 54, 84, .10);
+      border-top: 8px solid var(--navy);
+    }
+
+    header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 30px;
+    }
+
+    h1, h2 { color: var(--navy); line-height: 1.25; }
+    h1 { margin: 0 0 16px; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.025em; }
+    h2 {
+      margin: 34px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent);
+      font-size: 1.35rem;
+    }
+
+    p { margin: 0 0 14px; }
+    ul, ol { margin: 8px 0 18px; padding-left: 1.4rem; }
+    li { margin: 0 0 8px; }
+    strong { color: #173b58; }
+    code {
+      padding: .08em .35em;
+      border-radius: 4px;
+      background: #eef3f6;
+      color: #154e67;
+      font: .9em/1.4 Consolas, "Courier New", monospace;
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .status p {
+      margin: 0;
+      padding: 12px 14px;
+      background: var(--soft);
+      border-left: 3px solid var(--blue);
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .status strong { display: block; color: var(--navy); }
+
+    .table-wrap {
+      width: 100%;
+      margin: 14px 0 22px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .94rem;
+    }
+
+    th, td {
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 650;
+    }
+
+    tbody tr:nth-child(even) { background: #f7f9fb; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .score-table th:nth-child(2), .score-table td:nth-child(2),
+    .score-table th:nth-child(3), .score-table td:nth-child(3) {
+      white-space: nowrap;
+    }
+
+    .finding-table { min-width: 760px; }
+    .finding-table th:first-child { min-width: 180px; }
+    .finding-table th:nth-child(2) { min-width: 330px; }
+    .finding-table th:nth-child(3) { min-width: 330px; }
+
+    .note {
+      padding: 14px 16px;
+      border-left: 4px solid var(--blue);
+      background: var(--accent);
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 15px; }
+      main { width: 100%; margin: 0; padding: 24px 18px 36px; box-shadow: none; }
+      h2 { margin-top: 28px; }
+      th, td { padding: 9px 10px; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 15mm; }
+      body { background: #fff; font-size: 10pt; }
+      main {
+        width: auto;
+        margin: 0;
+        padding: 0;
+        border-top-width: 5px;
+        box-shadow: none;
+      }
+      h1 { font-size: 24pt; }
+      h2 { font-size: 14pt; break-after: avoid; }
+      table { font-size: 8.5pt; }
+      th, td { padding: 6px 7px; }
+      .table-wrap { overflow: visible; break-inside: avoid; }
+      tr, li, .status p, .note { break-inside: avoid; }
+      thead { display: table-header-group; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Consolidated Assessment Report: 10 Copilot Agent Skills</h1>
+      <div class="status" aria-label="Assessment status">
+        <p><strong>Assessment status</strong>Provisional evidence-based baseline, not a certification</p>
+        <p><strong>Coverage</strong>10 of 15 skills assessed</p>
+        <p><strong>Implementation status</strong>No remediation changes have been implemented</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. Objective</h2>
+      <p>Establish a management-level baseline of the existing Copilot Agent Skills, identify verified repository-workflow gaps and structural issues, and prepare approved-priority remediation work. The assessment also separates automated rubric findings from confirmed or potential functional concerns.</p>
+    </section>
+
+    <section>
+      <h2>2. Assessment Summary</h2>
+      <ul>
+        <li><strong>10 of 15 skills assessed:</strong> 1 A, 8 B, 1 C.</li>
+        <li><strong>Strongest:</strong> <code>manual-to-playwright</code> 92/100 (A).</li>
+        <li><strong>Lowest current:</strong> <code>fix-knowledge-base</code> 71/100 (C).</li>
+        <li><strong>Common issue:</strong> Automated checker failures are primarily missing rubric headings or other structural expectations. They are not automatically evidence of broken functionality.</li>
+        <li><strong>Confirmed repository mismatches:</strong> synchronization <code>networkidle</code> guidance conflicts with policy; quarantine wording does not match normal <code>grepInvert</code> gating behavior; DSL traceability support does not cover every supported non-Markdown format; knowledge-base <code>storeStatements:false</code> does not necessarily remove all possible <code>why</code> metadata.</li>
+        <li><strong>Unverified integrations:</strong> The availability of <code>browser_generate_locator</code> under the configured Playwright MCP environment remains pending host verification.</li>
+        <li><strong>No remediation has been implemented</strong>, and existing scores and baseline reports remain unchanged.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Scorecard</h2>
+      <div class="table-wrap">
+        <table class="score-table">
+          <thead><tr><th>Skill</th><th>Provisional score</th><th>Grade</th></tr></thead>
+          <tbody>
+            <tr><td><code>manual-to-playwright</code></td><td>92/100</td><td>A</td></tr>
+            <tr><td><code>api-testing-strategy</code></td><td>82/100</td><td>B</td></tr>
+            <tr><td><code>assertion-strategy</code></td><td>76/100</td><td>B</td></tr>
+            <tr><td><code>continuous-improvement</code></td><td>78/100</td><td>B</td></tr>
+            <tr><td><code>dsl-governance</code></td><td>82/100</td><td>B</td></tr>
+            <tr><td><code>locator-source-strategy</code></td><td>78/100</td><td>B</td></tr>
+            <tr><td><code>execution-stabilization</code></td><td>79/100</td><td>B</td></tr>
+            <tr><td><code>synchronization-strategy</code></td><td>75/100</td><td>B</td></tr>
+            <tr><td><code>failure-healing</code></td><td>84/100</td><td>B</td></tr>
+            <tr><td><code>fix-knowledge-base</code></td><td>71/100</td><td>C</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Key Findings &amp; Recommended Remediation</h2>
+      <div class="table-wrap">
+        <table class="finding-table">
+          <thead><tr><th>Skill</th><th>Main gap or risk</th><th>Recommended action</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>manual-to-playwright</code></td>
+              <td>Repository conversions may be unclear about the specialist agent chain, final <code>verify-generated</code> gate, Spider reuse, or locator blocking.</td>
+              <td>Fix now: clarify repository-mode routing and final handoff requirements while keeping plain/scaffold behavior separate.</td>
+            </tr>
+            <tr>
+              <td><code>api-testing-strategy</code></td>
+              <td>Query parameters, custom headers, timeout/transient behavior, headers/cookies, and failure-safe cleanup need clearer coverage.</td>
+              <td>Fix later, in a documentation pass: add these API-specific examples and cleanup guidance.</td>
+            </tr>
+            <tr>
+              <td><code>assertion-strategy</code></td>
+              <td>Await requirements and the boundary between scaffold DSL actions and native Playwright matchers are not explicit enough.</td>
+              <td>Fix now: add an awaited-matcher rule and a short DSL/native-boundary example.</td>
+            </tr>
+            <tr>
+              <td><code>continuous-improvement</code></td>
+              <td>API taxonomy breadth, correction triggers, and operational examples can be clearer; flaky aggregation remains a heuristic.</td>
+              <td>Fix later: improve documentation and taxonomy only when recurring evidence supports a change; preserve human curator review.</td>
+            </tr>
+            <tr>
+              <td><code>dsl-governance</code></td>
+              <td>Non-Markdown supported source formats have incomplete evidence that traceability validation is applied consistently; ownership is otherwise clear.</td>
+              <td>Fix now / verify: align source normalization and DSL traceability coverage, especially non-Markdown inputs.</td>
+            </tr>
+            <tr>
+              <td><code>locator-source-strategy</code></td>
+              <td>The workflow has clear ownership, but MCP/browser availability and some duplicate or ambiguous instructions require confirmation.</td>
+              <td>Fix later after host verification: confirm <code>browser_generate_locator</code> availability and remove any conflicting duplicates.</td>
+            </tr>
+            <tr>
+              <td><code>execution-stabilization</code></td>
+              <td>The skill says quarantined tests still run, but normal UI/API gated projects exclude quarantined titles with <code>grepInvert</code>; headed guidance is also not clearly scoped to UI/API behavior.</td>
+              <td>Fix now: clarify exclusion from normal gated runs and scope headed/repeated validation appropriately.</td>
+            </tr>
+            <tr>
+              <td><code>synchronization-strategy</code></td>
+              <td>It recommends <code>networkidle</code>, prohibited by repository policy, and retry/wait wording is not fully aligned with implementation.</td>
+              <td>Fix now: remove <code>networkidle</code>, clarify wait registration order, and use repository retry terminology.</td>
+            </tr>
+            <tr>
+              <td><code>failure-healing</code></td>
+              <td>The implementation is strong, but output, prerequisite, validation, examples, and convention structure can be clearer.</td>
+              <td>Fix later / structural: add only concise discoverability structure if needed; preserve the current evidence-led workflow.</td>
+            </tr>
+            <tr>
+              <td><code>fix-knowledge-base</code></td>
+              <td><code>storeStatements:false</code> removes source statements but may retain redacted <code>why</code> metadata, so the privacy expectation should not be overstated.</td>
+              <td>Fix now (documentation): clarify metadata behavior. Treat stricter no-free-text retention as a separate implementation decision.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Cross-Skill Observations</h2>
+      <ul>
+        <li><strong>Repository-specific implementation is stronger than some skill text.</strong> Agents, scripts, tests, and governance often enforce the same rule more completely than the associated skill.</li>
+        <li><strong>Specialist ownership is generally clear.</strong> DSL, locators, generation, review, stabilization, healing, assertion, synchronization, and knowledge reuse should remain separated rather than duplicated.</li>
+        <li><strong>Structural and functional findings need different treatment.</strong> Missing rubric headings, examples, numbered steps, and frontmatter warnings are structural unless the underlying instruction is also absent or incorrect.</li>
+        <li><strong>The major confirmed workflow mismatches are synchronization policy, quarantine execution, and source/traceability behavior.</strong> These should be prioritized because they can affect generated or stabilized test output.</li>
+        <li><strong>Human approval remains essential.</strong> Learned patterns, skill changes, quarantine decisions, and defect classifications must continue to require named review.</li>
+        <li><strong>Some browser/host and live-execution conclusions remain unverified.</strong> Static repository evidence is usable for baseline findings, but MCP availability and runtime behavior require targeted execution before implementation is closed.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Next Steps</h2>
+      <ol>
+        <li>Complete qualitative assessments for the remaining five skills: <code>framework-scaffolding</code>, <code>locator-naming-convention</code>, <code>script-review</code>, <code>spider</code>, and <code>verification-strategy</code>.</li>
+        <li>Consolidate all findings, duplicate conclusions, cross-skill dependencies, and remediation priorities.</li>
+        <li>Obtain QA lead and automation lead approval before changing skill content or framework components.</li>
+        <li>Implement approved remediation in the smallest effective sequence, preserving specialist ownership and existing baseline scores until a reassessment is approved.</li>
+        <li>Rerun official skill checkers and repository meta/framework validation after approved changes; no live-browser or external-service integration should be assumed without execution evidence.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

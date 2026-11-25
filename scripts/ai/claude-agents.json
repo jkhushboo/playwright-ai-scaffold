@@ -1,0 +1,81 @@
+{
+  "_comment": "How npm run ai:sync renders .github/agents/*.agent.md (Copilot, the source of truth) as .claude/agents/*.md (Claude Code subagents). Copilot tool groups map to Claude Code tools; per-agent model/skills/effort are Claude-only settings. Edit this file, then run npm run ai:sync.",
+  "toolMap": {
+    "edit": [
+      "Read",
+      "Write",
+      "Edit"
+    ],
+    "search": [
+      "Read",
+      "Grep",
+      "Glob"
+    ],
+    "runCommands": [
+      "Bash"
+    ],
+    "playwright": [
+      "mcp__playwright__*"
+    ],
+    "fetch": [
+      "WebFetch"
+    ],
+    "spider": [
+      "mcp__spider__*"
+    ]
+  },
+  "defaults": {
+    "model": "inherit"
+  },
+  "agents": {
+    "step-parser": {
+      "skills": [
+        "dsl-governance",
+        "verification-strategy"
+      ]
+    },
+    "locator-strategist": {
+      "skills": [
+        "locator-source-strategy",
+        "locator-naming-convention"
+      ]
+    },
+    "script-generator": {
+      "skills": [
+        "framework-scaffolding",
+        "assertion-strategy",
+        "synchronization-strategy",
+        "spider"
+      ]
+    },
+    "api-test-generator": {
+      "skills": [
+        "api-testing-strategy",
+        "framework-scaffolding",
+        "spider"
+      ]
+    },
+    "script-reviewer": {
+      "skills": [
+        "script-review"
+      ]
+    },
+    "stabilizer": {
+      "skills": [
+        "execution-stabilization",
+        "failure-healing"
+      ]
+    },
+    "healer": {
+      "skills": [
+        "failure-healing"
+      ]
+    },
+    "skill-curator": {
+      "skills": [
+        "continuous-improvement",
+        "fix-knowledge-base"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "generatedBy": "npm run ai:sync",
+  "agent": "script-generator",
+  "source": ".github/agents/script-generator.agent.md",
+  "sourceHash": "41c3e04c7e42a2a7",
+  "skillsLoaded": [
+    "assertion-strategy",
+    "framework-scaffolding",
+    "spider",
+    "synchronization-strategy"
+  ],
+  "patternIds": [],
+  "promptVersion": "45559df1ba70"
+}

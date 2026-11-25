@@ -1,0 +1,18 @@
+{
+  "page": "orangehrm-dashboard",
+  "url": "/web/index.php/dashboard/index",
+  "env": "orangehrm",
+  "probedAt": "2026-11-17T11:35:54.873Z",
+  "locatorFileHash": "7af60ee107510808",
+  "results": {
+    "OrangeHrmDashboard_Heading": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "getByRole=heading:name=Dashboard",
+        "count": 1,
+        "sample": "<h6 data-v-7b563373=\"\" data-v-c286b6e5=\"\" class=\"oxd-text oxd-text--h6 oxd-topbar-header-breadcrumb-module\"></h6>"
+      },
+      "fallbacks": []
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "generatedBy": "npm run ai:sync",
+  "agent": "api-test-generator",
+  "source": ".github/agents/api-test-generator.agent.md",
+  "sourceHash": "c43212e68cea2cbf",
+  "skillsLoaded": [
+    "api-testing-strategy",
+    "framework-scaffolding",
+    "spider"
+  ],
+  "patternIds": [],
+  "promptVersion": "dfacb1ddff61"
+}

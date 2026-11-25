@@ -1,0 +1,15 @@
+import { test } from "../../src/fixtures";
+import { LoginPage } from "../../src/pages/LoginPage";
+
+test.describe("valid credentials reach the authenticated app shell @ui @generated @tc:TC-001", () => {
+  test("valid credentials reach the authenticated app shell", async ({ page }) => {
+    const pageObject = new LoginPage(page);
+    await pageObject.goto();
+    await pageObject.act("Login_EditUsername", "fill", "REPLACE_USERNAME");
+    await pageObject.act("Login_EditPassword", "fill", "REPLACE_PASSWORD");
+    await pageObject.act("Login_ButtonSignIn", "click");
+    await pageObject.verify("App_NavShell", "assertVisible");
+    await pageObject.verify("App_NavShell", "assertText", "Welcome back");
+    await pageObject.verify("Login_TextError", "assertText", "Invalid username or password", { exact: true });
+  });
+});

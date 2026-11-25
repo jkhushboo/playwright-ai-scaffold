@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Synchronization Strategy Skill - Baseline Assessment</title>
+  <style>
+    :root {
+      --navy:#12233f; --blue:#276ef1; --cyan:#dcecff; --green:#147d64;
+      --amber:#b7791f; --red:#b42318; --ink:#172033; --muted:#5f6b7a;
+      --line:#d9e2ef; --panel:#f7f9fc; --white:#fff;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Segoe UI, Arial, sans-serif; color:var(--ink); background:#eef3f8; }
+    .hero { background:linear-gradient(125deg,var(--navy),#1d4c79); color:white; padding:38px max(24px,calc((100% - 1180px)/2)); }
+    .hero h1 { margin:6px 0 8px; font-size:34px; }
+    .hero p { margin:0; color:#d8e6f5; }
+    .wrap { max-width:1180px; margin:0 auto; padding:24px; }
+    .grid { display:grid; gap:16px; }
+    .summary { grid-template-columns:1fr 1fr 2fr; }
+    .card { background:white; border:1px solid var(--line); border-radius:10px; padding:18px; box-shadow:0 3px 12px rgba(18,35,63,.05); }
+    .score { font-size:48px; font-weight:750; color:var(--navy); line-height:1; }
+    .grade { display:inline-block; margin-top:8px; border-radius:999px; background:#fff1c2; color:#7a5200; font-size:24px; font-weight:800; padding:7px 14px; }
+    .label { color:var(--muted); text-transform:uppercase; letter-spacing:.08em; font-size:12px; font-weight:700; }
+    .pills { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .pill { border-radius:999px; padding:5px 9px; font-size:12px; font-weight:700; }
+    .p1 { background:#fee4e2; color:#912018; } .p2 { background:#fff1c2; color:#7a5200; } .p3 { background:#dcecff; color:#174ea6; }
+    h2 { color:var(--navy); margin:28px 0 12px; font-size:22px; }
+    h3 { color:var(--navy); margin:18px 0 8px; }
+    table { width:100%; border-collapse:collapse; background:white; }
+    th, td { border:1px solid var(--line); padding:10px; text-align:left; vertical-align:top; }
+    th { background:var(--cyan); color:var(--navy); }
+    tr:nth-child(even) td { background:#fbfcfe; }
+    .bar { height:8px; background:#e8edf4; border-radius:99px; overflow:hidden; margin-top:7px; }
+    .bar span { display:block; height:100%; background:var(--blue); }
+    .check { display:inline-block; min-width:52px; border-radius:5px; padding:3px 7px; font-size:12px; font-weight:800; text-align:center; }
+    .pass { background:#d9f3ea; color:#12644d; } .warn { background:#fff1c2; color:#7a5200; } .fail { background:#fee4e2; color:#912018; }
+    .finding { border-left:5px solid var(--amber); margin:12px 0; }
+    .finding.p1 { border-left-color:var(--red); } .finding.p2 { border-left-color:var(--amber); } .finding.p3 { border-left-color:var(--blue); }
+    .finding h3 { margin-top:0; }
+    code { background:#edf2f7; border-radius:4px; padding:1px 4px; }
+    .evidence { background:var(--panel); border:1px solid var(--line); border-radius:7px; padding:10px; }
+    .muted { color:var(--muted); }
+    .small { font-size:13px; }
+    ul { margin-top:6px; }
+    .two { grid-template-columns:1fr 1fr; }
+    .footer { color:var(--muted); font-size:12px; border-top:1px solid var(--line); margin-top:28px; padding-top:16px; }
+    @media (max-width:800px) { .summary,.two { grid-template-columns:1fr; } .hero h1 { font-size:28px; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="label" style="color:#bcd3ec">Baseline skill assessment</div>
+    <h1>synchronization-strategy</h1>
+    <p>Assessment date: 2026-11-25 &nbsp;|&nbsp; Scope: skill, rubric, checker, repository policy, UI instructions, and static reviewer implementation</p>
+  </header>
+  <main class="wrap">
+    <section class="grid summary">
+      <div class="card"><div class="label">Baseline score</div><div class="score">75 / 100</div><div class="grade">Grade C</div></div>
+      <div class="card"><div class="label">Automated result</div><div class="score" style="font-size:32px">7 failures</div><div class="muted">2 warnings; 16 passes</div></div>
+      <div class="card"><div class="label">Assessment decision</div><p><strong>Score is 75/100 (B range), but the repository policy conflict at <code>networkidle</code> is P1.</strong> Under the rubric convention, a P1 issue caps the grade at C. No existing report or skill file was modified.</p></div>
+    </section>
+
+    <h2>Section-wise scorecard</h2>
+    <table>
+      <thead><tr><th>#</th><th>Section</th><th>Weight</th><th>Score</th><th>Rubric evidence</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Structure &amp; naming</td><td>10</td><td><strong>10</strong><div class="bar"><span style="width:100%"></span></div></td><td>SKILL.md exists in a recognized location; folders, references, and folder/job scope pass.</td></tr>
+        <tr><td>2</td><td>Frontmatter</td><td>15</td><td><strong>14</strong><div class="bar"><span style="width:93.3%"></span></div></td><td>All required fields pass. F6 warns on <code>user-invocable</code> (1-point half deduction); this is a checker-known-key pattern mismatch rather than a demonstrated invalid frontmatter field.</td></tr>
+        <tr><td>3</td><td>Description quality</td><td>20</td><td><strong>20</strong><div class="bar"><span style="width:100%"></span></div></td><td>D1/D2 pass; description is 275 characters and includes a concrete outcome plus “Use when” triggers.</td></tr>
+        <tr><td>4</td><td>Body sections</td><td>20</td><td><strong>0</strong><div class="bar"><span style="width:0%"></span></div></td><td>B1–B6 each fail their heading checks: −4, −3, −5, −4, −2, −2.</td></tr>
+        <tr><td>5</td><td>Instruction quality</td><td>15</td><td><strong>11</strong><div class="bar"><span style="width:73.3%"></span></div></td><td>Q1 passes. Q2 loses 3 for no numbered list. Q3 loses 1 of 2 (warn, half-point deduction) for “etc.”. Manual imperatives, concrete names, and hard constraints are met.</td></tr>
+        <tr><td>6</td><td>Scripts</td><td>10</td><td><strong>10</strong><div class="bar"><span style="width:100%"></span></div></td><td>No scripts folder; rubric awards 10 because the skill does not require automation.</td></tr>
+        <tr><td>7</td><td>Security &amp; safety</td><td>10</td><td><strong>10</strong><div class="bar"><span style="width:100%"></span></div></td><td>C1–C3 pass and no personal/host/customer data is present. This section is separate from repository-policy alignment, which has the P1 networkidle conflict.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Automated checker results</h2>
+    <table>
+      <thead><tr><th>Check</th><th>Status</th><th>Section</th><th>Checker detail</th><th>Rubric mapping</th></tr></thead>
+      <tbody>
+        <tr><td>S1–S4</td><td><span class="check pass">PASS</span></td><td>Structure</td><td>SKILL.md exists, recognized location, known subfolders, supporting file referenced.</td><td>No section deduction.</td></tr>
+        <tr><td>F1–F5</td><td><span class="check pass">PASS</span></td><td>Frontmatter</td><td>Valid frontmatter; name and description are present and valid.</td><td>No section deduction.</td></tr>
+        <tr><td>F6</td><td><span class="check warn">WARN</span></td><td>Frontmatter</td><td>Unknown key: <code>user-invocable</code>.</td><td>Rubric warns and subtracts 1 (half of 2): 14/15. Structural pattern mismatch; repository-specific validity was not established by the checker.</td></tr>
+        <tr><td>D1–D2</td><td><span class="check pass">PASS</span></td><td>Description</td><td>275-character description; “Use when” clause present.</td><td>No deduction.</td></tr>
+        <tr><td>B1</td><td><span class="check fail">FAIL</span></td><td>Body</td><td>Missing “When to use” heading.</td><td>−4 P2 structural and discoverability gap.</td></tr>
+        <tr><td>B2</td><td><span class="check fail">FAIL</span></td><td>Body</td><td>Missing “Prerequisites” heading.</td><td>−3 P3/P2 clarity gap.</td></tr>
+        <tr><td>B3</td><td><span class="check fail">FAIL</span></td><td>Body</td><td>Missing “Steps”/procedure heading.</td><td>−5 P2 genuine procedural gap.</td></tr>
+        <tr><td>B4</td><td><span class="check fail">FAIL</span></td><td>Body</td><td>Missing “Validation”/verification heading.</td><td>−4 P2 genuine execution/stop condition gap.</td></tr>
+        <tr><td>B5</td><td><span class="check fail">FAIL</span></td><td>Body</td><td>Missing “Examples” heading.</td><td>−2 P3; inline snippets exist but no complete example.</td></tr>
+        <tr><td>B6</td><td><span class="check fail">FAIL</span></td><td>Body</td><td>Missing “Conventions/rules/guidelines” heading.</td><td>−2 P3 heading mismatch, though “What never to do” supplies close semantically.</td></tr>
+        <tr><td>Q1</td><td><span class="check pass">PASS</span></td><td>Instruction</td><td>80 lines (≤500).</td><td>No deduction.</td></tr>
+        <tr><td>Q2</td><td><span class="check fail">FAIL</span></td><td>Instruction</td><td>No numbered list of steps.</td><td>−3 P3 structural pattern mismatch plus modest procedure quality issue.</td></tr>
+        <tr><td>Q3</td><td><span class="check warn">WARN</span></td><td>Instruction</td><td>Vague phrase <code>etc.</code>.</td><td>−1 P3 qualitative but genuine wording vagueness.</td></tr>
+        <tr><td>X0</td><td><span class="check pass">PASS</span></td><td>Scripts</td><td>No scripts folder; manual judgement says automation is unnecessary.</td><td>Section rule awards 10.</td></tr>
+        <tr><td>C1–C3</td><td><span class="check pass">PASS</span></td><td>Security</td><td>No secret patterns, destructive commands, or test/check bypasses detected.</td><td>No deduction.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Qualitative findings</h2>
+
+    <section class="card finding p1">
+      <div class="pills"><span class="pill p1">P1</span><span class="pill">Genuine repository conflict</span></div>
+      <h3>1. Explicit <code>networkidle</code> guidance conflicts with binding policy and reviewer</h3>
+      <div class="evidence small">
+        <strong>Evidence:</strong>
+        <a href="#"><code>.claude/skills/synchronization-strategy/SKILL.md:29-32</code></a> says navigation can use <code>waitForLoadState("networkidle")</code>;
+        <code>governance/ai-policy.md:31-32</code> forbids networkidle as a fix;
+        <code>.github/instructions/ui-tests.instructions.md:8</code> forbids networkidle;
+        <code>src/reviewer/reviewSource.ts:327-329</code> detects networkidle and requires a visible landmark.
+      </div>
+      <p><strong>Impact:</strong> This skill can generate code that policy prohibits and that the static reviewer will flag. It is the highest-priority repository-specific defect.</p>
+      <p><strong>Recommendation:</strong> Remove networkidle as a permitted wait. Replace with <code>page.waitForURL(...)</code> followed by a visible landmark assertion, or a web-first assertion on the destination state.</p>
+    </section>
+
+    <section class="card finding p2">
+      <div class="pills"><span class="pill p2">P2</span><span class="pill">Genuine missing instruction</span></div>
+      <h3>2. No explicit procedure, prerequisites, validation, or stop criteria</h3>
+      <div class="evidence small">
+        <strong>Evidence:</strong> <code>.claude/skills/synchronization-strategy/SKILL.md:13-75</code> provides thematic prose and bullets, but has no headings matching “Prerequisites,” “Steps,” or “Validation.”
+        Automated checks B2/B3/B4 fail.
+      </div>
+      <p><strong>Impact:</strong> Agents are not given a consistent diagnose-first, choose-wait, apply-wait, verify-result workflow or a clear completion gate.</p>
+      <p><strong>Recommendation:</strong> Add a “Prerequisites” section and a numbered “Steps” section; add a “Validation” section that maps the result to reviewer rules and repository gates.</p>
+    </section>
+
+    <section class="card finding p2">
+      <div class="pills"><span class="pill p2">P2</span><span class="pill">Reviewer alignment gap</span></div>
+      <h3>3. Key reviewer protections are absent or incomplete</h3>
+      <div class="evidence small">
+        <strong>Evidence:</strong> The skill discusses sleeps, timeout widening, retries, and networkidle at
+        <code>.claude/skills/synchronization-strategy/SKILL.md:15-51</code>, but does not state rules for:
+        legacy <code>waitForSelector</code>/<code>waitForNavigation</code>, non-retrying reads inside <code>expect</code>,
+        branching on a one-shot isVisible check, force, or registering event/response waits before a trigger.
+        The reviewer implements these in <code>src/reviewer/reviewSource.ts:24-34</code>, <code>:323-350</code>, <code>:430-442</code>,
+        <code>:488-496</code>, and <code>:568-582</code>.
+      </div>
+      <p><strong>Impact:</strong> Generated or healed scripts can satisfy the skill’s visible guidance while still triggering SYNC-003 through SYNC-009 findings.</p>
+      <p><strong>Recommendation:</strong> Add a concise rule matrix or numbered workflow covering all SYNC-003 through SYNC-009 behaviors, and distinguish actionability assertions from response waits.</p>
+    </section>
+
+    <section class="card finding p2">
+      <div class="pills"><span class="pill p2">P2</span><span class="pill">Unclear wait ordering</span></div>
+      <h3>4. Navigation and async waits do not state Promise-before-trigger ordering</h3>
+      <div class="evidence small">
+        <strong>Evidence:</strong> <code>.claude/skills/synchronization-strategy/SKILL.md:29-36</code> approves result-style waits but gives no registration-before-trigger instruction.
+        <code>src/reviewer/reviewSource.ts:575-581</code> explicitly requires register first and provides Promise.all as the safe pattern.
+      </div>
+      <p><strong>Impact:</strong> A common SYNC-006 race remains teachable and can be reproduced.</p>
+      <p><strong>Recommendation:</strong> State “register response/request/popup wait before the action” and show the safe Promise pattern.</p>
+    </section>
+
+    <section class="card finding p3">
+      <div class="pills"><span class="pill p3">P3</span><span class="pill">Structural pattern mismatch</span></div>
+      <h3>5. <code>user-invocable</code> is flagged by the checker as unknown</h3>
+      <div class="evidence small">
+        <strong>Evidence:</strong> <code>.claude/skills/synchronization-strategy/SKILL.md:4</code> defines <code>user-invocable: true</code>.
+        <code>.claude/skills/assess-skill/scripts/check_skill.py:24</code> limits known keys to name, description, license, allowed-tools, and metadata;
+        <code>check_skill.py:128-129</code> computes and reports F6 unknown keys.
+      </div>
+      <p><strong>Impact:</strong> Automated rubric score deducts 1, but no repository evidence confirms that <code>user-invocable</code> is invalid or unsupported.</p>
+      <p><strong>Recommendation:</strong> Keep or remove the key based on the actual platform skill contract; either align the rubric known-key list or document that this key is a supported repository extension.</p>
+    </section>
+
+    <section class="card finding p3">
+      <div class="pills"><span class="pill p3">P3</span><span class="pill">Qualitative wording issue</span></div>
+      <h3>6. “etc.” makes one actionability sentence vague</h3>
+      <div class="evidence small">
+        <strong>Evidence:</strong> <code>.claude/skills/synchronization-strategy/SKILL.md:15-16</code> says Playwright checks “visible, stable, enabled, receives events” before actions “click, fill, check, etc.”.
+      </div>
+      <p><strong>Impact:</strong> The checker warns; the broad ending slightly weakens a precise actionability rule, although the surrounding sentence is generally clear.</p>
+      <p><strong>Recommendation:</strong> Replace “etc.” with concrete examples or enumerate actions relevant to the repo, such as click, fill, check, select, hover, and press.</p>
+    </section>
+
+    <section class="card finding p3">
+      <div class="pills"><span class="pill p3">P3</span><span class="pill">Ambiguous threshold</span></div>
+      <h3>7. Known-slow timeout guidance lacks a reviewer-aligned boundary</h3>
+      <div class="evidence small">
+        <strong>Evidence:</strong> <code>.claude/skills/synchronization-strategy/SKILL.md:23-28</code> says to use a targeted wait when the element renders longer than the default expect timeout, but gives no upper bound or documentation requirement.
+        <code>src/reviewer/reviewSource.ts:440-442</code> reports explicit timeouts at 60,000 ms or more.
+      </div>
+      <p><strong>Impact:</strong> Agents may choose arbitrary large targeted timeouts that the reviewer then flags, or may bypass the reviewer’s intended 60-second warning.</p>
+      <p><strong>Recommendation:</strong> Add: target only a diagnosed slow element; avoid ≥60 seconds unless a comment documents the genuine environmental reason; keep global timeout unchanged.</p>
+    </section>
+
+    <section class="card finding p3">
+      <div class="pills"><span class="pill p3">P3</span><span class="pill">Structural pattern mismatch</span></div>
+      <h3>8. Missing numbered workflow and explicit examples</h3>
+      <div class="evidence small">
+        <strong>Evidence:</strong> <code>.claude/skills/synchronization-strategy/SKILL.md:13-75</code> has prose and bullet lists, not a numbered procedure or an explicit Examples section.
+        Q2 fails; B5 fails.
+      </div>
+      <p><strong>Impact:</strong> The skill is usable, but not as mechanically actionable or demonstrative as the assessment rubric expects.</p>
+      <p><strong>Recommendation:</strong> Add 4–6 numbered steps and one each for a normal action, navigation, async side effect, and wait-ordering correction.</p>
+    </section>
+
+    <h2>Repository alignment observations</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>Aligned</h3>
+        <ul>
+          <li>Hard waits are prohibited at skill lines 15-18 and 41-43, matching policy and SYNC-001.</li>
+          <li>Global timeout widening is prohibited at skill lines 44-47, matching policy and SYNC-007 intent.</li>
+          <li>Visible, web-first result assertions are preferred at skill lines 34-36 and reviewer lines 325-329.</li>
+          <li>Retry as a synchronization fix is discouraged at skill lines 48-51, matching stabilization/quarantine policy.</li>
+          <li>Security/safety patterns find no secret or bypass instructions.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Misaligned or under-covered</h3>
+        <ul>
+          <li><strong>Networkidle:</strong> direct P1 conflict with policy, UI instructions, and SYNC-002.</li>
+          <li><strong>Wait ordering:</strong> absent explicit register-before-trigger rule despite SYNC-006.</li>
+          <li><strong>Legacy waits:</strong> absent despite SYNC-003.</li>
+          <li><strong>One-shot reads/branching:</strong> absent despite SYNC-004 and SYNC-005.</li>
+          <li><strong>force and result verification:</strong> absent despite SYNC-008 and SYNC-009 and policy.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Prioritized recommendations</h2>
+    <table>
+      <thead><tr><th>Priority</th><th>Action</th><th>Primary evidence</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill p1">P1</span></td><td>Remove <code>networkidle</code> permission; use visible landmarks or <code>domcontentloaded</code> plus web-first assertions.</td><td>SKILL 29-32; policy 31-32; UI 8; reviewer 327-329</td></tr>
+        <tr><td><span class="pill p2">P2</span></td><td>Add explicit procedural sections and validation criteria.</td><td>SKILL 13-75; checker B2-B4</td></tr>
+        <tr><td><span class="pill p2">P2</span></td><td>Cover SYNC-003 through SYNC-009 that are not currently taught by the skill.</td><td>Reviewer 24-34 and 323-582</td></tr>
+        <tr><td><span class="pill p2">P2</span></td><td>Add register-first/Promise ordering and result verification examples.</td><td>SKILL 29-36; reviewer 575-581</td></tr>
+        <tr><td><span class="pill p3">P3</span></td><td>Replace “etc.” and add a concrete ≥60-second targeted timeout boundary.</td><td>SKILL 16, 23-28; reviewer 440-442</td></tr>
+        <tr><td><span class="pill p3">P3</span></td><td>Add complete examples and numbered workflow; resolve checker F6 if the repository/platform contract requires it.</td><td>SKILL 4, 13-75; checker script known keys</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Overall assessment summary</h2>
+    <div class="card">
+      <p>The skill is structurally recognizable and has strong frontmatter, description quality, line count, and security results. It gives useful high-level guidance against fixed sleeps and global timeout widening. However, it fails every rubric body-heading check, lacks an explicit numbered procedure and validation gate, and omits several synchronization failures the repository reviewer actively detects.</p>
+      <p><strong>The decisive issue is networkidle:</strong> the skill recommends a practice that is prohibited by the repository policy and UI instruction and is an explicit static-reviewer finding. Because of this P1 conflict, the raw 75/100 B-range score is capped to grade C under the assessment convention.</p>
+      <p><strong>Genuine quality issues:</strong> networkidle conflict, missing procedure/validation, incomplete reviewer-rule coverage, and response-wait ordering.</p>
+      <p><strong>Structural pattern mismatches:</strong> missing rubric-oriented headings, no numbered steps, and checker treatment of <code>user-invocable</code>. The “etc.” warning and missing example are genuine wording/completeness issues, while the checker’s body-heading failures also reflect rubric conventions rather than a simple absence of all relevant content.</p>
+    </div>
+
+    <div class="footer">
+      Baseline assessment only. No existing skill, policy, instruction, reviewer implementation, report, or historical artifact was modified. Report generated 2026-11-25.
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "generatedBy": "npm run ai:sync",
+  "agent": "script-reviewer",
+  "source": ".github/agents/script-reviewer.agent.md",
+  "sourceHash": "f487746822144cac",
+  "skillsLoaded": [
+    "script-review"
+  ],
+  "patternIds": [],
+  "promptVersion": "8f9266555043"
+}

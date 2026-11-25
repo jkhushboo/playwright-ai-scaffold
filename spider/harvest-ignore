@@ -1,0 +1,7 @@
+# Folders harvest skips (one path prefix per line). Not part of the framework itself.
+evals/
+tests/meta/
+tests/fixtures/
+demo-app/
+output/
+scripts/

@@ -1,0 +1,98 @@
+{
+  "_comment": "Dashboard screen of the bundled demo app (items list + add form).",
+  "app": "demo-app",
+  "page": "dashboard",
+  "url": "/dashboard",
+  "requiresAuth": true,
+  "elements": {
+    "Dashboard_Heading": {
+      "label": "Dashboard heading",
+      "elementClass": "ReadOnlyField",
+      "primary": {
+        "strategy": "getByRole",
+        "role": "heading",
+        "name": "Dashboard"
+      },
+      "fallbacks": [
+        {
+          "strategy": "css",
+          "value": "main h1"
+        }
+      ]
+    },
+    "Dashboard_EditItemName": {
+      "label": "Item name",
+      "elementClass": "EditBox",
+      "primary": {
+        "strategy": "id",
+        "value": "itemName"
+      },
+      "fallbacks": [
+        {
+          "strategy": "getByLabel",
+          "value": "Item name"
+        }
+      ]
+    },
+    "Dashboard_EditItemQuantity": {
+      "label": "Quantity",
+      "elementClass": "EditBox",
+      "primary": {
+        "strategy": "id",
+        "value": "itemQuantity"
+      },
+      "fallbacks": [
+        {
+          "strategy": "getByLabel",
+          "value": "Quantity"
+        }
+      ]
+    },
+    "Dashboard_ButtonAddItem": {
+      "label": "Add item",
+      "elementClass": "Button",
+      "primary": {
+        "strategy": "id",
+        "value": "addItem"
+      },
+      "fallbacks": [
+        {
+          "strategy": "getByRole",
+          "role": "button",
+          "name": "Add item"
+        }
+      ]
+    },
+    "Dashboard_Notice": {
+      "label": "Status notice after an action",
+      "elementClass": "ReadOnlyField",
+      "primary": {
+        "strategy": "getByTestId",
+        "value": "notice"
+      },
+      "fallbacks": [
+        {
+          "strategy": "getByRole",
+          "role": "status"
+        }
+      ],
+      "dynamic": true,
+      "dynamicReason": "shown only after an item is added"
+    },
+    "Dashboard_ItemsTable": {
+      "label": "Items table",
+      "elementClass": "ReadOnlyField",
+      "primary": {
+        "strategy": "getByRole",
+        "role": "table",
+        "name": "Items"
+      },
+      "fallbacks": [
+        {
+          "strategy": "css",
+          "value": "main table"
+        }
+      ]
+    }
+  }
+}

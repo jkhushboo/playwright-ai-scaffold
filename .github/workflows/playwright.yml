@@ -1,0 +1,228 @@
+# CI for the scaffold: meta -> smoke (environment gate) -> sharded ui + api -> merge + triage.
+# Jenkins users: the Jenkinsfile has the same shape.
+#
+# Configure per client (Settings -> Secrets and variables -> Actions):
+#   variables: TEST_ENV (e.g. qa)            secrets: APP_USERNAME, APP_PASSWORD, API_TOKEN
+#   optional:  APP_BASE_URL / API_BASE_URL secrets override config/environments/<TEST_ENV>.json
+# With no TEST_ENV variable the run uses config/project.json defaultEnvironment
+# (local = the bundled demo app, which Playwright starts itself).
+name: Playwright Tests
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  meta:
+    name: Framework self-tests (meta) and static gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx tsc --noEmit
+      - run: npm run test:meta
+      # Claude Code agents/commands are generated from the Copilot sources; drift fails here.
+      - run: npm run ai:sync -- --check
+      - run: npm run dsl:validate
+      # AI-generated specs: a passing, current handoff each; locator files: a current, clean probe each.
+      - run: npm run verify-generated -- --check
+      - run: npm run locator-probe -- --check --all
+      # Static review of the shipped scripts and page objects: error-level
+      # findings (hard sleeps, assertion-free tests, hardcoded credentials...)
+      # fail the build here, before any browser touches the app.
+      - run: npm run review-scripts -- --strict
+      # The skills' references/learned-patterns.md are generated from .learnings/patterns/;
+      # a hand edit or a forgotten `npm run learn-publish` fails here.
+      - run: npm run learn-publish -- --check
+      # Spider team memory: the installed copy matches vendor/spider, its tests pass, and
+      # nothing in spider/ looks like a secret or personal data.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm run spider:sync -- --check
+      - run: npm run spider:test
+      - run: npm run spider:check
+
+  smoke:
+    name: Smoke (environment health gate)
+    needs: meta
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:smoke
+        env:
+          TEST_ENV: ${{ vars.TEST_ENV }}
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          APP_USERNAME: ${{ secrets.APP_USERNAME }}
+          APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+          # The smoke gate is the likeliest place an environment outage shows up, so its
+          # results go to the healer too (the merge job picks up every results-* artifact).
+          QE_RESULTS_FILE: test-results/results-smoke.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-smoke
+          path: test-results/results-smoke.json
+          retention-days: 14
+          if-no-files-found: ignore
+
+  main:
+    name: UI + API suites (shard ${{ matrix.shardIndex }}/${{ matrix.shardTotal }})
+    needs: smoke
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shardIndex: [1, 2, 3, 4]
+        shardTotal: [4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Each shard re-runs the (seconds-long) smoke gate and auth-setup it depends on - Playwright
+      # includes dependency projects per shard, so every shard gets its own session.
+      - run: npx playwright test --project=api --project='ui*' --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
+        env:
+          # One JSON results file per shard, so the merge job can hand them all to the healer.
+          QE_RESULTS_FILE: test-results/results-${{ matrix.shardIndex }}.json
+          TEST_ENV: ${{ vars.TEST_ENV }}
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          APP_USERNAME: ${{ secrets.APP_USERNAME }}
+          APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+      - name: Upload complete test results and failure evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-${{ matrix.shardIndex }}
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+      # playwright.config.ts adds the "blob" reporter automatically when
+      # process.env.CI is set - that's the format merge-reports consumes.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blob-report-${{ matrix.shardIndex }}
+          path: blob-report
+          retention-days: 7
+      # The healer (npm run heal-analyze) needs every shard's JSON results.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.shardIndex }}
+          path: test-results/results-${{ matrix.shardIndex }}.json
+          retention-days: 14
+          if-no-files-found: ignore
+      # Each shard is a throwaway VM: upload its .flaky-trend/ file or the flaky signal is lost.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flaky-trend-${{ matrix.shardIndex }}
+          path: .flaky-trend
+          retention-days: 14
+          if-no-files-found: ignore # a shard with zero flaky tests writes nothing - that's fine
+
+  merge-reports:
+    name: Merge shard reports
+    needs: main
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: blob-report-*
+          merge-multiple: true
+          path: all-blob-reports
+      - run: npx playwright merge-reports --reporter=html ./all-blob-reports
+      - uses: actions/upload-artifact@v4
+        with:
+          name: html-report--merged
+          path: playwright-report
+          retention-days: 14
+      # Pull every shard's flaky-trend shard file back into one place and
+      # run the real aggregation step (analyzeSkillSignals.ts / npm run
+      # analyze-skills), so this run's flaky signal actually reaches
+      # skill-attention-report.json instead of being lost with the runner.
+      # Note on cross-run history: GitHub Actions artifacts only live for
+      # `retention-days`, so this gives the skill-curator agent a genuine,
+      # analyzable signal for THIS run (and recent runs, while their
+      # artifacts still exist) - it is not indefinite trend storage. If
+      # longer-lived trend history is needed, the next step is to persist
+      # .flaky-trend/ somewhere durable (e.g. a dedicated branch, or an
+      # external store) instead of relying on artifact retention; that's a
+      # deliberate scope cut here, not an oversight.
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: flaky-trend-*
+          merge-multiple: true
+          path: .flaky-trend
+        continue-on-error: true # ok if every shard had zero flaky tests and uploaded nothing
+      - run: npm run analyze-skills -- --days 30
+      # Failure triage: merge every shard's results, classify each failure
+      # against the known-error catalog and say whether this run looks like an
+      # environment problem. Diagnosis only - nothing is edited in CI.
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: results-*
+          merge-multiple: true
+          path: all-results
+        continue-on-error: true # a run whose shards never started has no results
+      - run: |
+          if ls all-results/*.json >/dev/null 2>&1; then
+            npm run heal-analyze -- all-results/*.json
+          else
+            echo "No shard results to analyze."
+          fi
+        continue-on-error: true # triage is advisory; it must never block the uploads after it
+      # ...but for AI-generated specs it is a gate: flaky (passed on retry) or quarantined
+      # generated specs block the merge unless the spec records // heal-accepted: <reason>.
+      - name: Heal gate for generated specs
+        id: heal_gate
+        continue-on-error: true
+        run: |
+          if [ -f heal-report.json ]; then npm run heal-gate -- heal-report.json; else npm run heal-gate -- --quarantine-only; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: heal-report
+          path: heal-report.json
+          retention-days: 14
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skill-attention-report
+          path: skill-attention-report.json
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Fail if the heal gate failed
+        if: steps.heal_gate.outcome == 'failure'
+        run: exit 1

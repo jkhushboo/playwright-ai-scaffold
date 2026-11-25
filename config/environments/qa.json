@@ -1,0 +1,7 @@
+{
+  "_comment": "Replace with the client's QA environment. Secrets (APP_USERNAME, APP_PASSWORD, API_TOKEN) never go here - .env locally, CI secrets in pipelines.",
+  "baseUrl": "https://qa.REPLACE_WITH_CLIENT_DOMAIN",
+  "apiBaseUrl": "https://qa-api.REPLACE_WITH_CLIENT_DOMAIN",
+  "startDemoApp": false,
+  "timeouts": { "test": 90000, "expect": 15000, "navigation": 30000 }
+}

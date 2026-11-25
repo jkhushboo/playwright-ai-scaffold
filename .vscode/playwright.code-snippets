@@ -1,0 +1,67 @@
+{
+  "Page Object": {
+    "scope": "typescript",
+    "prefix": "qe-page",
+    "body": [
+      "import { Page } from \"@playwright/test\";",
+      "import { BasePage } from \"../core/BasePage\";",
+      "import { LocatorRepository } from \"../core/LocatorRepository\";",
+      "import ${1:screen}Locators from \"../locators/${1:screen}.locators.json\";",
+      "",
+      "export class ${2:Screen}Page extends BasePage {",
+      "  constructor(page: Page) {",
+      "    super(page, LocatorRepository.load(${1:screen}Locators));",
+      "  }",
+      "",
+      "  async goto(): Promise<void> {",
+      "    await this.open(\"/${3:path}\");",
+      "  }",
+      "$0",
+      "}"
+    ]
+  },
+  "UI spec": {
+    "scope": "typescript",
+    "prefix": "qe-ui-spec",
+    "body": [
+      "import { test } from \"../../src/fixtures\";",
+      "import { ${1:Screen}Page } from \"../../src/pages/${1:Screen}Page\";",
+      "",
+      "test.describe(\"${2:Feature} @ui @regression @tc:${3:TC-000}\", () => {",
+      "  test(\"${4:behaviour}\", async ({ page, testData }) => {",
+      "    const screen = new ${1:Screen}Page(page);",
+      "    await screen.goto();",
+      "    $0",
+      "  });",
+      "});"
+    ]
+  },
+  "API spec": {
+    "scope": "typescript",
+    "prefix": "qe-api-spec",
+    "body": [
+      "import { test, expect } from \"../../src/fixtures\";",
+      "",
+      "test.describe(\"${1:Resource} API @api @regression\", () => {",
+      "  test(\"${2:behaviour} @op:${3:operationId}\", async ({ api, contract }) => {",
+      "    const res = await api.${4:get}(\"/${5:path}\");",
+      "    await expect(res).toHaveStatus(${6:200});",
+      "    expect(res).toMatchContract(contract, \"${3:operationId}\");",
+      "    $0",
+      "  });",
+      "});"
+    ]
+  },
+  "Locator entry": {
+    "scope": "json",
+    "prefix": "qe-locator",
+    "body": [
+      "\"${1:Screen}_${2:Button}${3:Name}\": {",
+      "  \"label\": \"${4:Visible label}\",",
+      "  \"elementClass\": \"${5|EditBox,Button,Link,Dropdown,Checkbox,DatePicker,ReadOnlyField|}\",",
+      "  \"primary\": { \"strategy\": \"${6|id,getByTestId,getByRole,getByLabel,css|}\", \"value\": \"${7}\" },",
+      "  \"fallbacks\": [{ \"strategy\": \"getByRole\", \"role\": \"${8:button}\", \"name\": \"${4:Visible label}\" }]",
+      "}"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "generatedBy": "npm run ai:sync",
+  "agent": "skill-curator",
+  "source": ".github/agents/skill-curator.agent.md",
+  "sourceHash": "77f4612058fe1e0e",
+  "skillsLoaded": [
+    "continuous-improvement",
+    "fix-knowledge-base"
+  ],
+  "patternIds": [],
+  "promptVersion": "42d40a64f4dc"
+}

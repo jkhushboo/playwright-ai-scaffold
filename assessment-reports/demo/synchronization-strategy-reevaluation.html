@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Synchronization Strategy - Post-Remediation Reassessment</title>
+  <style>
+    :root {
+      --navy:#12233f; --blue:#276ef1; --green:#147d64; --green-bg:#d9f3ea;
+      --amber:#b7791f; --amber-bg:#fff1c2; --red:#b42318; --red-bg:#fee4e2;
+      --ink:#172033; --muted:#5f6b7a; --line:#d9e2ef; --panel:#f7f9fc;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",Arial,sans-serif; color:var(--ink); background:#eef3f8; }
+    .hero { background:linear-gradient(125deg,var(--navy),#1d4c79); color:#fff; padding:38px max(24px,calc((100% - 1180px)/2)); }
+    .hero h1 { margin:6px 0 8px; font-size:34px; }
+    .hero p { margin:0; color:#d8e6f5; }
+    .wrap { max-width:1180px; margin:auto; padding:24px; }
+    .grid { display:grid; gap:16px; }
+    .cards { grid-template-columns:repeat(4,1fr); }
+    .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; box-shadow:0 3px 12px rgba(18,35,63,.05); }
+    .score { font-size:46px; line-height:1; font-weight:800; color:var(--navy); }
+    .grade { display:inline-block; margin-top:10px; border-radius:999px; background:var(--green-bg); color:#12644d; font-size:24px; font-weight:800; padding:7px 14px; }
+    .label { color:var(--muted); text-transform:uppercase; letter-spacing:.08em; font-size:12px; font-weight:700; }
+    h2 { color:var(--navy); margin:28px 0 12px; font-size:22px; }
+    h3 { color:var(--navy); margin:14px 0 8px; }
+    table { width:100%; border-collapse:collapse; background:#fff; }
+    th,td { border:1px solid var(--line); padding:10px; text-align:left; vertical-align:top; }
+    th { background:#dcecff; color:var(--navy); }
+    tr:nth-child(even) td { background:#fbfcfe; }
+    code { background:#edf2f7; border-radius:4px; padding:1px 4px; }
+    .check { display:inline-block; min-width:52px; border-radius:5px; padding:3px 7px; font-size:12px; font-weight:800; text-align:center; }
+    .pass { background:var(--green-bg); color:#12644d; }
+    .warn { background:var(--amber-bg); color:#7a5200; }
+    .fail { background:var(--red-bg); color:#912018; }
+    .status { display:inline-block; border-radius:999px; padding:4px 8px; font-size:12px; font-weight:800; }
+    .resolved { background:var(--green-bg); color:#12644d; }
+    .remaining { background:var(--amber-bg); color:#7a5200; }
+    .bar { height:9px; background:#e8edf4; border-radius:99px; overflow:hidden; margin-top:8px; }
+    .bar span { display:block; height:100%; }
+    .before { background:#8ea1b8; }
+    .after { background:var(--blue); }
+    .delta { font-weight:800; color:var(--green); }
+    .evidence { background:var(--panel); border:1px solid var(--line); border-radius:7px; padding:10px; }
+    .small { font-size:13px; }
+    .muted { color:var(--muted); }
+    .two { grid-template-columns:1fr 1fr; }
+    .finding { border-left:5px solid var(--amber); }
+    .finding.good { border-left-color:var(--green); }
+    ul { margin-top:6px; }
+    .footer { color:var(--muted); font-size:12px; border-top:1px solid var(--line); margin-top:28px; padding-top:16px; }
+    @media (max-width:850px) { .cards { grid-template-columns:1fr 1fr; } .two { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="label" style="color:#bcd3ec">Post-remediation reassessment</div>
+    <h1>synchronization-strategy</h1>
+    <p>Reassessment date: 2026-11-25 &nbsp;|&nbsp; Original baseline compared with remediated skill; baseline and unrelated files left unchanged</p>
+  </header>
+  <main class="wrap">
+    <section class="grid cards">
+      <div class="card"><div class="label">Baseline score</div><div class="score">75 / 100</div><div class="grade" style="background:#fff1c2;color:#7a5200">C</div></div>
+      <div class="card"><div class="label">Post-remediation score</div><div class="score">99 / 100</div><div class="grade">A</div></div>
+      <div class="card"><div class="label">Baseline checker</div><div class="score" style="font-size:34px">7 fail</div><p class="muted">2 warnings, 16 passes</p></div>
+      <div class="card"><div class="label">Post checker</div><div class="score" style="font-size:34px">0 fail</div><p class="muted">1 warning, 24 passes</p></div>
+    </section>
+
+    <h2>Score progression</h2>
+    <div class="grid two">
+      <div class="card">
+        <div class="label">Baseline</div>
+        <div class="score" style="font-size:38px">75</div>
+        <div class="bar"><span class="before" style="width:75%"></span></div>
+        <p class="muted">Grade C due to the P1 repository policy conflict and rubric convention.</p>
+      </div>
+      <div class="card">
+        <div class="label">Post-remediation</div>
+        <div class="score" style="font-size:38px">99</div>
+        <div class="bar"><span class="after" style="width:99%"></span></div>
+        <p class="muted"><span class="delta">+24 points</span> &nbsp; Grade A; no P1 issue remains.</p>
+      </div>
+    </div>
+
+    <h2>Section-wise before-and-after</h2>
+    <table>
+      <thead><tr><th>#</th><th>Section</th><th>Weight</th><th>Baseline</th><th>Post</th><th>Change / evidence</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Structure &amp; naming</td><td>10</td><td>10</td><td><strong>10</strong></td><td><span class="delta">No change</span>; structure, name, and references remain valid.</td></tr>
+        <tr><td>2</td><td>Frontmatter</td><td>15</td><td>14</td><td><strong>14</strong></td><td>No change. F6 warns on <code>user-invocable</code>: half of the 2-point check deducted (1 point) under the rubric.</td></tr>
+        <tr><td>3</td><td>Description quality</td><td>20</td><td>20</td><td><strong>20</strong></td><td>No change. D1/D2 and manual outcome/trigger criteria remain strong.</td></tr>
+        <tr><td>4</td><td>Body sections</td><td>20</td><td>0</td><td><strong>20</strong></td><td><span class="delta">+20</span>. B1-B6 now pass.</td></tr>
+        <tr><td>5</td><td>Instruction quality</td><td>15</td><td>11</td><td><strong>15</strong></td><td><span class="delta">+4</span>. Q2 and Q3 pass; imperative, real commands/names, and NEVER constraints meet manual criteria.</td></tr>
+        <tr><td>6</td><td>Scripts</td><td>10</td><td>10</td><td><strong>10</strong></td><td><span class="delta">No change</span>. No scripts folder is appropriate for these guidance-only steps.</td></tr>
+        <tr><td>7</td><td>Security &amp; safety</td><td>10</td><td>10</td><td><strong>10</strong></td><td>No change. C1-C3 pass; no secrets, destructive commands, or bypass checks.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Python checker: baseline versus post</h2>
+    <table>
+      <thead><tr><th>Check</th><th>Baseline</th><th>Post</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td>S1-S4</td><td><span class="check pass">PASS</span></td><td><span class="check pass">PASS</span></td><td>No structural/name regression.</td></tr>
+        <tr><td>F1-F5</td><td><span class="check pass">PASS</span></td><td><span class="check pass">PASS</span></td><td>Frontmatter remains valid.</td></tr>
+        <tr><td>F6</td><td><span class="check warn">WARN</span></td><td><span class="check warn">WARN</span></td><td><code>user-invocable</code> is still outside the checker whitelist. Retained by scope direction; structural checker mismatch only.</td></tr>
+        <tr><td>D1-D2</td><td><span class="check pass">PASS</span></td><td><span class="check pass">PASS</span></td><td>Length and trigger clause remain valid.</td></tr>
+        <tr><td>B1-B6</td><td><span class="check fail">FAIL</span></td><td><span class="check pass">PASS</span></td><td>All six body-heading checks now pass.</td></tr>
+        <tr><td>Q1</td><td><span class="check pass">PASS</span></td><td><span class="check pass">PASS</span></td><td>183 lines remain below the 500-line limit.</td></tr>
+        <tr><td>Q2</td><td><span class="check fail">FAIL</span></td><td><span class="check pass">PASS</span></td><td>Numbered steps are present.</td></tr>
+        <tr><td>Q3</td><td><span class="check warn">WARN</span></td><td><span class="check pass">PASS</span></td><td>Vague “etc.” wording was replaced.</td></tr>
+        <tr><td>X0</td><td><span class="check pass">PASS</span></td><td><span class="check pass">PASS</span></td><td>No scripts folder is appropriate.</td></tr>
+        <tr><td>C1-C3</td><td><span class="check pass">PASS</span></td><td><span class="check pass">PASS</span></td><td>No security or bypass finding.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Resolved baseline findings</h2>
+    <div class="grid two">
+      <div class="card finding good">
+        <h3><span class="status resolved">Resolved</span> networkidle repository conflict</h3>
+        <div class="evidence small">
+          [SKILL.md:84](/.claude/skills/synchronization-strategy/SKILL.md:84) now says never to use <code>waitForLoadState("networkidle")</code> or <code>waitUntil: "networkidle"</code>.
+          [Policy:31](/governance/ai-policy.md:31) forbids networkidle, and [UI rules:8](/.github/instructions/ui-tests.instructions.md:8) also exclude it.
+          [Reviewer:327](/src/reviewer/reviewSource.ts:327) detects networkidle and recommends a visible landmark, matching the remediated guidance.
+        </div>
+      </div>
+      <div class="card finding good">
+        <h3><span class="status resolved">Resolved</span> Navigation and wait registration</h3>
+        <div class="evidence small">
+          [SKILL.md:64](/.claude/skills/synchronization-strategy/SKILL.md:64) registers URL waits before navigation and pairs them with a landmark.
+          [SKILL.md:157](/.claude/skills/synchronization-strategy/SKILL.md:157) uses the correct <code>Promise.all([page.waitForURL(...), click])</code> pattern.
+          [Reviewer:575](/src/reviewer/reviewSource.ts:575) requires the wait before the trigger.
+        </div>
+      </div>
+      <div class="card finding good">
+        <h3><span class="status resolved">Resolved</span> Missing rubric structure and procedure</h3>
+        <div class="evidence small">
+          [When to use:13](/.claude/skills/synchronization-strategy/SKILL.md:13),
+          [Prerequisites:21](/.claude/skills/synchronization-strategy/SKILL.md:21),
+          [Steps:28](/.claude/skills/synchronization-strategy/SKILL.md:28),
+          [Validation:130](/.claude/skills/synchronization-strategy/SKILL.md:130),
+          [Examples:146](/.claude/skills/synchronization-strategy/SKILL.md:146), and
+          [Conventions/rules:79](/.claude/skills/synchronization-strategy/SKILL.md:79) now exist.
+        </div>
+      </div>
+      <div class="card finding good">
+        <h3><span class="status resolved">Resolved</span> Reviewer alignment gaps</h3>
+        <div class="evidence small">
+          [SKILL.md:98](/.claude/skills/synchronization-strategy/SKILL.md:98) covers force and one-time visibility branching.
+          Legacy waits and post-action response waits are addressed at [SKILL.md:103](/.claude/skills/synchronization-strategy/SKILL.md:103) and [SKILL.md:105](/.claude/skills/synchronization-strategy/SKILL.md:105).
+          Retry wording now refers to configured Playwright retries at [SKILL.md:92](/.claude/skills/synchronization-strategy/SKILL.md:92).
+        </div>
+      </div>
+    </div>
+
+    <h2>Remaining warnings and limitations</h2>
+    <div class="card finding">
+      <h3><span class="status remaining">Remaining warning</span> F6: user-invocable</h3>
+      <div class="evidence small">
+        <strong>Evidence:</strong> [SKILL.md:4](/.claude/skills/synchronization-strategy/SKILL.md:4) retains <code>user-invocable: true</code>.
+        [check_skill.py:24](/.claude/skills/assess-skill/scripts/check_skill.py:24) recognizes only name, description, license, allowed-tools, and metadata.
+        F6 warns and deducts 1 point (half of the 2-point rubric check).
+      </div>
+      <p><strong>Status:</strong> The key was intentionally retained. It is a checker whitelist mismatch, not a proven invalid repository or platform key. Platform documentation or repository precedent should decide whether to retain or remove it.</p>
+    </div>
+    <div class="card finding" style="margin-top:12px">
+      <h3><span class="status remaining">Optional</span> Reviewer coverage can be made more explicit</h3>
+      <p>The skill now covers the main SYNC behaviors, but <code>expect(await locator.isVisible())</code> (SYNC-004) is not named literally; only its control-flow/one-time-read equivalent is described. The 60-second timeout boundary (SYNC-007) is also not stated explicitly.</p>
+      <p><strong>Evidence:</strong> [SKILL.md:100](/.claude/skills/synchronization-strategy/SKILL.md:100) warns against one-time visibility branches; [reviewSource.ts:338](/src/reviewer/reviewSource.ts:338) detects non-retrying reads inside expect; [reviewSource.ts:440](/src/reviewer/reviewSource.ts:440) reports 60-second or longer timeouts.</p>
+      <p>These are optional P3 clarity improvements and do not create a failing checker check or a P1/P2 reliability issue.</p>
+    </div>
+
+    <h2>Repository-alignment verification</h2>
+    <table>
+      <thead><tr><th>Repository requirement</th><th>Skill behavior</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>No networkidle</td><td>Conventions say never to use networkidle.</td><td><span class="status resolved">Aligned</span></td></tr>
+        <tr><td>No waitForTimeout/sleeps</td><td>Steps and conventions prohibit fixed sleeps.</td><td><span class="status resolved">Aligned</span></td></tr>
+        <tr><td>No force or global timeout increase</td><td>Explicitly prohibited.</td><td><span class="status resolved">Aligned</span></td></tr>
+        <tr><td>Visible landmark after navigation/action</td><td>Navigation example asserts the destination heading.</td><td><span class="status resolved">Aligned</span></td></tr>
+        <tr><td>Register event/response wait before trigger</td><td>Numbered steps, conventions, and examples require this.</td><td><span class="status resolved">Aligned</span></td></tr>
+        <tr><td>Static reviewer result parity</td><td>Guidance covers sleep, networkidle, legacy waits, force, timeout, wait ordering, and result verification.</td><td><span class="status resolved">Aligned</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Clarity and technical correctness</h2>
+    <div class="card">
+      <ul>
+        <li>The navigation <code>Promise.all</code> form is technically correct: it starts <code>waitForURL</code> and the trigger concurrently, then awaits both.</li>
+        <li>The response example starts the promise before the click and then awaits it.</li>
+        <li>The landmark assertions are web-first and retrying.</li>
+        <li>The skill distinguishes visible outcome from network idle and fixed delays.</li>
+        <li>Validation instructions are concrete and independently checkable.</li>
+        <li>The Prerequisites section is limited to readiness signals and repository policy already supported by the skill, without unsupported setup assumptions.</li>
+      </ul>
+    </div>
+
+    <h2>Scope confirmation</h2>
+    <div class="card">
+      <p>The implementation changed only [SKILL.md](/.claude/skills/synchronization-strategy/SKILL.md). The reassessment creates this report only. It does not modify the rubric, checker, repository policy, reviewer implementation, UI instructions, baseline report, or other skills.</p>
+    </div>
+
+    <h2>Final assessment summary</h2>
+    <div class="card">
+      <p><strong>Post-remediation score: 99/100 (A).</strong> The body-section score increased from 0/20 to 20/20, and instruction quality increased from 11/15 to 15/15. The baseline 75/100 score improved because all six missing rubric body checks and both instruction-quality issues were corrected.</p>
+      <p>The networkidle P1 conflict is resolved: the skill now treats networkidle as prohibited and replaces it with URL or landmark synchronization. URL, response, and event waits are explicitly registered before triggers, and navigation examples pair wait registration with destination-state assertions.</p>
+      <p>The remaining F6 warning is an unresolved structural checker mismatch: <code>user-invocable</code> is retained for now, while the checker whitelist excludes it. Optional P3 improvements remain—explicitly naming SYNC-004 and the reviewer’s 60-second threshold—but they are not required for the score or policy alignment.</p>
+    </div>
+
+    <div class="footer">
+      Reassessment only. Original baseline report remains unchanged. Rubric, checker, policy, UI instructions, reviewer implementation, and all other skills/repository files were not modified.
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "_comment": "Public OrangeHRM demo environment. Credentials are supplied via ORANGEHRM_USERNAME and ORANGEHRM_PASSWORD; never store them here.",
+  "baseUrl": "https://opensource-demo.orangehrmlive.com",
+  "startDemoApp": false,
+  "timeouts": {
+    "test": 90000,
+    "expect": 15000,
+    "navigation": 30000
+  }
+}

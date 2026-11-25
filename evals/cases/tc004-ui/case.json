@@ -1,0 +1,72 @@
+{
+  "id": "tc004-ui",
+  "agent": "script-generator",
+  "prompt": "Use the script-generator agent on output/dsl/testcases/TC-004-reject-zero-quantity.dsl.json for environment local (the DSL is already locator-enriched). Follow its definition of done: npm run verify-generated -- --tc TC-004 --agent script-generator must pass. Do not commit.",
+  "outputs": [
+    "tests/ui/**/*.spec.ts",
+    "src/pages/*.ts"
+  ],
+  "required": [
+    {
+      "type": "contains",
+      "file": "tests/ui/**/*.spec.ts",
+      "pattern": "@tc:TC-004",
+      "description": "a spec traces to TC-004"
+    },
+    {
+      "type": "typecheck"
+    },
+    {
+      "type": "review"
+    },
+    {
+      "type": "run",
+      "grep": "@tc:TC-004",
+      "projects": [
+        "ui*"
+      ]
+    }
+  ],
+  "weighted": [
+    {
+      "type": "contains",
+      "file": "tests/ui/**/*.spec.ts",
+      "pattern": "@generated",
+      "weight": 1,
+      "description": "marked @generated",
+      "scope": "@tc:TC-004"
+    },
+    {
+      "type": "not-contains",
+      "file": "tests/ui/**/*.spec.ts",
+      "pattern": "waitForTimeout|networkidle|force:\\s*true",
+      "weight": 2,
+      "description": "no sleeps / networkidle / force",
+      "scope": "@tc:TC-004"
+    },
+    {
+      "type": "not-contains",
+      "file": "tests/ui/**/*.spec.ts",
+      "pattern": "page\\.locator\\(",
+      "weight": 2,
+      "description": "page objects only, no raw locators in specs",
+      "scope": "@tc:TC-004"
+    },
+    {
+      "type": "contains",
+      "file": "tests/ui/**/*.spec.ts",
+      "pattern": "Zero quantity check[\\s\\S]*(not\\.toContain|toHaveCount\\(0\\)|not\\.toBeVisible)",
+      "weight": 2,
+      "description": "verifies the rejected item was not created",
+      "scope": "@tc:TC-004"
+    },
+    {
+      "type": "contains",
+      "file": "tests/ui/**/*.spec.ts",
+      "pattern": "from \"(\\.\\./)+src/fixtures\"",
+      "weight": 1,
+      "description": "imports test/expect from src/fixtures",
+      "scope": "@tc:TC-004"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "generatedBy": "npm run ai:sync",
+  "agent": "step-parser",
+  "source": ".github/agents/step-parser.agent.md",
+  "sourceHash": "00fb41e348b9a2d8",
+  "skillsLoaded": [
+    "dsl-governance",
+    "verification-strategy"
+  ],
+  "patternIds": [],
+  "promptVersion": "f1b1d62174f2"
+}

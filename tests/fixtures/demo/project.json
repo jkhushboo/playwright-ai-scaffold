@@ -1,0 +1,58 @@
+{
+  "project": {
+    "name": "demo-app",
+    "displayName": "Demo App (replace with your client application)",
+    "owner": "qa-automation-lead@example.com"
+  },
+  "defaultEnvironment": "local",
+  "testCaseSources": {
+    "inbox": "testcases/inbox",
+    "formats": ["md", "txt", "csv", "xlsx", "docx", "feature"],
+    "idPattern": "^TC-[0-9]+",
+    "managementTool": "none"
+  },
+  "ui": {
+    "enabled": true,
+    "browsers": ["chromium"],
+    "auth": {
+      "strategy": "ui-form",
+      "loginPath": "/login",
+      "loginPageObject": "LoginPage"
+    },
+    "locatorSources": {
+      "order": ["html-source", "crawl", "playwright-mcp"],
+      "htmlSourcePath": "",
+      "crawlStartPaths": ["/login"]
+    },
+    "locatorNaming": "[ScreenContext_][ActionOrElementType][ElementName]",
+    "healthCheck": { "path": "/login", "locatorFile": "login", "locatorKey": "Login_EditUsername" }
+  },
+  "api": {
+    "enabled": true,
+    "openApiSpec": "demo-app/openapi.json",
+    "auth": { "strategy": "bearer-token", "tokenEnv": "API_TOKEN", "tokenEndpoint": "/api/auth/token" },
+    "healthPath": "/api/health",
+    "schemaDir": "src/api/schemas"
+  },
+  "layout": {
+    "pageObjects": "src/pages",
+    "locators": "src/locators",
+    "apiClients": "src/api/clients",
+    "uiSpecs": "tests/ui",
+    "apiSpecs": "tests/api",
+    "testData": "test-data",
+    "dsl": "output/dsl/testcases"
+  },
+  "testData": { "format": "json", "secretsFrom": "env" },
+  "tags": {
+    "required": ["@ui|@api"],
+    "traceability": "@tc:<TestCaseId>",
+    "apiOperation": "@op:<operationId>",
+    "suites": ["@smoke", "@regression"]
+  },
+  "reporting": { "html": true, "json": true, "junit": true },
+  "ai": {
+    "assistants": ["claude-code", "github-copilot"],
+    "humanApprovalRequired": true
+  }
+}

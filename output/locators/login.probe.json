@@ -1,0 +1,93 @@
+{
+  "page": "login",
+  "url": "/login",
+  "env": "local",
+  "probedAt": "2026-10-22T03:04:12.941Z",
+  "locatorFileHash": "5c472d837b19c8f3",
+  "results": {
+    "Login_EditUsername": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "id=username",
+        "count": 1,
+        "sample": "<input id=\"username\" name=\"username\" autocomplete=\"username\">"
+      },
+      "fallbacks": [
+        {
+          "candidate": "getByLabel=Username",
+          "count": 1
+        },
+        {
+          "candidate": "css=input[name='username']",
+          "count": 1
+        }
+      ]
+    },
+    "Login_EditPassword": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "id=password",
+        "count": 1,
+        "sample": "<input id=\"password\" name=\"password\" type=\"password\" autocomplete=\"current-password\">"
+      },
+      "fallbacks": [
+        {
+          "candidate": "getByLabel=Password",
+          "count": 1
+        },
+        {
+          "candidate": "css=input[name='password']",
+          "count": 1
+        }
+      ]
+    },
+    "Login_ButtonSignIn": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "id=signin",
+        "count": 1,
+        "sample": "<button id=\"signin\" type=\"submit\"></button>"
+      },
+      "fallbacks": [
+        {
+          "candidate": "getByRole=button:name=Sign In",
+          "count": 1
+        },
+        {
+          "candidate": "css=button[type='submit']",
+          "count": 1
+        }
+      ]
+    },
+    "Login_TextError": {
+      "dynamic": true,
+      "primary": {
+        "candidate": "getByTestId=login-error",
+        "count": 0
+      },
+      "fallbacks": [
+        {
+          "candidate": "getByRole=alert",
+          "count": 0
+        },
+        {
+          "candidate": "css=.error-banner",
+          "count": 0
+        }
+      ]
+    },
+    "App_NavShell": {
+      "dynamic": true,
+      "primary": {
+        "candidate": "getByTestId=app-shell-nav",
+        "count": 0
+      },
+      "fallbacks": [
+        {
+          "candidate": "getByRole=navigation",
+          "count": 0
+        }
+      ]
+    }
+  }
+}

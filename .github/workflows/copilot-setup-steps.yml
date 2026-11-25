@@ -1,0 +1,27 @@
+# Prepares the environment GitHub Copilot's coding agent works in when it is
+# assigned an issue (the job name must be exactly copilot-setup-steps).
+# It can then type-check, run the meta suite and run specs against the bundled
+# demo app or a configured environment before opening its pull request.
+name: Copilot Setup Steps
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/copilot-setup-steps.yml]
+  pull_request:
+    paths: [.github/workflows/copilot-setup-steps.yml]
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx tsc --noEmit

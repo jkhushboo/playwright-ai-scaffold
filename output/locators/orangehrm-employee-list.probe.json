@@ -1,0 +1,53 @@
+{
+  "page": "orangehrm-employee-list",
+  "url": "/web/index.php/pim/viewEmployeeList",
+  "env": "orangehrm",
+  "probedAt": "2026-11-17T11:35:59.001Z",
+  "locatorFileHash": "748eaf0bf3d7bc72",
+  "results": {
+    "OrangeHrmPim_MenuPim": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "getByRole=link:name=PIM",
+        "count": 1,
+        "sample": "<a data-v-6475d26d=\"\" class=\"oxd-main-menu-item active\" href=\"/web/index.php/pim/viewPimModule\"></a>"
+      },
+      "fallbacks": []
+    },
+    "OrangeHrmEmployeeList_LinkEmployeeList": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "getByRole=link:name=Employee List",
+        "count": 1,
+        "sample": "<a class=\"oxd-topbar-body-nav-tab-item\" href=\"#\"></a>"
+      },
+      "fallbacks": []
+    },
+    "OrangeHrmEmployeeList_Heading": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "getByRole=heading:name=Employee Information",
+        "count": 1,
+        "sample": "<h5 data-v-7b563373=\"\" data-v-b4b62742=\"\" class=\"oxd-text oxd-text--h5 oxd-table-filter-title\"></h5>"
+      },
+      "fallbacks": []
+    },
+    "OrangeHrmEmployeeList_InputSearch": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "css=div.oxd-input-group:has(label.oxd-label:text-is('Employee Name')) input[placeholder='Type for hints...']",
+        "count": 1,
+        "sample": "<input data-v-75e744cd=\"\" placeholder=\"Type for hints...\">"
+      },
+      "fallbacks": []
+    },
+    "OrangeHrmEmployeeList_InputSearchRcaInvalid": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "getByRole=textbox:name=Employee Search Missing",
+        "count": 0
+      },
+      "fallbacks": []
+    }
+  }
+}

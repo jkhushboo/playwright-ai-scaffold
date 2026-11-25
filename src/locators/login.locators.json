@@ -1,0 +1,100 @@
+{
+  "_comment": "Locator repository for the login screen of the bundled demo app. For a client app, regenerate candidates (npm run extract-html / npm run crawl / Playwright MCP), validate each by hand, then replace these values. Primary = most stable (id / data-testid / role), fallbacks in decreasing stability.",
+  "app": "demo-app",
+  "page": "login",
+  "url": "/login",
+  "requiresAuth": false,
+  "elements": {
+    "Login_EditUsername": {
+      "label": "Username",
+      "elementClass": "EditBox",
+      "primary": {
+        "strategy": "id",
+        "value": "username"
+      },
+      "fallbacks": [
+        {
+          "strategy": "getByLabel",
+          "value": "Username"
+        },
+        {
+          "strategy": "css",
+          "value": "input[name='username']"
+        }
+      ]
+    },
+    "Login_EditPassword": {
+      "label": "Password",
+      "elementClass": "EditBox",
+      "primary": {
+        "strategy": "id",
+        "value": "password"
+      },
+      "fallbacks": [
+        {
+          "strategy": "getByLabel",
+          "value": "Password"
+        },
+        {
+          "strategy": "css",
+          "value": "input[name='password']"
+        }
+      ]
+    },
+    "Login_ButtonSignIn": {
+      "label": "Sign In",
+      "elementClass": "Button",
+      "primary": {
+        "strategy": "id",
+        "value": "signin"
+      },
+      "fallbacks": [
+        {
+          "strategy": "getByRole",
+          "role": "button",
+          "name": "Sign In"
+        },
+        {
+          "strategy": "css",
+          "value": "button[type='submit']"
+        }
+      ]
+    },
+    "Login_TextError": {
+      "label": "Login error banner",
+      "elementClass": "ReadOnlyField",
+      "primary": {
+        "strategy": "getByTestId",
+        "value": "login-error"
+      },
+      "fallbacks": [
+        {
+          "strategy": "getByRole",
+          "role": "alert"
+        },
+        {
+          "strategy": "css",
+          "value": ".error-banner"
+        }
+      ],
+      "dynamic": true,
+      "dynamicReason": "shown only after a failed login"
+    },
+    "App_NavShell": {
+      "label": "Authenticated app shell navigation",
+      "elementClass": "ReadOnlyField",
+      "primary": {
+        "strategy": "getByTestId",
+        "value": "app-shell-nav"
+      },
+      "fallbacks": [
+        {
+          "strategy": "getByRole",
+          "role": "navigation"
+        }
+      ],
+      "dynamic": true,
+      "dynamicReason": "rendered on the page reached after a successful login"
+    }
+  }
+}

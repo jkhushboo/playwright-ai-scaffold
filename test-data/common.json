@@ -1,0 +1,10 @@
+{
+  "_comment": "Shared test data. Secrets as \"${ENV:VAR}\" only. Environment-specific overrides go in test-data/<env>.json.",
+  "items": {
+    "valid": { "name": "Sample item", "quantity": 3 },
+    "invalid": { "emptyName": { "name": "", "quantity": 1 }, "zeroQuantity": { "name": "Bad quantity", "quantity": 0 } }
+  },
+  "messages": {
+    "loginError": "Invalid username or password"
+  }
+}

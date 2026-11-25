@@ -1,0 +1,19 @@
+{
+  "_comment": "Live Playwright MCP snapshot of OrangeHRM Dashboard.",
+  "app": "orangehrm",
+  "page": "orangehrm-dashboard",
+  "url": "/web/index.php/dashboard/index",
+  "requiresAuth": true,
+  "elements": {
+    "OrangeHrmDashboard_Heading": {
+      "label": "Dashboard heading",
+      "elementClass": "ReadOnlyField",
+      "primary": {
+        "strategy": "getByRole",
+        "role": "heading",
+        "name": "Dashboard"
+      },
+      "fallbacks": []
+    }
+  }
+}

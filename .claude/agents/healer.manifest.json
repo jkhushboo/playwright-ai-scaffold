@@ -1,0 +1,11 @@
+{
+  "generatedBy": "npm run ai:sync",
+  "agent": "healer",
+  "source": ".github/agents/healer.agent.md",
+  "sourceHash": "b257480bcabeed25",
+  "skillsLoaded": [
+    "failure-healing"
+  ],
+  "patternIds": [],
+  "promptVersion": "9d7d5b293239"
+}

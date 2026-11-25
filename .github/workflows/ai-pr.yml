@@ -1,0 +1,41 @@
+# Gates for AI-generated tests on pull requests (AGENTS.md "who does what" and
+# governance/ai-policy.md made mechanical):
+#   1. every @generated spec has a passing, current handoff (npm run verify-generated -- --check)
+#   2. a PR that changes generated tests carries a Handoff-Note (npm run pr-handoff-check)
+#   3. the generated-file review gate and the locator probes still hold
+# Runtime gates (flaky / quarantined generated specs) run after the suites in playwright.yml (heal-gate).
+name: AI-generated test gates
+
+on:
+  pull_request:
+    paths: ["tests/**", "src/pages/**", "src/locators/**", "src/api/**", "output/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run verify-generated -- --check
+      - run: npm run review-scripts -- --strict
+      - run: npm run locator-probe -- --check --all
+      - run: npm run heal-gate -- --quarantine-only
+      - name: Handoff note for generated changes
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git diff --name-only "origin/$BASE_REF"...HEAD > changed-files.txt
+          printf '%s' "$PR_BODY" > pr-body.md
+          BOT=""
+          if [ "${{ github.event.pull_request.user.type }}" = "Bot" ]; then BOT="--bot"; fi
+          npm run pr-handoff-check -- --body-file pr-body.md --changed changed-files.txt $BOT

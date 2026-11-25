@@ -1,0 +1,76 @@
+{
+  "_comment": "Live Playwright MCP snapshot of OrangeHRM's login screen confirmed these accessible roles and names.",
+  "app": "orangehrm",
+  "page": "orangehrm-login",
+  "url": "/web/index.php/auth/login",
+  "requiresAuth": false,
+  "elements": {
+    "OrangeHrmLogin_Heading": {
+      "label": "Login heading",
+      "elementClass": "ReadOnlyField",
+      "primary": {
+        "strategy": "getByRole",
+        "role": "heading",
+        "name": "Login"
+      },
+      "fallbacks": []
+    },
+    "OrangeHrmLogin_InputUsername": {
+      "label": "Username",
+      "elementClass": "EditBox",
+      "primary": {
+        "strategy": "getByRole",
+        "role": "textbox",
+        "name": "Username"
+      },
+      "fallbacks": [
+        {
+          "strategy": "css",
+          "value": "input[name='username']"
+        }
+      ]
+    },
+    "OrangeHrmLogin_InputPassword": {
+      "label": "Password",
+      "elementClass": "EditBox",
+      "primary": {
+        "strategy": "getByRole",
+        "role": "textbox",
+        "name": "Password"
+      },
+      "fallbacks": [
+        {
+          "strategy": "css",
+          "value": "input[name='password']"
+        }
+      ]
+    },
+    "OrangeHrmLogin_ButtonSubmit": {
+      "label": "Login",
+      "elementClass": "Button",
+      "primary": {
+        "strategy": "getByRole",
+        "role": "button",
+        "name": "Login"
+      },
+      "fallbacks": [
+        {
+          "strategy": "css",
+          "value": "button[type='submit']"
+        }
+      ]
+    },
+    "OrangeHrmLogin_LinkPim": {
+      "label": "PIM menu after authentication",
+      "elementClass": "Link",
+      "primary": {
+        "strategy": "getByRole",
+        "role": "link",
+        "name": "PIM"
+      },
+      "fallbacks": [],
+      "dynamic": true,
+      "dynamicReason": "Rendered in the side navigation only after successful login"
+    }
+  }
+}

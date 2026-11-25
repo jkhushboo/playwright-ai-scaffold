@@ -1,0 +1,51 @@
+# Secrets and live sessions - never commit. AuthScaffold.ts writes the
+# authenticated browser state to .auth/<env>.json.
+.env
+.env.*.local
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
+all-blob-reports/
+.auth/
+
+# Continuous-improvement loop artifacts - regenerated, not source (see
+# .claude/skills/continuous-improvement/SKILL.md). Keep these local/CI-only,
+# not committed, so history doesn't turn into repeated merge noise.
+.flaky-trend/
+flaky-trend.json
+skill-corrections.jsonl
+skill-attention-report.json
+heal-report.json
+script-review-report.json
+
+# Build output and generated working files
+dist/
+logs/
+output/locator-candidates/
+docs/coverage-report.md
+
+# Editor/OS noise
+.DS_Store
+*.log
+npm-debug.log*
+
+# Learning loop (see .claude/skills/fix-knowledge-base/SKILL.md). The raw events in
+# .learnings/events/ and the approved patterns in .learnings/patterns/ ARE committed;
+# these are regenerated reports and CI scratch.
+learning-report.json
+learning-report.md
+learning-events/
+learning-store/
+
+# learn-prune output (a report; the decision is learn-approve --retire)
+.learnings/prune-candidates.json
+# verify-generated / eval scratch
+# replay results are a harness self-test; LIVE eval results are committed (learn-efficacy and
+# publishRequiresEval read them)
+evals/results/replay-*.json

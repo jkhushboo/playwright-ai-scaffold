@@ -1,0 +1,7 @@
+{
+  "_comment": "Headless runners for live evals. {prompt} and {agent} are substituted. CLI flags change between releases - check `claude --help` / `copilot --help` on the CI image and adjust here. Live runs need an authenticated CLI (Claude Code: ANTHROPIC_API_KEY or a logged-in seat; Copilot CLI: a Copilot seat with the CLI enabled by policy).",
+  "runners": {
+    "claude": { "command": "claude", "args": ["-p", "{prompt}", "--permission-mode", "acceptEdits", "--output-format", "json"], "timeoutMs": 1800000 },
+    "copilot": { "command": "copilot", "args": ["-p", "{prompt}", "--allow-all-tools"], "timeoutMs": 1800000 }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "project": {
+    "name": "orangehrm",
+    "displayName": "OrangeHRM"
+  },
+  "defaultEnvironment": "orangehrm",
+  "credentials": {
+    "usernameEnv": "ORANGEHRM_USERNAME",
+    "passwordEnv": "ORANGEHRM_PASSWORD"
+  },
+  "testCaseSources": {
+    "inbox": "testcases/inbox",
+    "formats": ["md", "txt", "csv", "xlsx", "docx", "feature"],
+    "idPattern": "^TC-?[0-9]+",
+    "managementTool": "none"
+  },
+  "ui": {
+    "enabled": true,
+    "browsers": ["chromium"],
+    "auth": {
+      "strategy": "ui-form",
+      "loginPath": "/web/index.php/auth/login",
+      "loginPageObject": "OrangeHrmLoginPage"
+    },
+    "locatorSources": {
+      "order": ["html-source", "crawl", "playwright-mcp"],
+      "htmlSourcePath": "",
+      "crawlStartPaths": ["/web/index.php/auth/login"]
+    },
+    "locatorNaming": "[ScreenContext_][ActionOrElementType][ElementName]"
+  },
+  "api": {
+    "enabled": false,
+    "auth": {
+      "strategy": "none"
+    }
+  },
+  "layout": {
+    "pageObjects": "src/pages",
+    "locators": "src/locators",
+    "apiClients": "src/api/clients",
+    "uiSpecs": "tests/ui",
+    "apiSpecs": "tests/api",
+    "testData": "test-data",
+    "dsl": "output/dsl/testcases"
+  },
+  "testData": {
+    "format": "json",
+    "secretsFrom": "env"
+  },
+  "tags": {
+    "required": ["@ui|@api"],
+    "traceability": "@tc:<TestCaseId>",
+    "suites": ["@smoke", "@regression"]
+  },
+  "reporting": {
+    "html": true,
+    "json": true,
+    "junit": true
+  },
+  "ai": {
+    "assistants": ["claude-code", "github-copilot"],
+    "humanApprovalRequired": true
+  }
+}

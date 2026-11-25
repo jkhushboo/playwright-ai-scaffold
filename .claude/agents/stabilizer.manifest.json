@@ -1,0 +1,12 @@
+{
+  "generatedBy": "npm run ai:sync",
+  "agent": "stabilizer",
+  "source": ".github/agents/stabilizer.agent.md",
+  "sourceHash": "05efcb1dd9479959",
+  "skillsLoaded": [
+    "execution-stabilization",
+    "failure-healing"
+  ],
+  "patternIds": [],
+  "promptVersion": "610901acec23"
+}

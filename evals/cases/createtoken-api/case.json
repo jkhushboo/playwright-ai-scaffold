@@ -1,0 +1,64 @@
+{
+  "id": "createtoken-api",
+  "agent": "api-test-generator",
+  "prompt": "Use the api-test-generator agent to cover the OpenAPI operation createToken for environment local. Follow its definition of done: npm run verify-generated -- --op createToken --agent api-test-generator must pass. Do not commit.",
+  "outputs": [
+    "tests/api/**/*.spec.ts",
+    "src/api/clients/*.ts"
+  ],
+  "required": [
+    {
+      "type": "contains",
+      "file": "tests/api/**/*.spec.ts",
+      "pattern": "@op:createToken",
+      "description": "a spec traces to createToken"
+    },
+    {
+      "type": "typecheck"
+    },
+    {
+      "type": "review"
+    },
+    {
+      "type": "run",
+      "grep": "@op:createToken",
+      "projects": [
+        "api"
+      ]
+    }
+  ],
+  "weighted": [
+    {
+      "type": "contains",
+      "file": "tests/api/**/*.spec.ts",
+      "pattern": "toMatchContract\\(contract, \"createToken\"\\)",
+      "weight": 2,
+      "description": "contract asserted",
+      "scope": "@op:createToken"
+    },
+    {
+      "type": "contains",
+      "file": "tests/api/**/*.spec.ts",
+      "pattern": "toHaveStatus\\(401\\)",
+      "weight": 2,
+      "description": "bad credentials -> 401 covered",
+      "scope": "@op:createToken"
+    },
+    {
+      "type": "not-contains",
+      "file": "tests/api/**/*.spec.ts",
+      "pattern": "demo-password|demo\\.user",
+      "weight": 2,
+      "description": "credentials from settings, not literals",
+      "scope": "@op:createToken"
+    },
+    {
+      "type": "contains",
+      "file": "tests/api/**/*.spec.ts",
+      "pattern": "@generated",
+      "weight": 1,
+      "description": "marked @generated",
+      "scope": "@op:createToken"
+    }
+  ]
+}

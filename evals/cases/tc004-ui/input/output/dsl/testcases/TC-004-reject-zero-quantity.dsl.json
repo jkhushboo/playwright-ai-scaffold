@@ -1,0 +1,15 @@
+{
+  "testCaseId": "TC-004",
+  "name": "adding an item with quantity 0 is rejected",
+  "tag": "@generated",
+  "pageObject": "DashboardPage",
+  "source": { "file": "testcases/inbox/TC-004-reject-zero-quantity.md" },
+  "steps": [
+    { "kind": "goto", "path": "/dashboard", "sourceStep": 1 },
+    { "kind": "verify", "locatorKey": "Dashboard_Heading", "action": "assertVisible", "sourceStep": 1 },
+    { "kind": "act", "locatorKey": "Dashboard_EditItemName", "action": "fill", "value": "Zero quantity check", "sourceStep": 2 },
+    { "kind": "act", "locatorKey": "Dashboard_EditItemQuantity", "action": "fill", "value": "0", "sourceStep": 2 },
+    { "kind": "act", "locatorKey": "Dashboard_ButtonAddItem", "action": "click", "sourceStep": 2 },
+    { "kind": "verify", "locatorKey": "Dashboard_Heading", "action": "assertVisible", "sourceStep": 3 }
+  ]
+}

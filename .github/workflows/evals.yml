@@ -1,0 +1,50 @@
+# Agent evals: did a change to an agent, prompt, skill or learned pattern make the
+# generated output better or worse? (evals/README.md)
+#
+#   - always: the harness self-test (replay of recorded outputs: reference scores 1, bad scores 0)
+#   - when a runner is configured: the live agents run headless on every case and are compared
+#     with evals/baseline.json - any case scoring below its baseline fails the PR.
+#       Claude Code: secret ANTHROPIC_API_KEY (or a Claude Code seat token) - repository variable EVAL_RUNNER=claude
+#       Copilot CLI: a Copilot seat with the CLI allowed by policy, token in COPILOT_GITHUB_TOKEN - EVAL_RUNNER=copilot
+name: Agent evals
+
+on:
+  pull_request:
+    paths: [".github/agents/**", ".github/prompts/**", ".claude/skills/**", ".learnings/patterns/**", "scripts/ai/**", "evals/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run ai:sync -- --check
+      - name: Harness self-test (recorded outputs)
+        run: |
+          npm run evals -- --runner replay --candidate good --out evals/results/replay-good.json
+          npm run evals -- --runner replay --candidate bad --case tc004-ui --skip run --out evals/results/replay-bad.json
+      - name: Live agents
+        if: vars.EVAL_RUNNER != ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+        run: |
+          if [ "${{ vars.EVAL_RUNNER }}" = "claude" ]; then npm i -g @anthropic-ai/claude-code; fi
+          if [ "${{ vars.EVAL_RUNNER }}" = "copilot" ]; then npm i -g @github/copilot; fi
+          npm run evals -- --runner "${{ vars.EVAL_RUNNER }}" --compare evals/baseline.json --out "evals/results/${{ vars.EVAL_RUNNER }}-pr-${{ github.event.pull_request.number }}.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: evals/results/*.json
+          retention-days: 30

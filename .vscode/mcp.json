@@ -1,0 +1,22 @@
+{
+  "servers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@0.0.83"
+      ]
+    },
+    "spider": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/scripts/spider/py.cjs",
+        "spider_mcp"
+      ],
+      "env": {
+        "SPIDER_WEB": "${workspaceFolder}/spider",
+        "SPIDER_ROOT": "${workspaceFolder}"
+      }
+    }
+  }
+}

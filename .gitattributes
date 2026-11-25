@@ -1,0 +1,12 @@
+# The git hook and the generated skill references must keep LF line endings on every platform:
+# a CRLF hook cannot run, and learn-publish --check compares the generated files exactly.
+.githooks/* text eol=lf
+.claude/skills/**/references/*.md text eol=lf
+.learnings/**/*.json text eol=lf
+
+# generated files compared byte-for-byte by --check gates: keep LF everywhere
+.claude/agents/** text eol=lf
+.claude/commands/** text eol=lf
+.claude/skills/**/references/*.md text eol=lf
+output/** text eol=lf
+evals/** text eol=lf

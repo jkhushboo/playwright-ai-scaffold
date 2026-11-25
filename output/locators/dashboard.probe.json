@@ -1,0 +1,92 @@
+{
+  "page": "dashboard",
+  "url": "/dashboard",
+  "env": "local",
+  "probedAt": "2026-10-22T03:04:12.673Z",
+  "locatorFileHash": "870b3d599f627b80",
+  "results": {
+    "Dashboard_Heading": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "getByRole=heading:name=Dashboard",
+        "count": 1,
+        "sample": "<h1></h1>"
+      },
+      "fallbacks": [
+        {
+          "candidate": "css=main h1",
+          "count": 1
+        }
+      ]
+    },
+    "Dashboard_EditItemName": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "id=itemName",
+        "count": 1,
+        "sample": "<input id=\"itemName\" name=\"name\" required=\"\">"
+      },
+      "fallbacks": [
+        {
+          "candidate": "getByLabel=Item name",
+          "count": 1
+        }
+      ]
+    },
+    "Dashboard_EditItemQuantity": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "id=itemQuantity",
+        "count": 1,
+        "sample": "<input id=\"itemQuantity\" name=\"quantity\" type=\"number\" min=\"1\">"
+      },
+      "fallbacks": [
+        {
+          "candidate": "getByLabel=Quantity",
+          "count": 1
+        }
+      ]
+    },
+    "Dashboard_ButtonAddItem": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "id=addItem",
+        "count": 1,
+        "sample": "<button id=\"addItem\" type=\"submit\"></button>"
+      },
+      "fallbacks": [
+        {
+          "candidate": "getByRole=button:name=Add item",
+          "count": 1
+        }
+      ]
+    },
+    "Dashboard_Notice": {
+      "dynamic": true,
+      "primary": {
+        "candidate": "getByTestId=notice",
+        "count": 0
+      },
+      "fallbacks": [
+        {
+          "candidate": "getByRole=status",
+          "count": 0
+        }
+      ]
+    },
+    "Dashboard_ItemsTable": {
+      "dynamic": false,
+      "primary": {
+        "candidate": "getByRole=table:name=Items",
+        "count": 1,
+        "sample": "<table aria-label=\"Items\"></table>"
+      },
+      "fallbacks": [
+        {
+          "candidate": "css=main table",
+          "count": 1
+        }
+      ]
+    }
+  }
+}

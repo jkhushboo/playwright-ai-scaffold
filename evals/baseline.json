@@ -1,0 +1,7 @@
+{
+  "_comment": "Set by the first LIVE run: npm run evals -- --runner claude --update-baseline (or copilot). Recorded reference outputs score 1.0 by construction, so they are the harness self-test (tests/meta/evals.spec.ts), not a baseline.",
+  "generatedAt": null,
+  "runner": null,
+  "mean": null,
+  "cases": []
+}

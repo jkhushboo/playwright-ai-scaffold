@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playwright AI Scaffold – Existing Skills Interim Assessment</title>
+  <style>
+    :root {
+      --navy: #16324f;
+      --blue: #2f6690;
+      --sky: #dbe9f4;
+      --slate: #4b5d6b;
+      --text: #1f2933;
+      --muted: #667788;
+      --line: #d8e0e8;
+      --panel: #f5f8fb;
+      --high: #a12d32;
+      --high-bg: #fdebec;
+      --medium: #9a6400;
+      --medium-bg: #fff4d6;
+      --low: #3d6b39;
+      --low-bg: #edf7e9;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: #eef2f5;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+    .report {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: var(--white);
+      box-shadow: 0 8px 30px rgba(22,50,79,.12);
+    }
+    .print-header, .print-footer { display: none; }
+    .cover {
+      min-height: 297mm;
+      padding: 32mm 22mm 24mm;
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(22,50,79,.98), rgba(47,102,144,.92)),
+        var(--navy);
+      color: var(--white);
+      page-break-after: always;
+    }
+    .cover:after {
+      content: "";
+      position: absolute;
+      right: -34mm;
+      bottom: 18mm;
+      width: 115mm;
+      height: 115mm;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50%;
+    }
+    .cover-brand {
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: 9pt;
+      opacity: .82;
+      border-bottom: 1px solid rgba(255,255,255,.35);
+      padding-bottom: 5mm;
+    }
+    .cover h1 {
+      margin: 72mm 0 6mm;
+      max-width: 155mm;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 36pt;
+      line-height: 1.08;
+      font-weight: 700;
+    }
+    .cover h2 {
+      margin: 0;
+      font-size: 18pt;
+      font-weight: 400;
+      opacity: .92;
+    }
+    .cover-meta {
+      position: absolute;
+      left: 22mm;
+      right: 22mm;
+      bottom: 24mm;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+      border-top: 1px solid rgba(255,255,255,.35);
+      padding-top: 6mm;
+      font-size: 9pt;
+    }
+    .cover-meta strong {
+      display: block;
+      margin-bottom: 1mm;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      opacity: .72;
+      font-size: 8pt;
+    }
+    .content { padding: 14mm 16mm 18mm; }
+    .section {
+      margin: 0 0 12mm;
+      page-break-inside: auto;
+    }
+    .section > h2 {
+      margin: 0 0 6mm;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20pt;
+      line-height: 1.15;
+      border-bottom: 2px solid var(--sky);
+      padding-bottom: 3mm;
+      page-break-after: avoid;
+    }
+    .section > h3 {
+      margin: 7mm 0 3mm;
+      color: var(--blue);
+      font-size: 12.5pt;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 3mm; }
+    ul, ol { margin: 2mm 0 4mm 5mm; padding-left: 5mm; }
+    li { margin: 1.2mm 0; }
+    .lede {
+      font-size: 11.5pt;
+      color: var(--slate);
+      border-left: 4px solid var(--blue);
+      padding: 4mm 5mm;
+      background: var(--panel);
+    }
+    .callout {
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--blue);
+      background: var(--panel);
+      padding: 4mm 5mm;
+      margin: 4mm 0;
+      page-break-inside: avoid;
+    }
+    .callout.warn { border-left-color: var(--medium); background: #fffaf0; }
+    .callout strong { color: var(--navy); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 3mm 0 5mm;
+      table-layout: fixed;
+      font-size: 8.7pt;
+      page-break-inside: auto;
+    }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; page-break-after: auto; }
+    th {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 600;
+      text-align: left;
+      border: 1px solid var(--navy);
+      padding: 2.3mm 2mm;
+      vertical-align: top;
+    }
+    td {
+      border: 1px solid var(--line);
+      padding: 2.2mm 2mm;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+    tbody tr:nth-child(even) td { background: #f8fafc; }
+    .score-table th:first-child, .score-table td:first-child { width: 24%; }
+    .score-table th:nth-child(2), .score-table td:nth-child(2) { width: 13%; }
+    .score-table th:nth-child(3), .score-table td:nth-child(3) { width: 63%; }
+    .finding-table th:nth-child(1), .finding-table td:nth-child(1) { width: 10%; }
+    .finding-table th:nth-child(2), .finding-table td:nth-child(2) { width: 12%; }
+    .finding-table th:nth-child(3), .finding-table td:nth-child(3) { width: 19%; }
+    .finding-table th:nth-child(4), .finding-table td:nth-child(4) { width: 24%; }
+    .finding-table th:nth-child(5), .finding-table td:nth-child(5) { width: 21%; }
+    .finding-table th:nth-child(6), .finding-table td:nth-child(6) { width: 14%; }
+    .checker-table th:nth-child(1), .checker-table td:nth-child(1) { width: 14%; }
+    .checker-table th:nth-child(2), .checker-table td:nth-child(2) { width: 15%; }
+    .checker-table th:nth-child(3), .checker-table td:nth-child(3) { width: 71%; }
+    .severity {
+      display: inline-block;
+      min-width: 17mm;
+      text-align: center;
+      border-radius: 10mm;
+      padding: 1mm 2mm;
+      font-weight: 700;
+      font-size: 8pt;
+    }
+    .severity.high { color: var(--high); background: var(--high-bg); border: 1px solid #e7adb0; }
+    .severity.medium { color: var(--medium); background: var(--medium-bg); border: 1px solid #e3c779; }
+    .severity.low { color: var(--low); background: var(--low-bg); border: 1px solid #b9d8b1; }
+    .badge {
+      display: inline-block;
+      border-radius: 12mm;
+      background: var(--sky);
+      color: var(--navy);
+      padding: 1mm 2.5mm;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .grade {
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .muted { color: var(--muted); }
+    .compact td, .compact th { padding: 1.6mm 1.7mm; }
+    .page-break { page-break-before: always; }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.6pt;
+      background: #edf2f6;
+      border-radius: 2px;
+      padding: .2mm .6mm;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    .toc {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2mm 8mm;
+      counter-reset: toc;
+    }
+    .toc div {
+      border-bottom: 1px solid var(--line);
+      padding: 2mm 0;
+    }
+    .toc span { color: var(--navy); font-weight: 700; }
+    @page {
+      size: A4;
+      margin: 17mm 14mm 16mm;
+      @top-left { content: "Playwright AI Scaffold"; color: #667788; font-size: 8pt; }
+      @top-right { content: "Existing Skills – Interim Assessment"; color: #667788; font-size: 8pt; }
+      @bottom-left { content: "Confidential assessment baseline"; color: #667788; font-size: 8pt; }
+      @bottom-right { content: "Page " counter(page) " of " counter(pages); color: #667788; font-size: 8pt; }
+    }
+    @media print {
+      body { background: white; font-size: 9.4pt; }
+      .report { width: auto; min-height: 0; margin: 0; box-shadow: none; }
+      .cover { width: 210mm; height: 297mm; margin: -17mm -14mm 0; }
+      .content { padding: 0; }
+      .print-header {
+        display: block;
+        position: fixed;
+        top: -12mm;
+        left: 0;
+        right: 0;
+        height: 8mm;
+        color: #667788;
+        font-size: 8pt;
+        border-bottom: 1px solid #d8e0e8;
+        padding-bottom: 2mm;
+      }
+      .print-header:before {
+        content: "Playwright AI Scaffold  |  Existing Skills – Interim Assessment";
+      }
+      .print-footer {
+        display: block;
+        position: fixed;
+        bottom: -11mm;
+        left: 0;
+        right: 0;
+        height: 8mm;
+        color: #667788;
+        font-size: 8pt;
+        border-top: 1px solid #d8e0e8;
+        padding-top: 2mm;
+        text-align: right;
+      }
+      .print-footer:after {
+        content: "Page " counter(page) " of " counter(pages);
+      }
+      a { color: var(--text); }
+    }
+    @media screen and (max-width: 900px) {
+      body { background: white; }
+      .report { width: 100%; min-height: 0; box-shadow: none; }
+      .cover { min-height: 620px; padding: 32px 28px; }
+      .cover h1 { margin-top: 280px; font-size: 32px; }
+      .content { padding: 24px 18px 40px; }
+      .toc { grid-template-columns: 1fr; }
+      table { font-size: 9px; }
+    }
+  </style>
+</head>
+<body>
+<div class="print-header" aria-hidden="true"></div>
+<div class="print-footer" aria-hidden="true"></div>
+<main class="report">
+  <section class="cover">
+    <div class="cover-brand">Playwright AI Scaffold · Assessment Series</div>
+    <h1>Existing Skills<br>Interim Assessment Report</h1>
+    <h2>Assessment coverage: 4 of 15 skills</h2>
+    <div class="cover-meta">
+      <div><strong>Report date</strong>20 November 2026</div>
+      <div><strong>Status</strong>Provisional evidence-based baseline</div>
+    </div>
+  </section>
+
+  <article class="content">
+    <section class="section" id="toc">
+      <h2>Report contents</h2>
+      <div class="toc">
+        <div><span>01</span> Executive Summary</div>
+        <div><span>02</span> Assessment Objective and Scope</div>
+        <div><span>03</span> Assessment Methodology</div>
+        <div><span>04</span> Skill-wise Assessment Scorecard</div>
+        <div><span>05</span> Key Strengths</div>
+        <div><span>06</span> Detailed Findings Register</div>
+        <div><span>07</span> Automated Checker Results</div>
+        <div><span>08</span> Structural vs Functional Gaps</div>
+        <div><span>09</span> Risks and Evidence Limitations</div>
+        <div><span>10</span> Next Steps</div>
+      </div>
+    </section>
+
+    <section class="section page-break" id="executive-summary">
+      <h2>1. Executive Summary</h2>
+      <p class="lede">Four of the 15 repository skills have been assessed qualitatively. The completed assessments indicate generally strong repository alignment, with the principal residual risks concentrated in workflow ownership, standalone completion criteria, API edge coverage, assertion execution detail, and structural discoverability.</p>
+
+      <table class="score-table">
+        <thead><tr><th>Skill</th><th>Provisional score</th><th>Main assessment theme</th></tr></thead>
+        <tbody>
+          <tr><td><strong>manual-to-playwright</strong></td><td><span class="grade">92/100</span><br>Grade A</td><td>Strong conversion workflow; repository-generated-output gate and team-memory integration need clearer ownership.</td></tr>
+          <tr><td><strong>api-testing-strategy</strong></td><td><span class="grade">82/100</span><br>Grade B</td><td>Mature core API assertions and data isolation; partial edge-case coverage gaps.</td></tr>
+          <tr><td><strong>assertion-strategy</strong></td><td><span class="grade">76/100</span><br>Grade B</td><td>Strong matcher rules; incomplete standalone execution structure and scaffold DSL capability boundary.</td></tr>
+          <tr><td><strong>continuous-improvement</strong></td><td><span class="grade">78/100</span><br>Grade B</td><td>Substantial implemented lifecycle; API taxonomy and structural coverage are incomplete.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Provisional status.</strong> All scores are provisional rubric scores, not official certifications or readiness approvals.
+      </div>
+
+      <p>The strongest overall pattern is that repository-specific agents and framework implementations are generally more complete than individual skill files. Specialist ownership must therefore be considered before labeling an omitted skill instruction as a defect.</p>
+    </section>
+
+    <section class="section" id="objective">
+      <h2>2. Assessment Objective and Scope</h2>
+      <p>Establish an evidence-based interim baseline for the existing skill set, distinguish structural rubric findings from functional repository gaps, and identify evidence that should guide later assessment work.</p>
+      <ul>
+        <li>Total repository skills: <strong>15</strong></li>
+        <li>Skills qualitatively assessed: <strong>4</strong></li>
+        <li>Skills not yet qualitatively assessed: <strong>11</strong></li>
+        <li>Modes considered: scaffold, repository standalone, and plain mode</li>
+      </ul>
+      <p>This report does not certify any skill or recommend remediation.</p>
+    </section>
+
+    <section class="section" id="methodology">
+      <h2>3. Assessment Methodology</h2>
+      <ol>
+        <li>Complete reading of each target <code>SKILL.md</code>.</li>
+        <li>Reading of supporting references and examples inside each completed skill folder.</li>
+        <li>Automated skill-checker output where available.</li>
+        <li>Comparison with repository agents, scripts, fixtures, tests, configuration, governance, and framework implementations.</li>
+        <li>Classification of findings as genuine functional gaps, repository-workflow alignment gaps, maintainability or duplication concerns, structural/rubric issues, or optional improvements.</li>
+      </ol>
+      <p>No live browser/API execution or repository modification was performed as part of this report.</p>
+    </section>
+
+    <section class="section page-break" id="scorecard">
+      <h2>4. Skill-wise Assessment Scorecard</h2>
+      <table class="score-table">
+        <thead><tr><th>Skill</th><th>Provisional rubric score</th><th>Key verified observations</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Manual-to-Playwright</strong></td><td><span class="grade">92/100</span><br>A</td><td><code>verify-generated</code>, Spider, locator probing, project configuration and the separate agent chain are verified in the repository. Residual concerns are agent-chain selection, final handoff/gate clarity and locator placeholder ownership.</td></tr>
+          <tr><td><strong>API Testing Strategy</strong></td><td><span class="grade">82/100</span><br>B</td><td>Strong contract-first assertions and cleanup/data isolation. Query/header, timeout/transient, header/cookie and failure-safe cleanup coverage remain partial.</td></tr>
+          <tr><td><strong>Assertion Strategy</strong></td><td><span class="grade">76/100</span><br>B</td><td>Strong matcher taxonomy and repository alignment. It lacks direct await guidance and the DSL/native-matcher boundary is not explicit.</td></tr>
+          <tr><td><strong>Continuous Improvement</strong></td><td><span class="grade">78/100</span><br>B</td><td>Strong implemented logging, aggregation, approval, publication and efficacy lifecycle. API taxonomy and structural discoverability remain incomplete.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="strengths">
+      <h2>5. Key Strengths</h2>
+      <ul>
+        <li>Clear repository-specific API assertion order: status, contract, business fields, and side effects.</li>
+        <li>Strong anti-pattern guidance for weak assertions, sleeps, force, global timeouts, and hiding failures.</li>
+        <li>Explicit separation of verification signals and assertion matcher implementation.</li>
+        <li>Generated-test gates, handoff artifacts, static review, and repeat verification are implemented and documented.</li>
+        <li>Human approval is mandatory for learned patterns and skill changes.</li>
+        <li>Learned patterns and flaky signals are measured rather than published automatically.</li>
+        <li>Specialized agents exist for parsing, locator sourcing, generation, review, stabilization, healing, and curation.</li>
+      </ul>
+    </section>
+
+    <section class="section page-break" id="findings">
+      <h2>6. Detailed Findings Register</h2>
+
+      <h3>Manual-to-Playwright</h3>
+      <table class="finding-table">
+        <thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Evidence</th><th>Risk / impact</th><th>Applicability</th></tr></thead>
+        <tbody>
+          <tr><td>MTP-01</td><td><span class="severity high">High</span></td><td>Agent-chain ownership boundary is not explicit.</td><td><code>.claude/skills/manual-to-playwright/SKILL.md:147</code>; <code>AGENTS.md:89</code>; <code>.github/agents/step-parser.agent.md:15</code>; <code>.github/agents/script-generator.agent.md:122</code>.</td><td>Repository conversions may bypass DSL, locator, review or stabilization ownership.</td><td>Scaffold; repository standalone</td></tr>
+          <tr><td>MTP-02</td><td><span class="severity high">High</span></td><td>Final <code>verify-generated</code> and handoff requirement is absent from standalone verification.</td><td><code>.claude/skills/manual-to-playwright/SKILL.md:103</code>; <code>governance/ai-policy.md:39</code>; <code>scripts/verifyGenerated.ts:178</code>.</td><td>Output may pass the skill checklist but remain non-mergeable under repository policy.</td><td>Scaffold; repository standalone</td></tr>
+          <tr><td>MTP-03</td><td><span class="severity high">High</span></td><td>Spider team-memory reuse is absent.</td><td><code>.claude/skills/manual-to-playwright/SKILL.md:64</code>; <code>AGENTS.md:77</code>; <code>.github/agents/script-generator.agent.md:40</code>; <code>package.json:48</code>.</td><td>Existing reusable code or known gotchas may be duplicated or missed.</td><td>Scaffold; repository standalone</td></tr>
+          <tr><td>MTP-04</td><td><span class="severity high">High</span></td><td><code>LOCATOR-TODO</code> guidance may conflict with repository blocking behavior.</td><td><code>.claude/skills/manual-to-playwright/SKILL.md:86</code>; <code>.github/agents/locator-strategist.agent.md:77</code>; <code>scripts/validateDsl.ts:77</code>.</td><td>Unverified locators may reach downstream generation instead of stopping the repository chain.</td><td>Scaffold; repository standalone</td></tr>
+          <tr><td>MTP-05</td><td><span class="severity medium">Medium</span></td><td><code>config/project.json</code> and environment configuration are not explicit prerequisites.</td><td><code>.claude/skills/manual-to-playwright/SKILL.md:14</code>; <code>config/project.json:7</code>; <code>.github/agents/script-generator.agent.md:55</code>.</td><td>Paths, environments, tags or test-data conventions may be inferred incorrectly.</td><td>Scaffold; repository standalone</td></tr>
+          <tr><td>MTP-06</td><td><span class="severity medium">Medium</span></td><td>Assertion, verification, synchronization and locator rules overlap specialist skills.</td><td><code>.claude/skills/manual-to-playwright/SKILL.md:72</code>; <code>.claude/skills/manual-to-playwright/SKILL.md:86</code>.</td><td>Parallel guidance may drift as specialist skills evolve.</td><td>All modes</td></tr>
+          <tr><td>MTP-07</td><td><span class="severity medium">Medium</span></td><td>Quality checklist omits generated-spec/handoff evidence.</td><td><code>.claude/skills/manual-to-playwright/references/quality-checklist.md:27</code>; <code>governance/ai-policy.md:39</code>; <code>scripts/verifyGenerated.ts:178</code>.</td><td>A test may be discovered and executed but remain stale or policy-ineligible.</td><td>Scaffold; repository standalone</td></tr>
+          <tr><td>MTP-08</td><td><span class="severity low">Low</span></td><td><code>spec.template.ts</code> is not explicitly referenced.</td><td><code>.claude/skills/manual-to-playwright/SKILL.md:103</code>; automated check <code>S4</code>.</td><td>Lower discoverability for plain-mode users.</td><td>Plain mode primarily</td></tr>
+          <tr><td>MTP-09</td><td><span class="severity low">Low</span></td><td>Missing explicit “When to use” body heading.</td><td><code>.claude/skills/manual-to-playwright/SKILL.md:7</code>; automated check <code>B1</code>.</td><td>Navigation/rubric issue; trigger information exists in frontmatter.</td><td>All modes</td></tr>
+          <tr><td>MTP-10</td><td><span class="severity low">Low</span></td><td><code>user-invocable</code> is an unrecognized rubric frontmatter key.</td><td><code>.claude/skills/manual-to-playwright/SKILL.md:5</code>; automated check <code>F6</code>.</td><td>No proven runtime conflict.</td><td>All modes</td></tr>
+        </tbody>
+      </table>
+
+      <h3>API Testing Strategy</h3>
+      <table class="finding-table">
+        <thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Evidence</th><th>Risk / impact</th><th>Applicability</th></tr></thead>
+        <tbody>
+          <tr><td>API-01</td><td><span class="severity medium">Medium</span></td><td>Query parameters and custom request headers are not fully explained.</td><td><code>.claude/skills/api-testing-strategy/SKILL.md:25</code>; <code>:53</code>; <code>src/api/ApiClient.ts:18</code>; <code>:68</code>; <code>:94</code>.</td><td>Filtered/paginated and header-dependent operations may be omitted or inconsistent.</td><td>API query/header scenarios</td></tr>
+          <tr><td>API-02</td><td><span class="severity medium">Medium</span></td><td>Timeout and documented transient-response behavior are incomplete.</td><td><code>.claude/skills/api-testing-strategy/SKILL.md:38</code>; <code>:92</code>; <code>src/api/ApiClient.ts:22</code>; <code>:97</code>.</td><td>Timeout or 429/5xx behavior may be omitted or misdesigned where documented.</td><td>API timeout/transient scenarios</td></tr>
+          <tr><td>API-03</td><td><span class="severity low">Low</span></td><td>Response-header and cookie validation is not covered as a general assertion path.</td><td><code>.claude/skills/api-testing-strategy/SKILL.md:38</code>; <code>src/api/ApiClient.ts:34</code>; <code>src/api/contract.ts:66</code>.</td><td>Scenario-specific APIs may lack guidance; not a general defect for every API.</td><td>Header/cookie-dependent APIs</td></tr>
+          <tr><td>API-04</td><td><span class="severity medium">Medium</span></td><td>Inline cleanup is not guaranteed after assertion/setup failure.</td><td><code>.claude/skills/api-testing-strategy/SKILL.md:63</code>; <code>tests/api/items.api.spec.ts:14</code>; <code>:32</code>; <code>src/fixtures/index.ts:52</code>.</td><td>Failed tests may leave server-side resources and contaminate later runs.</td><td>Mutable API test scenarios</td></tr>
+          <tr><td>API-05</td><td><span class="severity low">Low</span></td><td>Missing rubric body headings.</td><td><code>.claude/skills/api-testing-strategy/SKILL.md:3</code>; automated checks <code>B1, B2, B3, B5, B6</code>.</td><td>Structural discoverability weakness, not proven functional defect.</td><td>All modes</td></tr>
+          <tr><td>API-06</td><td><span class="severity low">Low</span></td><td>Frontmatter key warning.</td><td><code>.claude/skills/api-testing-strategy/SKILL.md:4</code>; automated check <code>F6</code>.</td><td>No proven runtime conflict.</td><td>All modes</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Assertion Strategy</h3>
+      <table class="finding-table">
+        <thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Evidence</th><th>Risk / impact</th><th>Applicability</th></tr></thead>
+        <tbody>
+          <tr><td>AS-01</td><td><span class="severity medium">Medium</span></td><td>Await requirement is not stated directly.</td><td><code>.claude/skills/assertion-strategy/SKILL.md:14</code>; <code>.claude/skills/script-review/references/rules.md:22</code>; <code>src/core/BasePage.ts:94</code>.</td><td>Agents may produce unawaited assertions even though repository review rejects them.</td><td>UI and API assertions</td></tr>
+          <tr><td>AS-02</td><td><span class="severity medium">Medium</span></td><td>The skill does not clearly distinguish three-action scaffold DSL actions from native matchers.</td><td><code>.claude/skills/assertion-strategy/SKILL.md:30</code>; <code>src/generator/dslTypes.ts:14</code>; <code>src/core/ElementTypes.ts:32</code>; <code>src/core/BasePage.ts:84</code>; native matchers remain in <code>src/fixtures/index.ts:18</code>.</td><td>Agents may confuse unavailable DSL actions with unavailable native Playwright capabilities.</td><td>Scaffold/UI; native matchers in custom specs</td></tr>
+          <tr><td>AS-03</td><td><span class="severity low">Low</span></td><td>Soft assertion guidance lacks an explicit independent/non-gating restriction.</td><td><code>.claude/skills/assertion-strategy/SKILL.md:35</code>; <code>.claude/skills/script-review/references/rules.md:19</code>.</td><td>Possible overuse risk; the existing hard/soft and final-failure guidance is already broad protection.</td><td>UI assertions</td></tr>
+          <tr><td>AS-04</td><td><span class="severity low">Low</span></td><td>No executable assertion example is embedded.</td><td><code>.claude/skills/assertion-strategy/SKILL.md:14</code>; <code>references/learned-patterns.md:1</code>; examples at <code>src/pages/LoginPage.ts:32</code> and <code>tests/api/items.api.spec.ts:14</code>.</td><td>Standalone usability depends on discovering separate repository examples.</td><td>All modes</td></tr>
+          <tr><td>AS-05</td><td><span class="severity low">Low</span></td><td>Missing rubric body headings and numbered execution steps.</td><td><code>.claude/skills/assertion-strategy/SKILL.md:14</code>; automated checks <code>B1–B6, Q2</code>.</td><td>Structural discoverability weakness.</td><td>All modes</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Continuous Improvement</h3>
+      <table class="finding-table">
+        <thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Evidence</th><th>Risk / impact</th><th>Applicability</th></tr></thead>
+        <tbody>
+          <tr><td>CI-01</td><td><span class="severity medium">Medium</span></td><td><code>api-testing-strategy</code> is absent from the valid correction taxonomy.</td><td><code>src/utils/skillAreas.ts:1</code>; <code>src/utils/logCorrection.ts:57</code>.</td><td>API contract/auth/client corrections may be classified under a neighboring category or require unmatched-signal handling.</td><td>API repository work</td></tr>
+          <tr><td>CI-02</td><td><span class="severity low">Low</span></td><td>Trigger list names only four agents in one paragraph.</td><td><code>.claude/skills/continuous-improvement/SKILL.md:33</code>; <code>.github/agents/script-reviewer.agent.md:35</code>; <code>.github/agents/stabilizer.agent.md:88</code>.</td><td>Enumeration may appear incomplete, but independent triggers and scope ownership already exist.</td><td>Repository agent chain</td></tr>
+          <tr><td>CI-03</td><td><span class="severity low">Low</span></td><td>Flaky retries are heuristically attributed to synchronization and stabilization.</td><td><code>src/utils/analyzeSkillSignals.ts:121</code>; <code>.github/agents/skill-curator.agent.md:29</code>.</td><td>Ranking may overstate two areas, but curator investigation is required before any change.</td><td>Repository stabilization</td></tr>
+          <tr><td>CI-04</td><td><span class="severity low">Low</span></td><td>No runnable end-to-end example is embedded.</td><td><code>.claude/skills/continuous-improvement/SKILL.md:33</code>; <code>src/utils/logCorrection.ts:12</code>; <code>.github/agents/skill-curator.agent.md:15</code>.</td><td>Users must assemble logging, analysis, approval, publication and efficacy from multiple sources.</td><td>All repository modes</td></tr>
+          <tr><td>CI-05</td><td><span class="severity low">Low</span></td><td>Missing rubric body headings and numbered steps.</td><td><code>.claude/skills/continuous-improvement/SKILL.md:15</code>; automated checks <code>B1–B5, Q2</code>.</td><td>Structural discoverability weakness.</td><td>All modes</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section page-break" id="checkers">
+      <h2>7. Automated Checker Results</h2>
+      <p>Actual automated checker output is available for four of the 15 skills. No actual checker output was found or supplied for the remaining 11 skills.</p>
+
+      <h3>Manual-to-Playwright</h3>
+      <table class="checker-table compact">
+        <thead><tr><th>Check</th><th>Status</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>S1–S3</td><td>Pass</td><td>SKILL.md exists, recognized location and known subfolders.</td></tr>
+          <tr><td>S4</td><td>Fail</td><td><code>assets/spec.template.ts</code> is not referenced from SKILL.md.</td></tr>
+          <tr><td>F1–F5</td><td>Pass</td><td>Valid frontmatter and required fields.</td></tr>
+          <tr><td>F6</td><td>Warning</td><td>Unknown key: <code>user-invocable</code>.</td></tr>
+          <tr><td>D1–D2</td><td>Pass</td><td>Description length and “when” clause valid.</td></tr>
+          <tr><td>B1</td><td>Fail</td><td>Missing “When to use” section.</td></tr>
+          <tr><td>B2–B6</td><td>Pass except B1</td><td>Prerequisites, steps, validation, examples and conventions/rules present.</td></tr>
+          <tr><td>Q1–Q3</td><td>Pass</td><td>Length, numbered steps and vague-filler checks pass.</td></tr>
+          <tr><td>X0, C1–C3</td><td>Pass</td><td>No scripts needed; security and safety checks pass.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>API Testing Strategy</h3>
+      <table class="checker-table compact">
+        <tbody>
+          <tr><td>S1–S4</td><td>Pass</td><td>Structure and supporting-file references pass.</td></tr>
+          <tr><td>F1–F5</td><td>Pass</td><td>Frontmatter fields pass.</td></tr>
+          <tr><td>F6</td><td>Warning</td><td>Unknown keys: <code>argument-hint</code>, <code>user-invocable</code>.</td></tr>
+          <tr><td>D1–D2</td><td>Pass</td><td>Description quality checks pass.</td></tr>
+          <tr><td>B1, B2, B3, B5, B6</td><td>Fail</td><td>Missing “When to use”, “Prerequisites”, “Steps”, “Examples” and “Conventions/rules” headings.</td></tr>
+          <tr><td>B4</td><td>Pass</td><td>Validation section present.</td></tr>
+          <tr><td>Q1–Q3</td><td>Pass</td><td>Length, numbered steps and vague-filler checks pass.</td></tr>
+          <tr><td>X0, C1–C3</td><td>Pass</td><td>No scripts needed; security and safety pass.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Assertion Strategy</h3>
+      <table class="checker-table compact">
+        <tbody>
+          <tr><td>S1–S4</td><td>Pass</td><td>Structure and supporting-file references pass.</td></tr>
+          <tr><td>F1–F5</td><td>Pass</td><td>Frontmatter fields pass.</td></tr>
+          <tr><td>F6</td><td>Warning</td><td>Unknown key: <code>user-invocable</code>.</td></tr>
+          <tr><td>D1–D2</td><td>Pass</td><td>Description quality checks pass.</td></tr>
+          <tr><td>B1–B6</td><td>Fail</td><td>B1, B2, B3, B4, B5 and B6 all fail in the actual checker.</td></tr>
+          <tr><td>Q1, Q3</td><td>Pass</td><td>Length and vague-filler checks pass.</td></tr>
+          <tr><td>Q2</td><td>Fail</td><td>No numbered list of steps.</td></tr>
+          <tr><td>X0, C1–C3</td><td>Pass</td><td>No scripts needed; security and safety pass.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Continuous Improvement</h3>
+      <table class="checker-table compact">
+        <tbody>
+          <tr><td>S1–S4</td><td>Pass</td><td>Structure and supporting-file references pass.</td></tr>
+          <tr><td>F1–F5</td><td>Pass</td><td>Frontmatter fields pass.</td></tr>
+          <tr><td>F6</td><td>Warning</td><td>Unknown key: <code>user-invocable</code>.</td></tr>
+          <tr><td>D1–D2</td><td>Pass</td><td>Description quality checks pass.</td></tr>
+          <tr><td>B1–B5</td><td>Fail</td><td>Missing “When to use”, “Prerequisites”, “Steps”, “Validation” and “Examples” headings.</td></tr>
+          <tr><td>B6</td><td>Pass</td><td>“Conventions/rules” section present.</td></tr>
+          <tr><td>Q1, Q3</td><td>Pass</td><td>Length and vague-filler checks pass.</td></tr>
+          <tr><td>Q2</td><td>Fail</td><td>No numbered list of steps.</td></tr>
+          <tr><td>X0, C1–C3</td><td>Pass</td><td>No scripts needed; security and safety pass.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout warn"><strong>Checker interpretation:</strong> Structural failures identify rubric section and discoverability gaps. They are not, by themselves, evidence of a functional defect.</div>
+
+      <h3>Remaining 11 skills</h3>
+      <table class="compact">
+        <thead><tr><th>Coverage</th><th>Checker status</th></tr></thead>
+        <tbody>
+          <tr><td>Skills 5–15</td><td><span class="badge">Missing evidence</span></td></tr>
+          <tr><td>Qualitative coverage</td><td>Not yet assessed</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section page-break" id="classification">
+      <h2>8. Structural Issues vs Functional/Workflow Gaps</h2>
+      <table>
+        <thead><tr><th>Category</th><th>Evidence basis</th><th>Assessment treatment</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Strong functional alignment</strong></td><td>Existing <code>BasePage</code>, fixtures, API matchers, traceability, verification gates and approval process.</td><td>Retain; these are verified strengths.</td></tr>
+          <tr><td><strong>Functional gaps</strong></td><td>Await instruction, API edge cases, failure-safe cleanup, final gate visibility and locator placeholder conflict.</td><td>Track by evidence and severity.</td></tr>
+          <tr><td><strong>Workflow alignment gaps</strong></td><td>Agent-chain boundary, team-memory lookup and repository configuration prerequisites.</td><td>Distinguish from generic skill quality.</td></tr>
+          <tr><td><strong>Maintainability concerns</strong></td><td>Repeated specialist guidance and narrow correction taxonomy.</td><td>Monitor for drift.</td></tr>
+          <tr><td><strong>Structural/rubric issues</strong></td><td>Missing headings, unrecognized frontmatter keys and missing numbered steps.</td><td>Do not classify as functional defects by themselves.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="risks">
+      <h2>9. Risks and Evidence Limitations</h2>
+      <h3>Principal risks</h3>
+      <ol>
+        <li>Manual repository conversions may bypass governed DSL, locator, review or stabilization ownership.</li>
+        <li>Generated repository output may not clearly carry final gate and handoff obligations.</li>
+        <li>API edge scenarios may receive less explicit coverage than core CRUD scenarios.</li>
+        <li>Assertion guidance may be interpreted without direct await or scaffold DSL boundaries.</li>
+        <li>Structural rubric failures may be mistaken for functional defects unless kept separate.</li>
+      </ol>
+
+      <h3>Evidence limitations</h3>
+      <ul>
+        <li>Eleven of 15 skills remain unassessed.</li>
+        <li>No live application or API execution was performed solely for this interim report.</li>
+        <li>The four scores are provisional rubric estimates, not official certifications.</li>
+        <li>Several learned-pattern references contain no approved patterns, limiting historical evidence.</li>
+        <li>The external Playbook reference cited by some skills was not found as a repository file.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="next-steps">
+      <h2>10. Next Steps</h2>
+      <p>No remediation is recommended or performed at this stage.</p>
+      <ol>
+        <li>Continue qualitative assessment of the remaining 11 skills.</li>
+        <li>Preserve later findings in the same structured evidence format.</li>
+        <li>Re-run structural checkers for all 15 skills.</li>
+        <li>Consolidate duplicate or competing findings after all skills are assessed.</li>
+        <li>Only then establish ranked remediation priorities.</li>
+      </ol>
+      <div class="callout"><strong>Baseline status:</strong> 4 of 15 skills assessed; 11 skills marked as not yet qualitatively assessed and excluded from the final completeness claim.</div>
+    </section>
+  </article>
+</main>
+</body>
+</html>

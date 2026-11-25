@@ -1,0 +1,8 @@
+{
+  "_comment": "Bundled demo app (npm run demo-app). Playwright starts it automatically for TEST_ENV=local. No secrets in this file - they come from .env / CI secrets.",
+  "baseUrl": "http://127.0.0.1:4310",
+  "apiBaseUrl": "http://127.0.0.1:4310",
+  "startDemoApp": true,
+  "timeouts": { "test": 60000, "expect": 10000, "navigation": 30000 },
+  "credentialsDefault": { "username": "demo.user", "password": "demo-password" }
+}

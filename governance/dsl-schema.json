@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "governance/dsl-schema.json",
+  "title": "Test case DSL",
+  "description": "Intermediate, tool-neutral representation of one manual test case, written by step-parser and enriched by locator-strategist. UI steps (goto/act/verify) and API steps (request/expectResponse) can be mixed in one test case. Extend per client; keep src/generator/dslTypes.ts in step.",
+  "type": "object",
+  "required": ["name", "tag", "steps"],
+  "additionalProperties": false,
+  "properties": {
+    "_comment": { "type": "string" },
+    "testCaseId": { "type": "string", "description": "Id from the source test case; becomes the @tc:<id> tag." },
+    "name": { "type": "string", "minLength": 3 },
+    "tag": { "type": "string", "pattern": "^@[a-z0-9-]+$" },
+    "pageObject": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*Page$", "description": "Required when the test case has UI steps." },
+    "source": {
+      "type": "object",
+      "properties": { "file": { "type": "string" }, "tool": { "type": "string" }, "url": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "preconditions": { "type": "array", "items": { "type": "string" } },
+    "testData": { "type": "object", "description": "Keys referenced by steps as ${data.<key>}; secrets as ${ENV:VAR}." },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object", "required": ["kind"], "additionalProperties": false,
+            "properties": { "kind": { "const": "goto" }, "path": { "type": "string" }, "sourceStep": { "type": "integer" } }
+          },
+          {
+            "type": "object", "required": ["kind", "locatorKey", "action"], "additionalProperties": false,
+            "properties": {
+              "kind": { "const": "act" },
+              "locatorKey": { "type": "string", "minLength": 1 },
+              "action": { "enum": ["fill", "clear", "pickDate", "selectOption", "check", "uncheck", "click"] },
+              "value": { "type": "string" },
+              "sourceStep": { "type": "integer" }
+            }
+          },
+          {
+            "type": "object", "required": ["kind", "locatorKey", "action"], "additionalProperties": false,
+            "properties": {
+              "kind": { "const": "verify" },
+              "locatorKey": { "type": "string", "minLength": 1 },
+              "action": { "enum": ["assertText", "assertVisible", "assertValue"] },
+              "expected": { "type": "string" },
+              "exact": { "type": "boolean" },
+              "sourceStep": { "type": "integer" }
+            }
+          },
+          {
+            "type": "object", "required": ["kind", "operationId"], "additionalProperties": false,
+            "properties": {
+              "kind": { "const": "request" },
+              "operationId": { "type": "string" },
+              "pathParams": { "type": "object" },
+              "body": {},
+              "saveAs": { "type": "string" },
+              "sourceStep": { "type": "integer" }
+            }
+          },
+          {
+            "type": "object", "required": ["kind", "status"], "additionalProperties": false,
+            "properties": {
+              "kind": { "const": "expectResponse" },
+              "status": { "type": "integer", "minimum": 100, "maximum": 599 },
+              "contract": { "type": "boolean", "description": "Validate the body against the OpenAPI response schema." },
+              "fields": { "type": "object", "description": "JSON-path-like field -> expected value." },
+              "sourceStep": { "type": "integer" }
+            }
+          }
+        ]
+      }
+    },
+    "manualSteps": {
+      "type": "array",
+      "description": "Steps that cannot be automated (captcha, physical device, human judgement) - carried as // MANUAL: notes.",
+      "items": { "type": "object", "required": ["sourceStep", "reason"], "properties": { "sourceStep": { "type": "integer" }, "reason": { "type": "string" } } }
+    }
+  }
+}

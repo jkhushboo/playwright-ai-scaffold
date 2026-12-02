@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "skillId": "dsl-governance",
+  "decisions": [
+    {"findingId": "dsl-governance-F6", "decision": "SKIP", "rationale": "not provided"},
+    {"findingId": "dsl-governance-B1", "decision": "APPROVE", "rationale": "not provided"},
+    {"findingId": "dsl-governance-B2", "decision": "APPROVE", "rationale": "not provided"},
+    {"findingId": "dsl-governance-B3", "decision": "APPROVE", "rationale": "not provided"},
+    {"findingId": "dsl-governance-B5", "decision": "APPROVE", "rationale": "not provided"},
+    {"findingId": "dsl-governance-B6", "decision": "APPROVE", "rationale": "not provided"}
+  ]
+}

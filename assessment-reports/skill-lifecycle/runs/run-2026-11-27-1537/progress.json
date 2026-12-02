@@ -1,0 +1,2804 @@
+{
+  "schemaVersion": 3,
+  "runId": "run-2026-11-27-1537",
+  "manifestSha256": "9cdcbc5dccd7d658408c34ba88a4101f8854c5f39431237cc7c79fe73cc752bb",
+  "createdAt": "2026-11-27T10:16:28Z",
+  "updatedAt": "2026-12-01T13:50:52Z",
+  "workflowPhase": "BASELINE",
+  "resumePhase": null,
+  "baselineComplete": false,
+  "remediationGate": "PER_SKILL",
+  "active": {
+    "stage": "baseline",
+    "skillId": "execution-stabilization",
+    "attemptId": "20261201T192051Z-9a600c00"
+  },
+  "skills": {
+    "api-testing-strategy": {
+      "state": "COMPLETED",
+      "attempts": [
+        {
+          "attemptId": "20261127T162717Z-2bf9c552",
+          "stage": "baseline",
+          "state": "COMPLETED",
+          "phase": "COMPLETED",
+          "startedAt": "2026-11-27T10:57:17Z",
+          "checkerExitCode": 1,
+          "checkerJson": "skills/api-testing-strategy/attempts/20261127T162717Z-2bf9c552/checker.json",
+          "stderr": "skills/api-testing-strategy/attempts/20261127T162717Z-2bf9c552/stderr.txt",
+          "assessmentJson": "skills/api-testing-strategy/attempts/20261127T162717Z-2bf9c552/assessment.json",
+          "report": "skills/api-testing-strategy/attempts/20261127T162717Z-2bf9c552/baseline-report-validated.md",
+          "finishedAt": "2026-11-27T10:57:25Z",
+          "failureCount": 5,
+          "warningCount": 1,
+          "completedAt": "2026-12-01T10:51:30Z"
+        }
+      ],
+      "baseline": {
+        "attemptId": "20261127T162717Z-2bf9c552",
+        "assessmentJson": "skills/api-testing-strategy/attempts/20261127T162717Z-2bf9c552/assessment.json",
+        "report": "skills/api-testing-strategy/attempts/20261127T162717Z-2bf9c552/baseline-report-validated.md",
+        "sectionScores": {
+          "Structure & naming": 10,
+          "Frontmatter": 14,
+          "Description quality": 20,
+          "Body sections": 4,
+          "Instruction quality": 15,
+          "Scripts": 10,
+          "Security & safety": 10
+        },
+        "totalScore": 83,
+        "grade": "B",
+        "completedAt": "2026-12-01T10:51:30Z",
+        "sourceFiles": [
+          {
+            "path": "SKILL.md",
+            "sha256": "1f690d0f1ac2cff43d43bfcbea2099666c833976e53173b26acfb4c5477ba60c"
+          }
+        ]
+      },
+      "blockReason": null,
+      "lifecyclePhase": "COMPLETED",
+      "baselineFiles": [
+        {
+          "path": "SKILL.md",
+          "sha256": "1f690d0f1ac2cff43d43bfcbea2099666c833976e53173b26acfb4c5477ba60c"
+        }
+      ],
+      "finalComparison": {
+        "report": "skills/api-testing-strategy/post-remediation-comparison.md",
+        "comparisonJson": "skills/api-testing-strategy/comparison.json",
+        "completedAt": "2026-12-01T13:03:20Z"
+      }
+    },
+    "assertion-strategy": {
+      "state": "COMPLETED",
+      "attempts": [
+        {
+          "attemptId": "20261201T183320Z-ed9598c0",
+          "stage": "baseline",
+          "state": "COMPLETED",
+          "phase": "COMPLETED",
+          "startedAt": "2026-12-01T13:03:20Z",
+          "checkerExitCode": 1,
+          "checkerJson": "skills/assertion-strategy/attempts/20261201T183320Z-ed9598c0/checker.json",
+          "stderr": "skills/assertion-strategy/attempts/20261201T183320Z-ed9598c0/stderr.txt",
+          "assessmentJson": "skills/assertion-strategy/attempts/20261201T183320Z-ed9598c0/assessment.json",
+          "report": "skills/assertion-strategy/attempts/20261201T183320Z-ed9598c0/baseline-report.md",
+          "finishedAt": "2026-12-01T13:03:20Z",
+          "failureCount": 7,
+          "warningCount": 1,
+          "completedAt": "2026-12-01T13:06:13Z"
+        }
+      ],
+      "baseline": {
+        "attemptId": "20261201T183320Z-ed9598c0",
+        "assessmentJson": "skills/assertion-strategy/attempts/20261201T183320Z-ed9598c0/assessment.json",
+        "report": "skills/assertion-strategy/attempts/20261201T183320Z-ed9598c0/baseline-report.md",
+        "sectionScores": {
+          "Structure & naming": 10,
+          "Frontmatter": 14,
+          "Description quality": 20,
+          "Body sections": 0,
+          "Instruction quality": 10,
+          "Scripts": 10,
+          "Security & safety": 10
+        },
+        "totalScore": 74,
+        "grade": "C",
+        "completedAt": "2026-12-01T13:06:13Z",
+        "sourceFiles": [
+          {
+            "path": "references/learned-patterns.md",
+            "sha256": "ebcd6829a6c276f18fa5b15629512909df9c8dd932cdbd73e5d9d22f6eb64137"
+          },
+          {
+            "path": "SKILL.md",
+            "sha256": "9e0818824baaaa794723d59659a4238c4d8bbf394ec3783f23265d04ad1f52ad"
+          }
+        ]
+      },
+      "blockReason": null,
+      "lifecyclePhase": "COMPLETED",
+      "baselineFiles": [
+        {
+          "path": "references/learned-patterns.md",
+          "sha256": "ebcd6829a6c276f18fa5b15629512909df9c8dd932cdbd73e5d9d22f6eb64137"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "9e0818824baaaa794723d59659a4238c4d8bbf394ec3783f23265d04ad1f52ad"
+        }
+      ],
+      "finalComparison": {
+        "report": "skills/assertion-strategy/post-remediation-comparison.md",
+        "comparisonJson": "skills/assertion-strategy/comparison.json",
+        "completedAt": "2026-12-01T13:16:45Z"
+      }
+    },
+    "continuous-improvement": {
+      "state": "COMPLETED",
+      "attempts": [
+        {
+          "attemptId": "20261201T184646Z-41d651a4",
+          "stage": "baseline",
+          "state": "COMPLETED",
+          "phase": "COMPLETED",
+          "startedAt": "2026-12-01T13:16:46Z",
+          "checkerExitCode": 1,
+          "checkerJson": "skills/continuous-improvement/attempts/20261201T184646Z-41d651a4/checker.json",
+          "stderr": "skills/continuous-improvement/attempts/20261201T184646Z-41d651a4/stderr.txt",
+          "assessmentJson": "skills/continuous-improvement/attempts/20261201T184646Z-41d651a4/assessment.json",
+          "report": "skills/continuous-improvement/attempts/20261201T184646Z-41d651a4/baseline-report.md",
+          "finishedAt": "2026-12-01T13:16:46Z",
+          "failureCount": 6,
+          "warningCount": 1,
+          "completedAt": "2026-12-01T13:18:27Z"
+        }
+      ],
+      "baseline": {
+        "attemptId": "20261201T184646Z-41d651a4",
+        "assessmentJson": "skills/continuous-improvement/attempts/20261201T184646Z-41d651a4/assessment.json",
+        "report": "skills/continuous-improvement/attempts/20261201T184646Z-41d651a4/baseline-report.md",
+        "sectionScores": {
+          "Structure & naming": 10,
+          "Frontmatter": 14,
+          "Description quality": 20,
+          "Body sections": 2,
+          "Instruction quality": 12,
+          "Scripts": 10,
+          "Security & safety": 10
+        },
+        "totalScore": 78,
+        "grade": "B",
+        "completedAt": "2026-12-01T13:18:27Z",
+        "sourceFiles": [
+          {
+            "path": "SKILL.md",
+            "sha256": "d5f1ab17b5c899574943b6949f46c9748e689681984a12d20124af120f71c0bb"
+          }
+        ]
+      },
+      "blockReason": null,
+      "lifecyclePhase": "COMPLETED",
+      "baselineFiles": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d5f1ab17b5c899574943b6949f46c9748e689681984a12d20124af120f71c0bb"
+        }
+      ],
+      "finalComparison": {
+        "report": "skills/continuous-improvement/post-remediation-comparison.md",
+        "comparisonJson": "skills/continuous-improvement/comparison.json",
+        "completedAt": "2026-12-01T13:33:05Z"
+      }
+    },
+    "dsl-governance": {
+      "state": "COMPLETED",
+      "attempts": [
+        {
+          "attemptId": "20261201T190305Z-f7bbdbd8",
+          "stage": "baseline",
+          "state": "COMPLETED",
+          "phase": "COMPLETED",
+          "startedAt": "2026-12-01T13:33:05Z",
+          "checkerExitCode": 1,
+          "checkerJson": "skills/dsl-governance/attempts/20261201T190305Z-f7bbdbd8/checker.json",
+          "stderr": "skills/dsl-governance/attempts/20261201T190305Z-f7bbdbd8/stderr.txt",
+          "assessmentJson": "skills/dsl-governance/attempts/20261201T190305Z-f7bbdbd8/assessment.json",
+          "report": "skills/dsl-governance/attempts/20261201T190305Z-f7bbdbd8/baseline-report.md",
+          "finishedAt": "2026-12-01T13:33:05Z",
+          "failureCount": 5,
+          "warningCount": 1,
+          "completedAt": "2026-12-01T13:35:47Z"
+        }
+      ],
+      "baseline": {
+        "attemptId": "20261201T190305Z-f7bbdbd8",
+        "assessmentJson": "skills/dsl-governance/attempts/20261201T190305Z-f7bbdbd8/assessment.json",
+        "report": "skills/dsl-governance/attempts/20261201T190305Z-f7bbdbd8/baseline-report.md",
+        "sectionScores": {
+          "Structure & naming": 10,
+          "Frontmatter": 14,
+          "Description quality": 20,
+          "Body sections": 4,
+          "Instruction quality": 15,
+          "Scripts": 10,
+          "Security & safety": 10
+        },
+        "totalScore": 83,
+        "grade": "B",
+        "completedAt": "2026-12-01T13:35:47Z",
+        "sourceFiles": [
+          {
+            "path": "SKILL.md",
+            "sha256": "814302e43b527e659a0c028338c4cac530c06f34009f941cb882a4d00850d5ec"
+          }
+        ]
+      },
+      "blockReason": null,
+      "lifecyclePhase": "COMPLETED",
+      "baselineFiles": [
+        {
+          "path": "SKILL.md",
+          "sha256": "814302e43b527e659a0c028338c4cac530c06f34009f941cb882a4d00850d5ec"
+        }
+      ],
+      "finalComparison": {
+        "report": "skills/dsl-governance/post-remediation-comparison.md",
+        "comparisonJson": "skills/dsl-governance/comparison.json",
+        "completedAt": "2026-12-01T13:50:51Z"
+      }
+    },
+    "execution-stabilization": {
+      "state": "IN_PROGRESS",
+      "attempts": [
+        {
+          "attemptId": "20261201T192051Z-9a600c00",
+          "stage": "baseline",
+          "state": "IN_PROGRESS",
+          "phase": "MANUAL_REVIEW",
+          "startedAt": "2026-12-01T13:50:51Z",
+          "checkerExitCode": 1,
+          "checkerJson": "skills/execution-stabilization/attempts/20261201T192051Z-9a600c00/checker.json",
+          "stderr": "skills/execution-stabilization/attempts/20261201T192051Z-9a600c00/stderr.txt",
+          "assessmentJson": null,
+          "report": null,
+          "finishedAt": "2026-12-01T13:50:52Z",
+          "failureCount": 6,
+          "warningCount": 1
+        }
+      ],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "BASELINE_IN_PROGRESS",
+      "baselineFiles": null
+    },
+    "failure-healing": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "fix-knowledge-base": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "framework-scaffolding": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "locator-naming-convention": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "locator-source-strategy": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "manual-to-playwright": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "script-review": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "spider": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "synchronization-strategy": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "verification-strategy": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    }
+  },
+  "findings": {
+    "api-testing-strategy-F6": {
+      "findingId": "api-testing-strategy-F6",
+      "criterionRef": "F6",
+      "priority": "P3",
+      "scoreImpact": -1,
+      "evidence": [
+        {
+          "path": ".claude/skills/api-testing-strategy/SKILL.md",
+          "line": 4,
+          "quote": "argument-hint: operationId(s) or a resource name (e.g. createItem, items)"
+        },
+        {
+          "path": ".claude/skills/api-testing-strategy/SKILL.md",
+          "line": 5,
+          "quote": "user-invocable: true"
+        }
+      ],
+      "proposedRemediation": "No safe target-only edit is recommended on current evidence. Preserve these Copilot extension fields and seek a rubric/checker-owner decision on their treatment; do not remove them unless the SME confirms any loss of invocation or argument-hint behavior is acceptable.",
+      "expectedOutcome": "Avoid breaking Copilot skill invocation or its argument hint. The F6 warning remains pending policy/checker alignment, so no score improvement is projected.",
+      "affectedPaths": [
+        ".claude/skills/api-testing-strategy/SKILL.md"
+      ],
+      "skillId": "api-testing-strategy",
+      "baselineAttemptId": "20261127T162717Z-2bf9c552",
+      "proposalSha256": "25d08cf1d4ced981cdbd276feeeba14d4cea10f4c320e303b9866352567b7b2e",
+      "decision": "SKIP",
+      "decisionHistory": [
+        {
+          "decision": "SKIP",
+          "timestamp": "2026-12-01T11:50:40Z",
+          "rationale": "Preserve argument-hint and user-invocable metadata. Do not modify these keys because their impact on skill invocation is not established."
+        }
+      ],
+      "approvedProposalSha256": null,
+      "customRemediation": null,
+      "implementationStatus": "NOT_AUTHORIZED",
+      "implementation": null,
+      "changePlanApproval": null,
+      "decisionTimestamp": "2026-12-01T11:50:40Z",
+      "decisionRationale": "Preserve argument-hint and user-invocable metadata. Do not modify these keys because their impact on skill invocation is not established."
+    },
+    "api-testing-strategy-B1": {
+      "findingId": "api-testing-strategy-B1",
+      "criterionRef": "B1",
+      "priority": "P2",
+      "scoreImpact": -4,
+      "evidence": [
+        {
+          "path": ".claude/skills/api-testing-strategy/SKILL.md",
+          "line": 15,
+          "quote": "## 1. Start from the contract, not from guesses"
+        }
+      ],
+      "proposedRemediation": "Add a dedicated '## When to use' section that states the skill's API-test authoring, review, and repair triggers and its boundary.",
+      "expectedOutcome": "The body explicitly defines when the skill applies, and checker B1 passes.",
+      "affectedPaths": [
+        ".claude/skills/api-testing-strategy/SKILL.md"
+      ],
+      "skillId": "api-testing-strategy",
+      "baselineAttemptId": "20261127T162717Z-2bf9c552",
+      "proposalSha256": "c3473c48a857fb41bc69430df20861c4dbb2a5bb26c05f69d72f2aeeb05d672c",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T11:50:40Z",
+          "rationale": "Add the When to use section with clear API-testing triggers and scope."
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T12:08:18Z",
+          "rationale": "Approved: adds the missing When to use section using the existing API testing scope.",
+          "planSha256": "77b9879e9e82b67efe44b61d2f2ecbc92fea9199a0a8d61cceb432df6b3cced2",
+          "proposalSha256": "c3473c48a857fb41bc69430df20861c4dbb2a5bb26c05f69d72f2aeeb05d672c",
+          "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B1.json"
+        }
+      ],
+      "approvedProposalSha256": "c3473c48a857fb41bc69430df20861c4dbb2a5bb26c05f69d72f2aeeb05d672c",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T12:10:07Z",
+        "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B1.json",
+        "planSha256": "77b9879e9e82b67efe44b61d2f2ecbc92fea9199a0a8d61cceb432df6b3cced2",
+        "backups": [
+          {
+            "path": ".claude/skills/api-testing-strategy/SKILL.md",
+            "backup": "skills/api-testing-strategy/implementation/api-testing-strategy-B1/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/api-testing-strategy/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T12:10:07Z",
+        "verification": {
+          "status": "VERIFIED",
+          "verifiedAt": "2026-12-01T12:13:47Z",
+          "targetPath": ".claude/skills/api-testing-strategy/SKILL.md",
+          "targetSha256": "abbe5ba5099dad2555aca6be7ddf94929534f6620ae710f215ea1532431a6c27",
+          "findingCheck": {
+            "id": "B1",
+            "status": "pass"
+          },
+          "checkerArtifact": "skills/api-testing-strategy/implementation/api-testing-strategy-B1/checker.json",
+          "checkerSha256": "40a104c0f8c0f7e2d186cf3692f4c45204ee028e73e4cbba889ab8bc5b1eed1a",
+          "checkerStderrArtifact": "skills/api-testing-strategy/implementation/api-testing-strategy-B1/checker.stderr.txt",
+          "checkerExitCode": 1,
+          "failureCount": 4,
+          "failedCheckIds": [
+            "B2",
+            "B3",
+            "B5",
+            "B6"
+          ],
+          "warningCount": 1,
+          "warningCheckIds": [
+            "F6"
+          ],
+          "verificationArtifact": "skills/api-testing-strategy/implementation/api-testing-strategy-B1/verification.json",
+          "baselineCheckerArtifact": "skills/api-testing-strategy/attempts/20261127T162717Z-2bf9c552/checker.json",
+          "baselineCheckerSha256": "09bdc52ea2f865ce13d8ce631b8fd6e3250f50843e17fe72685a847623770ba6"
+        }
+      },
+      "changePlanApproval": {
+        "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B1.json",
+        "planSha256": "77b9879e9e82b67efe44b61d2f2ecbc92fea9199a0a8d61cceb432df6b3cced2",
+        "proposalSha256": "c3473c48a857fb41bc69430df20861c4dbb2a5bb26c05f69d72f2aeeb05d672c",
+        "approvalTimestamp": "2026-12-01T12:08:18Z",
+        "approvalRationale": "Approved: adds the missing When to use section using the existing API testing scope."
+      },
+      "decisionTimestamp": "2026-12-01T11:50:40Z",
+      "decisionRationale": "Add the When to use section with clear API-testing triggers and scope."
+    },
+    "api-testing-strategy-B2": {
+      "findingId": "api-testing-strategy-B2",
+      "criterionRef": "B2",
+      "priority": "P3",
+      "scoreImpact": -3,
+      "evidence": [
+        {
+          "path": ".claude/skills/api-testing-strategy/SKILL.md",
+          "line": 15,
+          "quote": "## 1. Start from the contract, not from guesses"
+        }
+      ],
+      "proposedRemediation": "Add a '## Prerequisites' section listing the contract/configuration inputs and required fixtures or project setup before applying the strategy.",
+      "expectedOutcome": "Required inputs and setup are explicit, and checker B2 passes.",
+      "affectedPaths": [
+        ".claude/skills/api-testing-strategy/SKILL.md"
+      ],
+      "skillId": "api-testing-strategy",
+      "baselineAttemptId": "20261127T162717Z-2bf9c552",
+      "proposalSha256": "67a268727cf380cd22c863c8934b4ed990f46aae90505bc6186cebc525c90d2c",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T11:50:40Z",
+          "rationale": "Add the Prerequisites section covering required contracts, configuration, fixtures, and setup."
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:01:13Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B2, B3, B5, and B6.",
+          "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B2.json",
+          "planSha256": "43d10aa1814902e9caba05d4ede1b6e908f0173716603c357fc6b54eccb9cb0c",
+          "proposalSha256": "67a268727cf380cd22c863c8934b4ed990f46aae90505bc6186cebc525c90d2c",
+          "authorizationSetSha256": "bdd32c3cb61d562a5b1d52ccc7e2de2b8a505ee886412a46578684b896ce4cbd"
+        }
+      ],
+      "approvedProposalSha256": "67a268727cf380cd22c863c8934b4ed990f46aae90505bc6186cebc525c90d2c",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:01:18Z",
+        "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B2.json",
+        "planSha256": "43d10aa1814902e9caba05d4ede1b6e908f0173716603c357fc6b54eccb9cb0c",
+        "backups": [
+          {
+            "path": ".claude/skills/api-testing-strategy/SKILL.md",
+            "backup": "skills/api-testing-strategy/implementation/api-testing-strategy-B2/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/api-testing-strategy/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:01:18Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B2.json",
+        "planSha256": "43d10aa1814902e9caba05d4ede1b6e908f0173716603c357fc6b54eccb9cb0c",
+        "proposalSha256": "67a268727cf380cd22c863c8934b4ed990f46aae90505bc6186cebc525c90d2c",
+        "authorizationSetSha256": "bdd32c3cb61d562a5b1d52ccc7e2de2b8a505ee886412a46578684b896ce4cbd",
+        "approvalTimestamp": "2026-12-01T13:01:13Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B2, B3, B5, and B6."
+      },
+      "decisionTimestamp": "2026-12-01T11:50:40Z",
+      "decisionRationale": "Add the Prerequisites section covering required contracts, configuration, fixtures, and setup."
+    },
+    "api-testing-strategy-B3": {
+      "findingId": "api-testing-strategy-B3",
+      "criterionRef": "B3",
+      "priority": "P2",
+      "scoreImpact": -5,
+      "evidence": [
+        {
+          "path": ".claude/skills/api-testing-strategy/SKILL.md",
+          "line": 15,
+          "quote": "## 1. Start from the contract, not from guesses"
+        }
+      ],
+      "proposedRemediation": "Organize the existing ordered workflow under a '## Steps' heading while preserving the contract-first, client, assertion, case, data, and tagging guidance.",
+      "expectedOutcome": "The execution sequence is clearly grouped and checker B3 passes without changing the existing testing rules.",
+      "affectedPaths": [
+        ".claude/skills/api-testing-strategy/SKILL.md"
+      ],
+      "skillId": "api-testing-strategy",
+      "baselineAttemptId": "20261127T162717Z-2bf9c552",
+      "proposalSha256": "451fe1d7b64aa84e06a6e4fa9130de866cd272f6011b1bf29a8dfd6976710b4c",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T11:50:40Z",
+          "rationale": "Add the Steps heading and organize the existing workflow under it without changing its guidance."
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:01:13Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B2, B3, B5, and B6.",
+          "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B3.json",
+          "planSha256": "768f16d4c74c07e1a512c975b4a580ebdf4d8f2cd25b02401b0df9d62c20fc73",
+          "proposalSha256": "451fe1d7b64aa84e06a6e4fa9130de866cd272f6011b1bf29a8dfd6976710b4c",
+          "authorizationSetSha256": "bdd32c3cb61d562a5b1d52ccc7e2de2b8a505ee886412a46578684b896ce4cbd"
+        }
+      ],
+      "approvedProposalSha256": "451fe1d7b64aa84e06a6e4fa9130de866cd272f6011b1bf29a8dfd6976710b4c",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:01:18Z",
+        "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B3.json",
+        "planSha256": "768f16d4c74c07e1a512c975b4a580ebdf4d8f2cd25b02401b0df9d62c20fc73",
+        "backups": [
+          {
+            "path": ".claude/skills/api-testing-strategy/SKILL.md",
+            "backup": "skills/api-testing-strategy/implementation/api-testing-strategy-B3/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/api-testing-strategy/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:01:18Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B3.json",
+        "planSha256": "768f16d4c74c07e1a512c975b4a580ebdf4d8f2cd25b02401b0df9d62c20fc73",
+        "proposalSha256": "451fe1d7b64aa84e06a6e4fa9130de866cd272f6011b1bf29a8dfd6976710b4c",
+        "authorizationSetSha256": "bdd32c3cb61d562a5b1d52ccc7e2de2b8a505ee886412a46578684b896ce4cbd",
+        "approvalTimestamp": "2026-12-01T13:01:13Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B2, B3, B5, and B6."
+      },
+      "decisionTimestamp": "2026-12-01T11:50:40Z",
+      "decisionRationale": "Add the Steps heading and organize the existing workflow under it without changing its guidance."
+    },
+    "api-testing-strategy-B5": {
+      "findingId": "api-testing-strategy-B5",
+      "criterionRef": "B5",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {
+          "path": ".claude/skills/api-testing-strategy/SKILL.md",
+          "line": 97,
+          "quote": "## Changelog"
+        }
+      ],
+      "proposedRemediation": "Add an '## Examples' section with a concise, verified walkthrough based on tests/api/items.api.spec.ts, covering status, contract, business fields, and cleanup.",
+      "expectedOutcome": "The guidance has a discoverable example section grounded in an existing API spec, and checker B5 passes.",
+      "affectedPaths": [
+        ".claude/skills/api-testing-strategy/SKILL.md"
+      ],
+      "skillId": "api-testing-strategy",
+      "baselineAttemptId": "20261127T162717Z-2bf9c552",
+      "proposalSha256": "d4bbb7b87717af5273b43f29ff7880eea0b41db230bf9131ec46caf69adb6e1b",
+      "decision": "CUSTOM",
+      "decisionHistory": [
+        {
+          "decision": "CUSTOM",
+          "timestamp": "2026-12-01T11:50:52Z",
+          "rationale": "Custom example proposed from the existing items API spec; awaiting explicit approval of this exact text.",
+          "customRemediation": "## Examples\n\n```ts\nimport { test, expect } from \"../../src/fixtures\";\nimport { uniqueName } from \"../../src/data/testData\";\n\ntest.describe(\"Items API @api @regression\", () => {\n  test(\"create, read and delete an item @op:createItem @op:getItem @op:deleteItem\", async ({ itemsApi, contract, testData }) => {\n    const name = uniqueName(\"item\");\n    const created = await itemsApi.createItem({ ...testData.items.valid, name });\n    await expect(created).toHaveStatus(201);\n    expect(created).toMatchContract(contract, \"createItem\");\n    const item = created.json();\n    expect(item).toMatchObject({ name, quantity: testData.items.valid.quantity });\n\n    const fetched = await itemsApi.getItem(item.id);\n    await expect(fetched).toHaveStatus(200);\n    expect(fetched).toMatchContract(contract, \"getItem\");\n    expect(fetched.json()).toEqual(item);\n\n    const deleted = await itemsApi.deleteItem(item.id);\n    await expect(deleted).toHaveStatus(204);\n    await expect(await itemsApi.getItem(item.id)).toHaveStatus(404);\n  });\n});\n```",
+          "customProposalSha256": "3850523932fd656a1dfc50d7b2f8c51b5c1d6ff23f8aef1d0442222bd04b7cc3"
+        },
+        {
+          "decision": "CUSTOM_APPROVED",
+          "timestamp": "2026-12-01T11:53:06Z",
+          "rationale": "SME explicitly approved the exact B5 example text.",
+          "customProposalSha256": "3850523932fd656a1dfc50d7b2f8c51b5c1d6ff23f8aef1d0442222bd04b7cc3"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:01:13Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B2, B3, B5, and B6.",
+          "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B5.json",
+          "planSha256": "0904ec65ef98765891cc90e5971d534e5a4bfbcc118d3aea05769e7431860f8c",
+          "proposalSha256": "3850523932fd656a1dfc50d7b2f8c51b5c1d6ff23f8aef1d0442222bd04b7cc3",
+          "authorizationSetSha256": "bdd32c3cb61d562a5b1d52ccc7e2de2b8a505ee886412a46578684b896ce4cbd"
+        }
+      ],
+      "approvedProposalSha256": "3850523932fd656a1dfc50d7b2f8c51b5c1d6ff23f8aef1d0442222bd04b7cc3",
+      "customRemediation": {
+        "text": "## Examples\n\n```ts\nimport { test, expect } from \"../../src/fixtures\";\nimport { uniqueName } from \"../../src/data/testData\";\n\ntest.describe(\"Items API @api @regression\", () => {\n  test(\"create, read and delete an item @op:createItem @op:getItem @op:deleteItem\", async ({ itemsApi, contract, testData }) => {\n    const name = uniqueName(\"item\");\n    const created = await itemsApi.createItem({ ...testData.items.valid, name });\n    await expect(created).toHaveStatus(201);\n    expect(created).toMatchContract(contract, \"createItem\");\n    const item = created.json();\n    expect(item).toMatchObject({ name, quantity: testData.items.valid.quantity });\n\n    const fetched = await itemsApi.getItem(item.id);\n    await expect(fetched).toHaveStatus(200);\n    expect(fetched).toMatchContract(contract, \"getItem\");\n    expect(fetched.json()).toEqual(item);\n\n    const deleted = await itemsApi.deleteItem(item.id);\n    await expect(deleted).toHaveStatus(204);\n    await expect(await itemsApi.getItem(item.id)).toHaveStatus(404);\n  });\n});\n```",
+        "sha256": "3850523932fd656a1dfc50d7b2f8c51b5c1d6ff23f8aef1d0442222bd04b7cc3",
+        "approval": "APPROVED",
+        "approvalTimestamp": "2026-12-01T11:53:06Z",
+        "approvalRationale": "SME explicitly approved the exact B5 example text."
+      },
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:01:18Z",
+        "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B5.json",
+        "planSha256": "0904ec65ef98765891cc90e5971d534e5a4bfbcc118d3aea05769e7431860f8c",
+        "backups": [
+          {
+            "path": ".claude/skills/api-testing-strategy/SKILL.md",
+            "backup": "skills/api-testing-strategy/implementation/api-testing-strategy-B5/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/api-testing-strategy/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:01:18Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B5.json",
+        "planSha256": "0904ec65ef98765891cc90e5971d534e5a4bfbcc118d3aea05769e7431860f8c",
+        "proposalSha256": "3850523932fd656a1dfc50d7b2f8c51b5c1d6ff23f8aef1d0442222bd04b7cc3",
+        "authorizationSetSha256": "bdd32c3cb61d562a5b1d52ccc7e2de2b8a505ee886412a46578684b896ce4cbd",
+        "approvalTimestamp": "2026-12-01T13:01:13Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B2, B3, B5, and B6."
+      },
+      "decisionTimestamp": "2026-12-01T11:50:52Z",
+      "decisionRationale": "Custom example proposed from the existing items API spec; awaiting explicit approval of this exact text."
+    },
+    "api-testing-strategy-B6": {
+      "findingId": "api-testing-strategy-B6",
+      "criterionRef": "B6",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {
+          "path": ".claude/skills/api-testing-strategy/SKILL.md",
+          "line": 90,
+          "quote": "## 7. Never"
+        }
+      ],
+      "proposedRemediation": "Add a '## Conventions / rules' section and organize existing constraints under it, preserving the current explicit security and assertion prohibitions.",
+      "expectedOutcome": "The constraints are collected under the rubric-recognized section heading, and checker B6 passes.",
+      "affectedPaths": [
+        ".claude/skills/api-testing-strategy/SKILL.md"
+      ],
+      "skillId": "api-testing-strategy",
+      "baselineAttemptId": "20261127T162717Z-2bf9c552",
+      "proposalSha256": "cb3031062a6a3d0f92cd922c2d19a50094740e5c7279af739cead3bec2f00853",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T11:50:41Z",
+          "rationale": "Organize the existing constraints under Conventions / rules, preserving all security and assertion prohibitions."
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:01:13Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B2, B3, B5, and B6.",
+          "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B6.json",
+          "planSha256": "782336af5e26c47e142ee53af3cd94d95cbab45c8f0cc5a769b6e5297fd32926",
+          "proposalSha256": "cb3031062a6a3d0f92cd922c2d19a50094740e5c7279af739cead3bec2f00853",
+          "authorizationSetSha256": "bdd32c3cb61d562a5b1d52ccc7e2de2b8a505ee886412a46578684b896ce4cbd"
+        }
+      ],
+      "approvedProposalSha256": "cb3031062a6a3d0f92cd922c2d19a50094740e5c7279af739cead3bec2f00853",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:01:18Z",
+        "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B6.json",
+        "planSha256": "782336af5e26c47e142ee53af3cd94d95cbab45c8f0cc5a769b6e5297fd32926",
+        "backups": [
+          {
+            "path": ".claude/skills/api-testing-strategy/SKILL.md",
+            "backup": "skills/api-testing-strategy/implementation/api-testing-strategy-B6/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/api-testing-strategy/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:01:18Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B6.json",
+        "planSha256": "782336af5e26c47e142ee53af3cd94d95cbab45c8f0cc5a769b6e5297fd32926",
+        "proposalSha256": "cb3031062a6a3d0f92cd922c2d19a50094740e5c7279af739cead3bec2f00853",
+        "authorizationSetSha256": "bdd32c3cb61d562a5b1d52ccc7e2de2b8a505ee886412a46578684b896ce4cbd",
+        "approvalTimestamp": "2026-12-01T13:01:13Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B2, B3, B5, and B6."
+      },
+      "decisionTimestamp": "2026-12-01T11:50:41Z",
+      "decisionRationale": "Organize the existing constraints under Conventions / rules, preserving all security and assertion prohibitions."
+    },
+    "assertion-strategy-F6": {
+      "findingId": "assertion-strategy-F6",
+      "criterionRef": "F6",
+      "priority": "P3",
+      "scoreImpact": -1,
+      "evidence": [
+        {
+          "path": ".claude/skills/assertion-strategy/SKILL.md",
+          "line": 4,
+          "quote": "user-invocable: true"
+        }
+      ],
+      "proposedRemediation": "No safe target-only edit is recommended on current evidence. Preserve the Copilot `user-invocable` field and seek a rubric/checker-owner decision on its treatment; do not remove it unless the SME confirms that changing invocation behavior is acceptable.",
+      "expectedOutcome": "Avoid breaking Copilot skill invocation. The F6 warning remains pending policy/checker alignment, so no score improvement is projected.",
+      "affectedPaths": [
+        ".claude/skills/assertion-strategy/SKILL.md"
+      ],
+      "skillId": "assertion-strategy",
+      "baselineAttemptId": "20261201T183320Z-ed9598c0",
+      "proposalSha256": "e137a31076f7bbcd313fc9a45bace7faf4f783c5cbf6e528ae0315dc2d982db6",
+      "decision": "SKIP",
+      "decisionHistory": [
+        {
+          "decision": "SKIP",
+          "timestamp": "2026-12-01T13:08:49Z",
+          "rationale": "not provided"
+        }
+      ],
+      "approvedProposalSha256": null,
+      "customRemediation": null,
+      "implementationStatus": "NOT_AUTHORIZED",
+      "implementation": null,
+      "changePlanApproval": null,
+      "decisionTimestamp": "2026-12-01T13:08:49Z",
+      "decisionRationale": "not provided"
+    },
+    "assertion-strategy-B1": {
+      "findingId": "assertion-strategy-B1",
+      "criterionRef": "B1",
+      "priority": "P2",
+      "scoreImpact": -4,
+      "evidence": [
+        {
+          "path": ".claude/skills/assertion-strategy/SKILL.md",
+          "line": 10,
+          "quote": "This is the code-level half of checking a step's outcome."
+        }
+      ],
+      "proposedRemediation": "Add a dedicated `## When to use` section defining when assertion-strategy applies to writing or reviewing a Page Object verify step and where verification-strategy supplies the expected signal.",
+      "expectedOutcome": "The skill's trigger and boundary are explicit, and checker B1 passes.",
+      "affectedPaths": [
+        ".claude/skills/assertion-strategy/SKILL.md"
+      ],
+      "skillId": "assertion-strategy",
+      "baselineAttemptId": "20261201T183320Z-ed9598c0",
+      "proposalSha256": "9f957fbc9bda82498206edd8a285a8e7ad55f707417cda32be5fe7db8cfbb8a7",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:08:49Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:14:48Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3.",
+          "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B1.json",
+          "planSha256": "a37aa9b243680e136a07f26866d784186ec0d18861c7b74dc24e42ee4441a45f",
+          "proposalSha256": "9f957fbc9bda82498206edd8a285a8e7ad55f707417cda32be5fe7db8cfbb8a7",
+          "authorizationSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b"
+        }
+      ],
+      "approvedProposalSha256": "9f957fbc9bda82498206edd8a285a8e7ad55f707417cda32be5fe7db8cfbb8a7",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:14:58Z",
+        "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B1.json",
+        "planSha256": "a37aa9b243680e136a07f26866d784186ec0d18861c7b74dc24e42ee4441a45f",
+        "backups": [
+          {
+            "path": ".claude/skills/assertion-strategy/SKILL.md",
+            "backup": "skills/assertion-strategy/implementation/assertion-strategy-B1/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/assertion-strategy/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:14:58Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B1.json",
+        "planSha256": "a37aa9b243680e136a07f26866d784186ec0d18861c7b74dc24e42ee4441a45f",
+        "proposalSha256": "9f957fbc9bda82498206edd8a285a8e7ad55f707417cda32be5fe7db8cfbb8a7",
+        "authorizationSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b",
+        "approvalTimestamp": "2026-12-01T13:14:48Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3."
+      },
+      "decisionTimestamp": "2026-12-01T13:08:49Z",
+      "decisionRationale": "not provided"
+    },
+    "assertion-strategy-B2": {
+      "findingId": "assertion-strategy-B2",
+      "criterionRef": "B2",
+      "priority": "P3",
+      "scoreImpact": -3,
+      "evidence": [
+        {
+          "path": ".claude/skills/assertion-strategy/SKILL.md",
+          "line": 10,
+          "quote": "This is the code-level half of checking a step's outcome."
+        }
+      ],
+      "proposedRemediation": "Add a `## Prerequisites` section stating that the expected outcome must already be verified and that the agent should consult the existing assertion guidance and learned-patterns reference before writing a verify step.",
+      "expectedOutcome": "Required inputs and prior guidance are explicit, and checker B2 passes.",
+      "affectedPaths": [
+        ".claude/skills/assertion-strategy/SKILL.md"
+      ],
+      "skillId": "assertion-strategy",
+      "baselineAttemptId": "20261201T183320Z-ed9598c0",
+      "proposalSha256": "0b0451dcbb1fa693cd1bde1812840d6405274d2fbf7a0bca2eca2d74356558b8",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:08:49Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:14:48Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3.",
+          "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B2.json",
+          "planSha256": "52539cdc3d611dd120be4f3b9cf2be6ffe6ab6ce91f3215e839fe8821e1d2d3e",
+          "proposalSha256": "0b0451dcbb1fa693cd1bde1812840d6405274d2fbf7a0bca2eca2d74356558b8",
+          "authorizationSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b"
+        }
+      ],
+      "approvedProposalSha256": "0b0451dcbb1fa693cd1bde1812840d6405274d2fbf7a0bca2eca2d74356558b8",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:14:58Z",
+        "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B2.json",
+        "planSha256": "52539cdc3d611dd120be4f3b9cf2be6ffe6ab6ce91f3215e839fe8821e1d2d3e",
+        "backups": [
+          {
+            "path": ".claude/skills/assertion-strategy/SKILL.md",
+            "backup": "skills/assertion-strategy/implementation/assertion-strategy-B2/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/assertion-strategy/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:14:58Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B2.json",
+        "planSha256": "52539cdc3d611dd120be4f3b9cf2be6ffe6ab6ce91f3215e839fe8821e1d2d3e",
+        "proposalSha256": "0b0451dcbb1fa693cd1bde1812840d6405274d2fbf7a0bca2eca2d74356558b8",
+        "authorizationSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b",
+        "approvalTimestamp": "2026-12-01T13:14:48Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3."
+      },
+      "decisionTimestamp": "2026-12-01T13:08:49Z",
+      "decisionRationale": "not provided"
+    },
+    "assertion-strategy-B3": {
+      "findingId": "assertion-strategy-B3",
+      "criterionRef": "B3",
+      "priority": "P2",
+      "scoreImpact": -5,
+      "evidence": [
+        {
+          "path": ".claude/skills/assertion-strategy/SKILL.md",
+          "line": 14,
+          "quote": "## Matcher choice"
+        }
+      ],
+      "proposedRemediation": "Organize the existing matcher, soft-versus-hard, and prohibition guidance under a `## Steps` heading without changing its technical advice.",
+      "expectedOutcome": "The workflow is clearly grouped under the expected heading, and checker B3 passes.",
+      "affectedPaths": [
+        ".claude/skills/assertion-strategy/SKILL.md"
+      ],
+      "skillId": "assertion-strategy",
+      "baselineAttemptId": "20261201T183320Z-ed9598c0",
+      "proposalSha256": "745eca5dae24e35a934158ffa48525be33838ce37ecbe49fc82d4364b32bb26a",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:08:49Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:14:48Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3.",
+          "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B3.json",
+          "planSha256": "d5b202e60ecf85b348e5eec8f46656065ac312d08899711c3276fe40dace548e",
+          "proposalSha256": "745eca5dae24e35a934158ffa48525be33838ce37ecbe49fc82d4364b32bb26a",
+          "authorizationSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b"
+        }
+      ],
+      "approvedProposalSha256": "745eca5dae24e35a934158ffa48525be33838ce37ecbe49fc82d4364b32bb26a",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:14:59Z",
+        "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B3.json",
+        "planSha256": "d5b202e60ecf85b348e5eec8f46656065ac312d08899711c3276fe40dace548e",
+        "backups": [
+          {
+            "path": ".claude/skills/assertion-strategy/SKILL.md",
+            "backup": "skills/assertion-strategy/implementation/assertion-strategy-B3/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/assertion-strategy/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:14:59Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B3.json",
+        "planSha256": "d5b202e60ecf85b348e5eec8f46656065ac312d08899711c3276fe40dace548e",
+        "proposalSha256": "745eca5dae24e35a934158ffa48525be33838ce37ecbe49fc82d4364b32bb26a",
+        "authorizationSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b",
+        "approvalTimestamp": "2026-12-01T13:14:48Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3."
+      },
+      "decisionTimestamp": "2026-12-01T13:08:49Z",
+      "decisionRationale": "not provided"
+    },
+    "assertion-strategy-B4": {
+      "findingId": "assertion-strategy-B4",
+      "criterionRef": "B4",
+      "priority": "P2",
+      "scoreImpact": -4,
+      "evidence": [
+        {
+          "path": ".claude/skills/assertion-strategy/SKILL.md",
+          "line": 46,
+          "quote": "## What not to assert on"
+        }
+      ],
+      "proposedRemediation": "Add a `## Validation` section that groups the existing positive-signal, soft-assertion, and redundant-assertion checks without weakening them.",
+      "expectedOutcome": "Validation guidance is discoverable under the expected heading, and checker B4 passes.",
+      "affectedPaths": [
+        ".claude/skills/assertion-strategy/SKILL.md"
+      ],
+      "skillId": "assertion-strategy",
+      "baselineAttemptId": "20261201T183320Z-ed9598c0",
+      "proposalSha256": "e378785a961dbb3019772fffbc04e6d7f67a4b269d4848da92ca3e1f578d37c3",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:08:49Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:14:48Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3.",
+          "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B4.json",
+          "planSha256": "fefb8d559061fe28de9008300b789f90a5073ce231465b406b18bbf64b93a36d",
+          "proposalSha256": "e378785a961dbb3019772fffbc04e6d7f67a4b269d4848da92ca3e1f578d37c3",
+          "authorizationSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b"
+        }
+      ],
+      "approvedProposalSha256": "e378785a961dbb3019772fffbc04e6d7f67a4b269d4848da92ca3e1f578d37c3",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:14:59Z",
+        "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B4.json",
+        "planSha256": "fefb8d559061fe28de9008300b789f90a5073ce231465b406b18bbf64b93a36d",
+        "backups": [
+          {
+            "path": ".claude/skills/assertion-strategy/SKILL.md",
+            "backup": "skills/assertion-strategy/implementation/assertion-strategy-B4/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/assertion-strategy/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:14:59Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B4.json",
+        "planSha256": "fefb8d559061fe28de9008300b789f90a5073ce231465b406b18bbf64b93a36d",
+        "proposalSha256": "e378785a961dbb3019772fffbc04e6d7f67a4b269d4848da92ca3e1f578d37c3",
+        "authorizationSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b",
+        "approvalTimestamp": "2026-12-01T13:14:48Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3."
+      },
+      "decisionTimestamp": "2026-12-01T13:08:49Z",
+      "decisionRationale": "not provided"
+    },
+    "assertion-strategy-B5": {
+      "findingId": "assertion-strategy-B5",
+      "criterionRef": "B5",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {
+          "path": ".claude/skills/assertion-strategy/SKILL.md",
+          "line": 76,
+          "quote": "## Changelog"
+        }
+      ],
+      "proposedRemediation": "Add an `## Examples` section using verified repository assertion patterns for visibility, text, value, count, and state matchers; keep the examples illustrative of existing guidance.",
+      "expectedOutcome": "A discoverable examples section demonstrates the existing matcher guidance, and checker B5 passes.",
+      "affectedPaths": [
+        ".claude/skills/assertion-strategy/SKILL.md"
+      ],
+      "skillId": "assertion-strategy",
+      "baselineAttemptId": "20261201T183320Z-ed9598c0",
+      "proposalSha256": "f79f4b6925fae52520f9e89e9919b0f6408da1361ca1c35c3ec8e27a74e11c05",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:08:49Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:14:48Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3.",
+          "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B5.json",
+          "planSha256": "20d59d7da5593955df8443c0f7f56e9f303724ad64cd8910a8e38a80dd0e158a",
+          "proposalSha256": "f79f4b6925fae52520f9e89e9919b0f6408da1361ca1c35c3ec8e27a74e11c05",
+          "authorizationSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b"
+        }
+      ],
+      "approvedProposalSha256": "f79f4b6925fae52520f9e89e9919b0f6408da1361ca1c35c3ec8e27a74e11c05",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:14:59Z",
+        "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B5.json",
+        "planSha256": "20d59d7da5593955df8443c0f7f56e9f303724ad64cd8910a8e38a80dd0e158a",
+        "backups": [
+          {
+            "path": ".claude/skills/assertion-strategy/SKILL.md",
+            "backup": "skills/assertion-strategy/implementation/assertion-strategy-B5/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/assertion-strategy/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:14:59Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B5.json",
+        "planSha256": "20d59d7da5593955df8443c0f7f56e9f303724ad64cd8910a8e38a80dd0e158a",
+        "proposalSha256": "f79f4b6925fae52520f9e89e9919b0f6408da1361ca1c35c3ec8e27a74e11c05",
+        "authorizationSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b",
+        "approvalTimestamp": "2026-12-01T13:14:48Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3."
+      },
+      "decisionTimestamp": "2026-12-01T13:08:49Z",
+      "decisionRationale": "not provided"
+    },
+    "assertion-strategy-B6": {
+      "findingId": "assertion-strategy-B6",
+      "criterionRef": "B6",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {
+          "path": ".claude/skills/assertion-strategy/SKILL.md",
+          "line": 46,
+          "quote": "## What not to assert on"
+        }
+      ],
+      "proposedRemediation": "Add a `## Conventions / rules` section and organize the existing assertion prohibitions beneath it without weakening their meaning.",
+      "expectedOutcome": "Hard constraints are grouped under the expected heading, and checker B6 passes.",
+      "affectedPaths": [
+        ".claude/skills/assertion-strategy/SKILL.md"
+      ],
+      "skillId": "assertion-strategy",
+      "baselineAttemptId": "20261201T183320Z-ed9598c0",
+      "proposalSha256": "077f11e16076dcd6353831531668c44ad54477d0a94c5cd7a74d53459964d68e",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:08:49Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:14:48Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3.",
+          "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B6.json",
+          "planSha256": "8b4e69f769f175e79a05ecb2b0007f00e55d6e33d54b682bd7f4464ef774c489",
+          "proposalSha256": "077f11e16076dcd6353831531668c44ad54477d0a94c5cd7a74d53459964d68e",
+          "authorizationSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b"
+        }
+      ],
+      "approvedProposalSha256": "077f11e16076dcd6353831531668c44ad54477d0a94c5cd7a74d53459964d68e",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:14:59Z",
+        "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B6.json",
+        "planSha256": "8b4e69f769f175e79a05ecb2b0007f00e55d6e33d54b682bd7f4464ef774c489",
+        "backups": [
+          {
+            "path": ".claude/skills/assertion-strategy/SKILL.md",
+            "backup": "skills/assertion-strategy/implementation/assertion-strategy-B6/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/assertion-strategy/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:14:59Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/assertion-strategy/change-plan-assertion-strategy-B6.json",
+        "planSha256": "8b4e69f769f175e79a05ecb2b0007f00e55d6e33d54b682bd7f4464ef774c489",
+        "proposalSha256": "077f11e16076dcd6353831531668c44ad54477d0a94c5cd7a74d53459964d68e",
+        "authorizationSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b",
+        "approvalTimestamp": "2026-12-01T13:14:48Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3."
+      },
+      "decisionTimestamp": "2026-12-01T13:08:49Z",
+      "decisionRationale": "not provided"
+    },
+    "assertion-strategy-Q2": {
+      "findingId": "assertion-strategy-Q2",
+      "criterionRef": "Q2",
+      "priority": "P3",
+      "scoreImpact": -3,
+      "evidence": [
+        {
+          "path": ".claude/skills/assertion-strategy/SKILL.md",
+          "line": 16,
+          "quote": "- **Visibility** (`toBeVisible`) for \"did the right element appear\""
+        }
+      ],
+      "proposedRemediation": "Present the skill's workflow as a numbered list of steps, retaining the existing matcher selection, soft/hard assertion, and prohibition guidance.",
+      "expectedOutcome": "The workflow has a clear numbered sequence, and checker Q2 passes.",
+      "affectedPaths": [
+        ".claude/skills/assertion-strategy/SKILL.md"
+      ],
+      "skillId": "assertion-strategy",
+      "baselineAttemptId": "20261201T183320Z-ed9598c0",
+      "proposalSha256": "bd349c824bbda9002e842cb38aa19bbb3701635dd7a26311ec5a40088795faa7",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:08:49Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:14:48Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3.",
+          "plan": "skills/assertion-strategy/change-plan-assertion-strategy-Q2.json",
+          "planSha256": "a5801da96ce35e7ba805aa9641ec8626c096da698fa169f8ffe1648275202db6",
+          "proposalSha256": "bd349c824bbda9002e842cb38aa19bbb3701635dd7a26311ec5a40088795faa7",
+          "authorizationSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b"
+        }
+      ],
+      "approvedProposalSha256": "bd349c824bbda9002e842cb38aa19bbb3701635dd7a26311ec5a40088795faa7",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:14:59Z",
+        "plan": "skills/assertion-strategy/change-plan-assertion-strategy-Q2.json",
+        "planSha256": "a5801da96ce35e7ba805aa9641ec8626c096da698fa169f8ffe1648275202db6",
+        "backups": [
+          {
+            "path": ".claude/skills/assertion-strategy/SKILL.md",
+            "backup": "skills/assertion-strategy/implementation/assertion-strategy-Q2/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/assertion-strategy/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:14:59Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/assertion-strategy/change-plan-assertion-strategy-Q2.json",
+        "planSha256": "a5801da96ce35e7ba805aa9641ec8626c096da698fa169f8ffe1648275202db6",
+        "proposalSha256": "bd349c824bbda9002e842cb38aa19bbb3701635dd7a26311ec5a40088795faa7",
+        "authorizationSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b",
+        "approvalTimestamp": "2026-12-01T13:14:48Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3."
+      },
+      "decisionTimestamp": "2026-12-01T13:08:49Z",
+      "decisionRationale": "not provided"
+    },
+    "assertion-strategy-QM3": {
+      "findingId": "assertion-strategy-QM3",
+      "criterionRef": "Q-M3",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {
+          "path": ".claude/skills/assertion-strategy/SKILL.md",
+          "line": 48,
+          "quote": "Don't assert on exact pixel positions, computed CSS values, or class"
+        }
+      ],
+      "proposedRemediation": "Rewrite the existing hard prohibitions using explicit MUST/NEVER language while preserving their current meaning and scope.",
+      "expectedOutcome": "Hard constraints meet the rubric's MUST/NEVER wording criterion without changing which assertions are prohibited.",
+      "affectedPaths": [
+        ".claude/skills/assertion-strategy/SKILL.md"
+      ],
+      "skillId": "assertion-strategy",
+      "baselineAttemptId": "20261201T183320Z-ed9598c0",
+      "proposalSha256": "c5ea1eb6e35effc121ab7ef358d06df8fdbbc6fd9b088c9c918191d7918982d7",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:08:49Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:14:48Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3.",
+          "plan": "skills/assertion-strategy/change-plan-assertion-strategy-QM3.json",
+          "planSha256": "4e3039f383e26b7c34ab8d2b9e8d03556ffd46bf57b46c9ff7b60b38ae7bafe3",
+          "proposalSha256": "c5ea1eb6e35effc121ab7ef358d06df8fdbbc6fd9b088c9c918191d7918982d7",
+          "authorizationSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b"
+        }
+      ],
+      "approvedProposalSha256": "c5ea1eb6e35effc121ab7ef358d06df8fdbbc6fd9b088c9c918191d7918982d7",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:14:59Z",
+        "plan": "skills/assertion-strategy/change-plan-assertion-strategy-QM3.json",
+        "planSha256": "4e3039f383e26b7c34ab8d2b9e8d03556ffd46bf57b46c9ff7b60b38ae7bafe3",
+        "backups": [
+          {
+            "path": ".claude/skills/assertion-strategy/SKILL.md",
+            "backup": "skills/assertion-strategy/implementation/assertion-strategy-QM3/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/assertion-strategy/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:14:59Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/assertion-strategy/change-plan-assertion-strategy-QM3.json",
+        "planSha256": "4e3039f383e26b7c34ab8d2b9e8d03556ffd46bf57b46c9ff7b60b38ae7bafe3",
+        "proposalSha256": "c5ea1eb6e35effc121ab7ef358d06df8fdbbc6fd9b088c9c918191d7918982d7",
+        "authorizationSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b",
+        "approvalTimestamp": "2026-12-01T13:14:48Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3."
+      },
+      "decisionTimestamp": "2026-12-01T13:08:49Z",
+      "decisionRationale": "not provided"
+    },
+    "continuous-improvement-F6": {
+      "findingId": "continuous-improvement-F6",
+      "criterionRef": "F6",
+      "priority": "P3",
+      "scoreImpact": -1,
+      "evidence": [
+        {
+          "path": ".claude/skills/continuous-improvement/SKILL.md",
+          "line": 4,
+          "quote": "user-invocable: true"
+        }
+      ],
+      "proposedRemediation": "No safe target-only edit is recommended on current evidence. Preserve the Copilot `user-invocable` field and seek a rubric/checker-owner decision on its treatment; do not remove it unless the SME confirms that changing invocation behavior is acceptable.",
+      "expectedOutcome": "Avoid breaking Copilot skill invocation. The F6 warning remains pending policy/checker alignment, so no score improvement is projected.",
+      "affectedPaths": [
+        ".claude/skills/continuous-improvement/SKILL.md"
+      ],
+      "skillId": "continuous-improvement",
+      "baselineAttemptId": "20261201T184646Z-41d651a4",
+      "proposalSha256": "fecb511e5005d5129379a47619d672d2054fce19da50f6e41672ff75b2996628",
+      "decision": "SKIP",
+      "decisionHistory": [
+        {
+          "decision": "SKIP",
+          "timestamp": "2026-12-01T13:21:31Z",
+          "rationale": "not provided"
+        }
+      ],
+      "approvedProposalSha256": null,
+      "customRemediation": null,
+      "implementationStatus": "NOT_AUTHORIZED",
+      "implementation": null,
+      "changePlanApproval": null,
+      "decisionTimestamp": "2026-12-01T13:21:31Z",
+      "decisionRationale": "not provided"
+    },
+    "continuous-improvement-B1": {
+      "findingId": "continuous-improvement-B1",
+      "criterionRef": "B1",
+      "priority": "P2",
+      "scoreImpact": -4,
+      "evidence": [
+        {
+          "path": ".claude/skills/continuous-improvement/SKILL.md",
+          "line": 9,
+          "quote": "This is the mechanism that makes every skill in `.claude/skills/` a living document"
+        }
+      ],
+      "proposedRemediation": "Add `## When to use` and state that the skill applies when an agent correction, recurring failure signal, or engineer fix should be logged or fed into the repository's skills-improvement loop.",
+      "expectedOutcome": "The body has a discoverable use boundary consistent with the description, and checker B1 passes.",
+      "affectedPaths": [
+        ".claude/skills/continuous-improvement/SKILL.md"
+      ],
+      "skillId": "continuous-improvement",
+      "baselineAttemptId": "20261201T184646Z-41d651a4",
+      "proposalSha256": "5f0f99db2815c82bae3935e8d93ed8745085bef1bd607bc2803728c1bee9f639",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:21:31Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:26:54Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, and Q2.",
+          "plan": "skills/continuous-improvement/change-plan-continuous-improvement-B1.json",
+          "planSha256": "78172b007223ef22d31e9a88aec4e11d27bd1b65e29faf4d2de8d94ca059f9ba",
+          "proposalSha256": "5f0f99db2815c82bae3935e8d93ed8745085bef1bd607bc2803728c1bee9f639",
+          "authorizationSetSha256": "cfcd0a7e12d03bc6f316430dd81a758195ab328a624068c558f434109bc39f75"
+        }
+      ],
+      "approvedProposalSha256": "5f0f99db2815c82bae3935e8d93ed8745085bef1bd607bc2803728c1bee9f639",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:27:14Z",
+        "plan": "skills/continuous-improvement/change-plan-continuous-improvement-B1.json",
+        "planSha256": "78172b007223ef22d31e9a88aec4e11d27bd1b65e29faf4d2de8d94ca059f9ba",
+        "backups": [
+          {
+            "path": ".claude/skills/continuous-improvement/SKILL.md",
+            "backup": "skills/continuous-improvement/implementation/continuous-improvement-B1/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/continuous-improvement/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:27:14Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/continuous-improvement/change-plan-continuous-improvement-B1.json",
+        "planSha256": "78172b007223ef22d31e9a88aec4e11d27bd1b65e29faf4d2de8d94ca059f9ba",
+        "proposalSha256": "5f0f99db2815c82bae3935e8d93ed8745085bef1bd607bc2803728c1bee9f639",
+        "authorizationSetSha256": "cfcd0a7e12d03bc6f316430dd81a758195ab328a624068c558f434109bc39f75",
+        "approvalTimestamp": "2026-12-01T13:26:54Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, and Q2."
+      },
+      "decisionTimestamp": "2026-12-01T13:21:31Z",
+      "decisionRationale": "not provided"
+    },
+    "continuous-improvement-B2": {
+      "findingId": "continuous-improvement-B2",
+      "criterionRef": "B2",
+      "priority": "P3",
+      "scoreImpact": -3,
+      "evidence": [
+        {
+          "path": ".claude/skills/continuous-improvement/SKILL.md",
+          "line": 9,
+          "quote": "It closes the SME-correction feedback loop"
+        }
+      ],
+      "proposedRemediation": "Add `## Prerequisites` to identify the relevant correction signal, skill-area tag, and repository commands or artifacts needed before following the workflow.",
+      "expectedOutcome": "Prerequisites are explicitly discoverable and checker B2 passes without changing the existing process.",
+      "affectedPaths": [
+        ".claude/skills/continuous-improvement/SKILL.md"
+      ],
+      "skillId": "continuous-improvement",
+      "baselineAttemptId": "20261201T184646Z-41d651a4",
+      "proposalSha256": "76933d1f0f0a845269e0bb28601e7ebeb0a13ae89be7f6a0b05a81ed171dd360",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:21:31Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:26:54Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, and Q2.",
+          "plan": "skills/continuous-improvement/change-plan-continuous-improvement-B2.json",
+          "planSha256": "a9c4a083d97a393822abd2c9a99017375f8c84ce449b932874eecc8471fc4ada",
+          "proposalSha256": "76933d1f0f0a845269e0bb28601e7ebeb0a13ae89be7f6a0b05a81ed171dd360",
+          "authorizationSetSha256": "cfcd0a7e12d03bc6f316430dd81a758195ab328a624068c558f434109bc39f75"
+        }
+      ],
+      "approvedProposalSha256": "76933d1f0f0a845269e0bb28601e7ebeb0a13ae89be7f6a0b05a81ed171dd360",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:27:14Z",
+        "plan": "skills/continuous-improvement/change-plan-continuous-improvement-B2.json",
+        "planSha256": "a9c4a083d97a393822abd2c9a99017375f8c84ce449b932874eecc8471fc4ada",
+        "backups": [
+          {
+            "path": ".claude/skills/continuous-improvement/SKILL.md",
+            "backup": "skills/continuous-improvement/implementation/continuous-improvement-B2/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/continuous-improvement/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:27:14Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/continuous-improvement/change-plan-continuous-improvement-B2.json",
+        "planSha256": "a9c4a083d97a393822abd2c9a99017375f8c84ce449b932874eecc8471fc4ada",
+        "proposalSha256": "76933d1f0f0a845269e0bb28601e7ebeb0a13ae89be7f6a0b05a81ed171dd360",
+        "authorizationSetSha256": "cfcd0a7e12d03bc6f316430dd81a758195ab328a624068c558f434109bc39f75",
+        "approvalTimestamp": "2026-12-01T13:26:54Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, and Q2."
+      },
+      "decisionTimestamp": "2026-12-01T13:21:31Z",
+      "decisionRationale": "not provided"
+    },
+    "continuous-improvement-B3": {
+      "findingId": "continuous-improvement-B3",
+      "criterionRef": "B3",
+      "priority": "P2",
+      "scoreImpact": -5,
+      "evidence": [
+        {
+          "path": ".claude/skills/continuous-improvement/SKILL.md",
+          "line": 15,
+          "quote": "## The ten skill areas"
+        }
+      ],
+      "proposedRemediation": "Add `## Steps` and organize the existing logging, signal aggregation, fix learning, efficacy measurement, and changelog guidance under a numbered workflow without changing its technical rules.",
+      "expectedOutcome": "The workflow has a discoverable numbered sequence and checker B3 passes.",
+      "affectedPaths": [
+        ".claude/skills/continuous-improvement/SKILL.md"
+      ],
+      "skillId": "continuous-improvement",
+      "baselineAttemptId": "20261201T184646Z-41d651a4",
+      "proposalSha256": "cf276f08614c602a6fda45ac834c2aad0636253ffb89d09de8db5d86c47ba341",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:21:31Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:26:54Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, and Q2.",
+          "plan": "skills/continuous-improvement/change-plan-continuous-improvement-B3.json",
+          "planSha256": "d38f87c17fab8f8be6807b5d092db07d80bc55fa4ad5fc5c7d48163bb06d2144",
+          "proposalSha256": "cf276f08614c602a6fda45ac834c2aad0636253ffb89d09de8db5d86c47ba341",
+          "authorizationSetSha256": "cfcd0a7e12d03bc6f316430dd81a758195ab328a624068c558f434109bc39f75"
+        }
+      ],
+      "approvedProposalSha256": "cf276f08614c602a6fda45ac834c2aad0636253ffb89d09de8db5d86c47ba341",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:27:15Z",
+        "plan": "skills/continuous-improvement/change-plan-continuous-improvement-B3.json",
+        "planSha256": "d38f87c17fab8f8be6807b5d092db07d80bc55fa4ad5fc5c7d48163bb06d2144",
+        "backups": [
+          {
+            "path": ".claude/skills/continuous-improvement/SKILL.md",
+            "backup": "skills/continuous-improvement/implementation/continuous-improvement-B3/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/continuous-improvement/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:27:15Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/continuous-improvement/change-plan-continuous-improvement-B3.json",
+        "planSha256": "d38f87c17fab8f8be6807b5d092db07d80bc55fa4ad5fc5c7d48163bb06d2144",
+        "proposalSha256": "cf276f08614c602a6fda45ac834c2aad0636253ffb89d09de8db5d86c47ba341",
+        "authorizationSetSha256": "cfcd0a7e12d03bc6f316430dd81a758195ab328a624068c558f434109bc39f75",
+        "approvalTimestamp": "2026-12-01T13:26:54Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, and Q2."
+      },
+      "decisionTimestamp": "2026-12-01T13:21:31Z",
+      "decisionRationale": "not provided"
+    },
+    "continuous-improvement-B4": {
+      "findingId": "continuous-improvement-B4",
+      "criterionRef": "B4",
+      "priority": "P2",
+      "scoreImpact": -4,
+      "evidence": [
+        {
+          "path": ".claude/skills/continuous-improvement/SKILL.md",
+          "line": 111,
+          "quote": "## What this loop does not do"
+        }
+      ],
+      "proposedRemediation": "Add `## Validation` with checks for recording the correction, using the expected signal inputs, preserving human approval gates, and measuring outcomes before publishing or retiring patterns.",
+      "expectedOutcome": "The workflow's verification criteria are explicit under a Validation heading and checker B4 passes.",
+      "affectedPaths": [
+        ".claude/skills/continuous-improvement/SKILL.md"
+      ],
+      "skillId": "continuous-improvement",
+      "baselineAttemptId": "20261201T184646Z-41d651a4",
+      "proposalSha256": "eb9c957e736fb11dd52e8bb60f467addcb87802e1e089ea6964636696078c430",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:21:31Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:26:54Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, and Q2.",
+          "plan": "skills/continuous-improvement/change-plan-continuous-improvement-B4.json",
+          "planSha256": "d9d00ab8d4abc550900f15ff004a92e9aeb842586b90127bed6976bb7d5a6b88",
+          "proposalSha256": "eb9c957e736fb11dd52e8bb60f467addcb87802e1e089ea6964636696078c430",
+          "authorizationSetSha256": "cfcd0a7e12d03bc6f316430dd81a758195ab328a624068c558f434109bc39f75"
+        }
+      ],
+      "approvedProposalSha256": "eb9c957e736fb11dd52e8bb60f467addcb87802e1e089ea6964636696078c430",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:27:15Z",
+        "plan": "skills/continuous-improvement/change-plan-continuous-improvement-B4.json",
+        "planSha256": "d9d00ab8d4abc550900f15ff004a92e9aeb842586b90127bed6976bb7d5a6b88",
+        "backups": [
+          {
+            "path": ".claude/skills/continuous-improvement/SKILL.md",
+            "backup": "skills/continuous-improvement/implementation/continuous-improvement-B4/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/continuous-improvement/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:27:15Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/continuous-improvement/change-plan-continuous-improvement-B4.json",
+        "planSha256": "d9d00ab8d4abc550900f15ff004a92e9aeb842586b90127bed6976bb7d5a6b88",
+        "proposalSha256": "eb9c957e736fb11dd52e8bb60f467addcb87802e1e089ea6964636696078c430",
+        "authorizationSetSha256": "cfcd0a7e12d03bc6f316430dd81a758195ab328a624068c558f434109bc39f75",
+        "approvalTimestamp": "2026-12-01T13:26:54Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, and Q2."
+      },
+      "decisionTimestamp": "2026-12-01T13:21:31Z",
+      "decisionRationale": "not provided"
+    },
+    "continuous-improvement-B5": {
+      "findingId": "continuous-improvement-B5",
+      "criterionRef": "B5",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {
+          "path": ".claude/skills/continuous-improvement/SKILL.md",
+          "line": 119,
+          "quote": "## Changelog"
+        }
+      ],
+      "proposedRemediation": "Add `## Examples` with a minimal, repository-grounded correction logging example and a measured-signal-to-reviewed-proposal example, using only existing commands and paths.",
+      "expectedOutcome": "Examples make the existing workflow concrete without inventing behavior, and checker B5 passes.",
+      "affectedPaths": [
+        ".claude/skills/continuous-improvement/SKILL.md"
+      ],
+      "skillId": "continuous-improvement",
+      "baselineAttemptId": "20261201T184646Z-41d651a4",
+      "proposalSha256": "8038173c1150e819995d3de8cd713edf050fcde0c9a80839fa235089702d1f4a",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:21:31Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:26:54Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, and Q2.",
+          "plan": "skills/continuous-improvement/change-plan-continuous-improvement-B5.json",
+          "planSha256": "218136e539ec78612993d9fbdcac1bca49ce10cbf9d53bc48324a31443d709da",
+          "proposalSha256": "8038173c1150e819995d3de8cd713edf050fcde0c9a80839fa235089702d1f4a",
+          "authorizationSetSha256": "cfcd0a7e12d03bc6f316430dd81a758195ab328a624068c558f434109bc39f75"
+        }
+      ],
+      "approvedProposalSha256": "8038173c1150e819995d3de8cd713edf050fcde0c9a80839fa235089702d1f4a",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:27:15Z",
+        "plan": "skills/continuous-improvement/change-plan-continuous-improvement-B5.json",
+        "planSha256": "218136e539ec78612993d9fbdcac1bca49ce10cbf9d53bc48324a31443d709da",
+        "backups": [
+          {
+            "path": ".claude/skills/continuous-improvement/SKILL.md",
+            "backup": "skills/continuous-improvement/implementation/continuous-improvement-B5/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/continuous-improvement/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:30:47Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/continuous-improvement/change-plan-continuous-improvement-B5.json",
+        "planSha256": "218136e539ec78612993d9fbdcac1bca49ce10cbf9d53bc48324a31443d709da",
+        "proposalSha256": "8038173c1150e819995d3de8cd713edf050fcde0c9a80839fa235089702d1f4a",
+        "authorizationSetSha256": "cfcd0a7e12d03bc6f316430dd81a758195ab328a624068c558f434109bc39f75",
+        "approvalTimestamp": "2026-12-01T13:26:54Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, and Q2."
+      },
+      "decisionTimestamp": "2026-12-01T13:21:31Z",
+      "decisionRationale": "not provided"
+    },
+    "continuous-improvement-Q2": {
+      "findingId": "continuous-improvement-Q2",
+      "criterionRef": "Q2",
+      "priority": "P3",
+      "scoreImpact": -3,
+      "evidence": [
+        {
+          "path": ".claude/skills/continuous-improvement/SKILL.md",
+          "line": 15,
+          "quote": "## The ten skill areas"
+        }
+      ],
+      "proposedRemediation": "Present the workflow from correction logging through signal aggregation, review, efficacy measurement, and human-approved retirement as a numbered list.",
+      "expectedOutcome": "The skill contains a numbered workflow and checker Q2 passes.",
+      "affectedPaths": [
+        ".claude/skills/continuous-improvement/SKILL.md"
+      ],
+      "skillId": "continuous-improvement",
+      "baselineAttemptId": "20261201T184646Z-41d651a4",
+      "proposalSha256": "24b4ab0dd8e7c3791aa632dd186c6c417227dfc71e9f9c6e817ed75366e3254c",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:21:31Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:26:54Z",
+          "rationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, and Q2.",
+          "plan": "skills/continuous-improvement/change-plan-continuous-improvement-Q2.json",
+          "planSha256": "0ee8de78b7586a79c00c0bd5e32f23fa7cf23767012e9e24184f3b8a857743e4",
+          "proposalSha256": "24b4ab0dd8e7c3791aa632dd186c6c417227dfc71e9f9c6e817ed75366e3254c",
+          "authorizationSetSha256": "cfcd0a7e12d03bc6f316430dd81a758195ab328a624068c558f434109bc39f75"
+        }
+      ],
+      "approvedProposalSha256": "24b4ab0dd8e7c3791aa632dd186c6c417227dfc71e9f9c6e817ed75366e3254c",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:31:17Z",
+        "plan": "skills/continuous-improvement/change-plan-continuous-improvement-Q2.json",
+        "planSha256": "0ee8de78b7586a79c00c0bd5e32f23fa7cf23767012e9e24184f3b8a857743e4",
+        "backups": [
+          {
+            "path": ".claude/skills/continuous-improvement/SKILL.md",
+            "backup": "skills/continuous-improvement/implementation/continuous-improvement-Q2/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/continuous-improvement/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:31:17Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/continuous-improvement/change-plan-continuous-improvement-Q2.json",
+        "planSha256": "0ee8de78b7586a79c00c0bd5e32f23fa7cf23767012e9e24184f3b8a857743e4",
+        "proposalSha256": "24b4ab0dd8e7c3791aa632dd186c6c417227dfc71e9f9c6e817ed75366e3254c",
+        "authorizationSetSha256": "cfcd0a7e12d03bc6f316430dd81a758195ab328a624068c558f434109bc39f75",
+        "approvalTimestamp": "2026-12-01T13:26:54Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, and Q2."
+      },
+      "decisionTimestamp": "2026-12-01T13:21:31Z",
+      "decisionRationale": "not provided"
+    },
+    "dsl-governance-F6": {
+      "findingId": "dsl-governance-F6",
+      "criterionRef": "F6",
+      "priority": "P3",
+      "scoreImpact": -1,
+      "evidence": [
+        {
+          "path": ".claude/skills/dsl-governance/SKILL.md",
+          "line": 4,
+          "quote": "user-invocable: true"
+        },
+        {
+          "path": ".claude/skills/dsl-governance/SKILL.md",
+          "line": 5,
+          "quote": "argument-hint: path to the DSL file to validate"
+        }
+      ],
+      "proposedRemediation": "No safe target-only edit is recommended on current evidence. Preserve the Copilot `user-invocable` and `argument-hint` metadata and seek a rubric/checker-owner decision on their treatment; do not remove them unless the SME confirms that changing invocation behavior is acceptable.",
+      "expectedOutcome": "Avoid breaking Copilot skill invocation or its argument prompt. The F6 warning remains pending policy/checker alignment, so no score improvement is projected.",
+      "affectedPaths": [
+        ".claude/skills/dsl-governance/SKILL.md"
+      ],
+      "skillId": "dsl-governance",
+      "baselineAttemptId": "20261201T190305Z-f7bbdbd8",
+      "proposalSha256": "cc107bb43db69e5ef07a0bacfc77ff7dc8da5e879f0214e587e2cbd1ca6ec4a3",
+      "decision": "SKIP",
+      "decisionHistory": [
+        {
+          "decision": "SKIP",
+          "timestamp": "2026-12-01T13:38:10Z",
+          "rationale": "not provided"
+        }
+      ],
+      "approvedProposalSha256": null,
+      "customRemediation": null,
+      "implementationStatus": "NOT_AUTHORIZED",
+      "implementation": null,
+      "changePlanApproval": null,
+      "decisionTimestamp": "2026-12-01T13:38:10Z",
+      "decisionRationale": "not provided"
+    },
+    "dsl-governance-B1": {
+      "findingId": "dsl-governance-B1",
+      "criterionRef": "B1",
+      "priority": "P2",
+      "scoreImpact": -4,
+      "evidence": [
+        {
+          "path": ".claude/skills/dsl-governance/SKILL.md",
+          "line": 10,
+          "quote": "Both step-parser and locator-strategist must leave every output DSL file schema-valid and policy-compliant."
+        }
+      ],
+      "proposedRemediation": "Add `## When to use` to state that this skill applies when generating, editing, or reviewing a file under `output/dsl/testcases/`, before the DSL is handed to the next agent.",
+      "expectedOutcome": "The skill's use boundary is explicit in the body and checker B1 passes.",
+      "affectedPaths": [
+        ".claude/skills/dsl-governance/SKILL.md"
+      ],
+      "skillId": "dsl-governance",
+      "baselineAttemptId": "20261201T190305Z-f7bbdbd8",
+      "proposalSha256": "113dba448bed3a4f22bdac7c08856c035a0136b820a7b72351886992a645cbcb",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:38:10Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:43:05Z",
+          "rationale": "Approved exact plan-set hash for dsl-governance B1, B2, B3, B5, and B6.",
+          "plan": "skills/dsl-governance/change-plan-dsl-governance-B1.json",
+          "planSha256": "b5d3bb35dacc0de13e50e4c43705b46a8e61199a591eceaed4cbd3a2f4d18ffe",
+          "proposalSha256": "113dba448bed3a4f22bdac7c08856c035a0136b820a7b72351886992a645cbcb",
+          "authorizationSetSha256": "f46d11c620127e20e2fc5b0718fbd1d9759ddd8a2ea41ac6b8e56d0a047143ce"
+        }
+      ],
+      "approvedProposalSha256": "113dba448bed3a4f22bdac7c08856c035a0136b820a7b72351886992a645cbcb",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:43:30Z",
+        "plan": "skills/dsl-governance/change-plan-dsl-governance-B1.json",
+        "planSha256": "b5d3bb35dacc0de13e50e4c43705b46a8e61199a591eceaed4cbd3a2f4d18ffe",
+        "backups": [
+          {
+            "path": ".claude/skills/dsl-governance/SKILL.md",
+            "backup": "skills/dsl-governance/implementation/dsl-governance-B1/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/dsl-governance/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:43:30Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/dsl-governance/change-plan-dsl-governance-B1.json",
+        "planSha256": "b5d3bb35dacc0de13e50e4c43705b46a8e61199a591eceaed4cbd3a2f4d18ffe",
+        "proposalSha256": "113dba448bed3a4f22bdac7c08856c035a0136b820a7b72351886992a645cbcb",
+        "authorizationSetSha256": "f46d11c620127e20e2fc5b0718fbd1d9759ddd8a2ea41ac6b8e56d0a047143ce",
+        "approvalTimestamp": "2026-12-01T13:43:05Z",
+        "approvalRationale": "Approved exact plan-set hash for dsl-governance B1, B2, B3, B5, and B6."
+      },
+      "decisionTimestamp": "2026-12-01T13:38:10Z",
+      "decisionRationale": "not provided"
+    },
+    "dsl-governance-B2": {
+      "findingId": "dsl-governance-B2",
+      "criterionRef": "B2",
+      "priority": "P3",
+      "scoreImpact": -3,
+      "evidence": [
+        {
+          "path": ".claude/skills/dsl-governance/SKILL.md",
+          "line": 15,
+          "quote": "## Validating against the schema"
+        }
+      ],
+      "proposedRemediation": "Add `## Prerequisites` identifying the DSL file under review and the current `governance/dsl-schema.json` and `governance/ai-policy.md` that must be consulted.",
+      "expectedOutcome": "Required inputs and governing sources are explicit before the workflow begins, and checker B2 passes.",
+      "affectedPaths": [
+        ".claude/skills/dsl-governance/SKILL.md"
+      ],
+      "skillId": "dsl-governance",
+      "baselineAttemptId": "20261201T190305Z-f7bbdbd8",
+      "proposalSha256": "5cb1071f800f07f7fcb2c9a8db2a0b0184d59cd4e6c84d657cad7ab70e6bb3d7",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:38:10Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:43:05Z",
+          "rationale": "Approved exact plan-set hash for dsl-governance B1, B2, B3, B5, and B6.",
+          "plan": "skills/dsl-governance/change-plan-dsl-governance-B2.json",
+          "planSha256": "fbf22284225f6bc58c531df57ba90d3620bbb71ecd5db035ce521918254ccd64",
+          "proposalSha256": "5cb1071f800f07f7fcb2c9a8db2a0b0184d59cd4e6c84d657cad7ab70e6bb3d7",
+          "authorizationSetSha256": "f46d11c620127e20e2fc5b0718fbd1d9759ddd8a2ea41ac6b8e56d0a047143ce"
+        }
+      ],
+      "approvedProposalSha256": "5cb1071f800f07f7fcb2c9a8db2a0b0184d59cd4e6c84d657cad7ab70e6bb3d7",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:43:30Z",
+        "plan": "skills/dsl-governance/change-plan-dsl-governance-B2.json",
+        "planSha256": "fbf22284225f6bc58c531df57ba90d3620bbb71ecd5db035ce521918254ccd64",
+        "backups": [
+          {
+            "path": ".claude/skills/dsl-governance/SKILL.md",
+            "backup": "skills/dsl-governance/implementation/dsl-governance-B2/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/dsl-governance/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:43:30Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/dsl-governance/change-plan-dsl-governance-B2.json",
+        "planSha256": "fbf22284225f6bc58c531df57ba90d3620bbb71ecd5db035ce521918254ccd64",
+        "proposalSha256": "5cb1071f800f07f7fcb2c9a8db2a0b0184d59cd4e6c84d657cad7ab70e6bb3d7",
+        "authorizationSetSha256": "f46d11c620127e20e2fc5b0718fbd1d9759ddd8a2ea41ac6b8e56d0a047143ce",
+        "approvalTimestamp": "2026-12-01T13:43:05Z",
+        "approvalRationale": "Approved exact plan-set hash for dsl-governance B1, B2, B3, B5, and B6."
+      },
+      "decisionTimestamp": "2026-12-01T13:38:10Z",
+      "decisionRationale": "not provided"
+    },
+    "dsl-governance-B3": {
+      "findingId": "dsl-governance-B3",
+      "criterionRef": "B3",
+      "priority": "P2",
+      "scoreImpact": -5,
+      "evidence": [
+        {
+          "path": ".claude/skills/dsl-governance/SKILL.md",
+          "line": 15,
+          "quote": "## Validating against the schema"
+        }
+      ],
+      "proposedRemediation": "Add `## Steps` and organize the existing schema, traceability, policy, and JSON-validity procedure under it, preserving the current three-step validation order and all rules.",
+      "expectedOutcome": "The current validation sequence is grouped under a discoverable Steps heading without changing its order, and checker B3 passes.",
+      "affectedPaths": [
+        ".claude/skills/dsl-governance/SKILL.md"
+      ],
+      "skillId": "dsl-governance",
+      "baselineAttemptId": "20261201T190305Z-f7bbdbd8",
+      "proposalSha256": "297158a74c4f019b1a2a333c5b007e6609808f01dff54eac0588e2384ed4a0e6",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:38:10Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:43:05Z",
+          "rationale": "Approved exact plan-set hash for dsl-governance B1, B2, B3, B5, and B6.",
+          "plan": "skills/dsl-governance/change-plan-dsl-governance-B3.json",
+          "planSha256": "9d3407fd93cb95ab8641c66b098a5ec74c87223d0ce1355c77925e48b112f415",
+          "proposalSha256": "297158a74c4f019b1a2a333c5b007e6609808f01dff54eac0588e2384ed4a0e6",
+          "authorizationSetSha256": "f46d11c620127e20e2fc5b0718fbd1d9759ddd8a2ea41ac6b8e56d0a047143ce"
+        }
+      ],
+      "approvedProposalSha256": "297158a74c4f019b1a2a333c5b007e6609808f01dff54eac0588e2384ed4a0e6",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:45:55Z",
+        "plan": "skills/dsl-governance/change-plan-dsl-governance-B3.json",
+        "planSha256": "9d3407fd93cb95ab8641c66b098a5ec74c87223d0ce1355c77925e48b112f415",
+        "backups": [
+          {
+            "path": ".claude/skills/dsl-governance/SKILL.md",
+            "backup": "skills/dsl-governance/implementation/dsl-governance-B3/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/dsl-governance/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:45:55Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/dsl-governance/change-plan-dsl-governance-B3.json",
+        "planSha256": "9d3407fd93cb95ab8641c66b098a5ec74c87223d0ce1355c77925e48b112f415",
+        "proposalSha256": "297158a74c4f019b1a2a333c5b007e6609808f01dff54eac0588e2384ed4a0e6",
+        "authorizationSetSha256": "f46d11c620127e20e2fc5b0718fbd1d9759ddd8a2ea41ac6b8e56d0a047143ce",
+        "approvalTimestamp": "2026-12-01T13:43:05Z",
+        "approvalRationale": "Approved exact plan-set hash for dsl-governance B1, B2, B3, B5, and B6."
+      },
+      "decisionTimestamp": "2026-12-01T13:38:10Z",
+      "decisionRationale": "not provided"
+    },
+    "dsl-governance-B5": {
+      "findingId": "dsl-governance-B5",
+      "criterionRef": "B5",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {
+          "path": ".claude/skills/dsl-governance/SKILL.md",
+          "line": 68,
+          "quote": "## Changelog"
+        }
+      ],
+      "proposedRemediation": "Add `## Examples` with repository-grounded examples using the existing `npm run dsl:validate` command and existing schema/policy paths; do not invent DSL fields or sample behavior.",
+      "expectedOutcome": "Examples demonstrate the documented validation workflow using existing project artifacts, and checker B5 passes.",
+      "affectedPaths": [
+        ".claude/skills/dsl-governance/SKILL.md"
+      ],
+      "skillId": "dsl-governance",
+      "baselineAttemptId": "20261201T190305Z-f7bbdbd8",
+      "proposalSha256": "8d7294c0e1a1f5697f3076fb048ee8ec4a9a46a136248193b8dacf300c635279",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:38:10Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:43:05Z",
+          "rationale": "Approved exact plan-set hash for dsl-governance B1, B2, B3, B5, and B6.",
+          "plan": "skills/dsl-governance/change-plan-dsl-governance-B5.json",
+          "planSha256": "594ea9f59082771152c4dc46dea6013852c2fd4c35bf199cd5dc6766ed15a929",
+          "proposalSha256": "8d7294c0e1a1f5697f3076fb048ee8ec4a9a46a136248193b8dacf300c635279",
+          "authorizationSetSha256": "f46d11c620127e20e2fc5b0718fbd1d9759ddd8a2ea41ac6b8e56d0a047143ce"
+        }
+      ],
+      "approvedProposalSha256": "8d7294c0e1a1f5697f3076fb048ee8ec4a9a46a136248193b8dacf300c635279",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:45:55Z",
+        "plan": "skills/dsl-governance/change-plan-dsl-governance-B5.json",
+        "planSha256": "594ea9f59082771152c4dc46dea6013852c2fd4c35bf199cd5dc6766ed15a929",
+        "backups": [
+          {
+            "path": ".claude/skills/dsl-governance/SKILL.md",
+            "backup": "skills/dsl-governance/implementation/dsl-governance-B5/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/dsl-governance/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:45:55Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/dsl-governance/change-plan-dsl-governance-B5.json",
+        "planSha256": "594ea9f59082771152c4dc46dea6013852c2fd4c35bf199cd5dc6766ed15a929",
+        "proposalSha256": "8d7294c0e1a1f5697f3076fb048ee8ec4a9a46a136248193b8dacf300c635279",
+        "authorizationSetSha256": "f46d11c620127e20e2fc5b0718fbd1d9759ddd8a2ea41ac6b8e56d0a047143ce",
+        "approvalTimestamp": "2026-12-01T13:43:05Z",
+        "approvalRationale": "Approved exact plan-set hash for dsl-governance B1, B2, B3, B5, and B6."
+      },
+      "decisionTimestamp": "2026-12-01T13:38:10Z",
+      "decisionRationale": "not provided"
+    },
+    "dsl-governance-B6": {
+      "findingId": "dsl-governance-B6",
+      "criterionRef": "B6",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {
+          "path": ".claude/skills/dsl-governance/SKILL.md",
+          "line": 25,
+          "quote": "never pass a known-invalid DSL file to the next agent"
+        },
+        {
+          "path": ".claude/skills/dsl-governance/SKILL.md",
+          "line": 56,
+          "quote": "Never embed comments inside a .dsl.json file"
+        }
+      ],
+      "proposedRemediation": "Add `## Conventions / rules` and group the existing policy, traceability, and pure-JSON prohibitions beneath it without weakening or changing them.",
+      "expectedOutcome": "The existing hard rules are discoverable under the expected heading and checker B6 passes.",
+      "affectedPaths": [
+        ".claude/skills/dsl-governance/SKILL.md"
+      ],
+      "skillId": "dsl-governance",
+      "baselineAttemptId": "20261201T190305Z-f7bbdbd8",
+      "proposalSha256": "9aee872a96d0017be41a0e44d34fa76abece99f819a9aad8825244391b140bb3",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T13:38:10Z",
+          "rationale": "not provided"
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T13:43:05Z",
+          "rationale": "Approved exact plan-set hash for dsl-governance B1, B2, B3, B5, and B6.",
+          "plan": "skills/dsl-governance/change-plan-dsl-governance-B6.json",
+          "planSha256": "27341e050da44c9931fb9c538ca8bb081d914d953ca9b9b1c332688f30450fc7",
+          "proposalSha256": "9aee872a96d0017be41a0e44d34fa76abece99f819a9aad8825244391b140bb3",
+          "authorizationSetSha256": "f46d11c620127e20e2fc5b0718fbd1d9759ddd8a2ea41ac6b8e56d0a047143ce"
+        }
+      ],
+      "approvedProposalSha256": "9aee872a96d0017be41a0e44d34fa76abece99f819a9aad8825244391b140bb3",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T13:45:56Z",
+        "plan": "skills/dsl-governance/change-plan-dsl-governance-B6.json",
+        "planSha256": "27341e050da44c9931fb9c538ca8bb081d914d953ca9b9b1c332688f30450fc7",
+        "backups": [
+          {
+            "path": ".claude/skills/dsl-governance/SKILL.md",
+            "backup": "skills/dsl-governance/implementation/dsl-governance-B6/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/dsl-governance/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T13:45:56Z"
+      },
+      "changePlanApproval": {
+        "plan": "skills/dsl-governance/change-plan-dsl-governance-B6.json",
+        "planSha256": "27341e050da44c9931fb9c538ca8bb081d914d953ca9b9b1c332688f30450fc7",
+        "proposalSha256": "9aee872a96d0017be41a0e44d34fa76abece99f819a9aad8825244391b140bb3",
+        "authorizationSetSha256": "f46d11c620127e20e2fc5b0718fbd1d9759ddd8a2ea41ac6b8e56d0a047143ce",
+        "approvalTimestamp": "2026-12-01T13:43:05Z",
+        "approvalRationale": "Approved exact plan-set hash for dsl-governance B1, B2, B3, B5, and B6."
+      },
+      "decisionTimestamp": "2026-12-01T13:38:10Z",
+      "decisionRationale": "not provided"
+    }
+  },
+  "postAssessments": {
+    "api-testing-strategy": {
+      "state": "COMPLETED",
+      "attempts": [
+        {
+          "attemptId": "20261201T183118Z-cbb2c9c9",
+          "stage": "post",
+          "state": "COMPLETED",
+          "phase": "COMPLETED",
+          "startedAt": "2026-12-01T13:01:18Z",
+          "checkerExitCode": 0,
+          "checkerJson": "skills/api-testing-strategy/attempts/20261201T183118Z-cbb2c9c9/checker.json",
+          "stderr": "skills/api-testing-strategy/attempts/20261201T183118Z-cbb2c9c9/stderr.txt",
+          "assessmentJson": "skills/api-testing-strategy/attempts/20261201T183118Z-cbb2c9c9/assessment.json",
+          "report": "skills/api-testing-strategy/attempts/20261201T183118Z-cbb2c9c9/post-assessment-report.md",
+          "finishedAt": "2026-12-01T13:01:18Z",
+          "failureCount": 0,
+          "warningCount": 1,
+          "completedAt": "2026-12-01T13:03:13Z",
+          "comparison": {
+            "baselineSections": {
+              "Structure & naming": 10,
+              "Frontmatter": 14,
+              "Description quality": 20,
+              "Body sections": 4,
+              "Instruction quality": 15,
+              "Scripts": 10,
+              "Security & safety": 10
+            },
+            "postSections": {
+              "Structure & naming": 10,
+              "Frontmatter": 14,
+              "Description quality": 20,
+              "Body sections": 20,
+              "Instruction quality": 15,
+              "Scripts": 10,
+              "Security & safety": 10
+            },
+            "sectionDeltas": {
+              "Structure & naming": 0,
+              "Frontmatter": 0,
+              "Description quality": 0,
+              "Body sections": 16,
+              "Instruction quality": 0,
+              "Scripts": 0,
+              "Security & safety": 0
+            },
+            "baselineTotal": 83,
+            "postTotal": 99,
+            "totalDelta": 16,
+            "baselineGrade": "B",
+            "postGrade": "A"
+          }
+        }
+      ],
+      "baselineAttemptId": "20261127T162717Z-2bf9c552",
+      "postAttempt": {
+        "attemptId": "20261201T183118Z-cbb2c9c9",
+        "assessmentJson": "skills/api-testing-strategy/attempts/20261201T183118Z-cbb2c9c9/assessment.json",
+        "report": "skills/api-testing-strategy/attempts/20261201T183118Z-cbb2c9c9/post-assessment-report.md",
+        "sectionScores": {
+          "Structure & naming": 10,
+          "Frontmatter": 14,
+          "Description quality": 20,
+          "Body sections": 20,
+          "Instruction quality": 15,
+          "Scripts": 10,
+          "Security & safety": 10
+        },
+        "totalScore": 99,
+        "grade": "A",
+        "completedAt": "2026-12-01T13:03:13Z",
+        "comparison": {
+          "baselineSections": {
+            "Structure & naming": 10,
+            "Frontmatter": 14,
+            "Description quality": 20,
+            "Body sections": 4,
+            "Instruction quality": 15,
+            "Scripts": 10,
+            "Security & safety": 10
+          },
+          "postSections": {
+            "Structure & naming": 10,
+            "Frontmatter": 14,
+            "Description quality": 20,
+            "Body sections": 20,
+            "Instruction quality": 15,
+            "Scripts": 10,
+            "Security & safety": 10
+          },
+          "sectionDeltas": {
+            "Structure & naming": 0,
+            "Frontmatter": 0,
+            "Description quality": 0,
+            "Body sections": 16,
+            "Instruction quality": 0,
+            "Scripts": 0,
+            "Security & safety": 0
+          },
+          "baselineTotal": 83,
+          "postTotal": 99,
+          "totalDelta": 16,
+          "baselineGrade": "B",
+          "postGrade": "A"
+        }
+      }
+    },
+    "assertion-strategy": {
+      "state": "COMPLETED",
+      "attempts": [
+        {
+          "attemptId": "20261201T184500Z-6e55fa1b",
+          "stage": "post",
+          "state": "COMPLETED",
+          "phase": "COMPLETED",
+          "startedAt": "2026-12-01T13:15:00Z",
+          "checkerExitCode": 0,
+          "checkerJson": "skills/assertion-strategy/attempts/20261201T184500Z-6e55fa1b/checker.json",
+          "stderr": "skills/assertion-strategy/attempts/20261201T184500Z-6e55fa1b/stderr.txt",
+          "assessmentJson": "skills/assertion-strategy/attempts/20261201T184500Z-6e55fa1b/assessment.json",
+          "report": "skills/assertion-strategy/attempts/20261201T184500Z-6e55fa1b/post-assessment-report.md",
+          "finishedAt": "2026-12-01T13:15:00Z",
+          "failureCount": 0,
+          "warningCount": 1,
+          "completedAt": "2026-12-01T13:16:33Z",
+          "comparison": {
+            "baselineSections": {
+              "Structure & naming": 10,
+              "Frontmatter": 14,
+              "Description quality": 20,
+              "Body sections": 0,
+              "Instruction quality": 10,
+              "Scripts": 10,
+              "Security & safety": 10
+            },
+            "postSections": {
+              "Structure & naming": 10,
+              "Frontmatter": 14,
+              "Description quality": 20,
+              "Body sections": 20,
+              "Instruction quality": 15,
+              "Scripts": 10,
+              "Security & safety": 10
+            },
+            "sectionDeltas": {
+              "Structure & naming": 0,
+              "Frontmatter": 0,
+              "Description quality": 0,
+              "Body sections": 20,
+              "Instruction quality": 5,
+              "Scripts": 0,
+              "Security & safety": 0
+            },
+            "baselineTotal": 74,
+            "postTotal": 99,
+            "totalDelta": 25,
+            "baselineGrade": "C",
+            "postGrade": "A"
+          }
+        }
+      ],
+      "baselineAttemptId": "20261201T183320Z-ed9598c0",
+      "postAttempt": {
+        "attemptId": "20261201T184500Z-6e55fa1b",
+        "assessmentJson": "skills/assertion-strategy/attempts/20261201T184500Z-6e55fa1b/assessment.json",
+        "report": "skills/assertion-strategy/attempts/20261201T184500Z-6e55fa1b/post-assessment-report.md",
+        "sectionScores": {
+          "Structure & naming": 10,
+          "Frontmatter": 14,
+          "Description quality": 20,
+          "Body sections": 20,
+          "Instruction quality": 15,
+          "Scripts": 10,
+          "Security & safety": 10
+        },
+        "totalScore": 99,
+        "grade": "A",
+        "completedAt": "2026-12-01T13:16:33Z",
+        "comparison": {
+          "baselineSections": {
+            "Structure & naming": 10,
+            "Frontmatter": 14,
+            "Description quality": 20,
+            "Body sections": 0,
+            "Instruction quality": 10,
+            "Scripts": 10,
+            "Security & safety": 10
+          },
+          "postSections": {
+            "Structure & naming": 10,
+            "Frontmatter": 14,
+            "Description quality": 20,
+            "Body sections": 20,
+            "Instruction quality": 15,
+            "Scripts": 10,
+            "Security & safety": 10
+          },
+          "sectionDeltas": {
+            "Structure & naming": 0,
+            "Frontmatter": 0,
+            "Description quality": 0,
+            "Body sections": 20,
+            "Instruction quality": 5,
+            "Scripts": 0,
+            "Security & safety": 0
+          },
+          "baselineTotal": 74,
+          "postTotal": 99,
+          "totalDelta": 25,
+          "baselineGrade": "C",
+          "postGrade": "A"
+        }
+      }
+    },
+    "continuous-improvement": {
+      "state": "COMPLETED",
+      "attempts": [
+        {
+          "attemptId": "20261201T190117Z-0c9b0c27",
+          "stage": "post",
+          "state": "COMPLETED",
+          "phase": "COMPLETED",
+          "startedAt": "2026-12-01T13:31:17Z",
+          "checkerExitCode": 0,
+          "checkerJson": "skills/continuous-improvement/attempts/20261201T190117Z-0c9b0c27/checker.json",
+          "stderr": "skills/continuous-improvement/attempts/20261201T190117Z-0c9b0c27/stderr.txt",
+          "assessmentJson": "skills/continuous-improvement/attempts/20261201T190117Z-0c9b0c27/assessment.json",
+          "report": "skills/continuous-improvement/attempts/20261201T190117Z-0c9b0c27/post-assessment-report.md",
+          "finishedAt": "2026-12-01T13:31:17Z",
+          "failureCount": 0,
+          "warningCount": 1,
+          "completedAt": "2026-12-01T13:32:19Z",
+          "comparison": {
+            "baselineSections": {
+              "Structure & naming": 10,
+              "Frontmatter": 14,
+              "Description quality": 20,
+              "Body sections": 2,
+              "Instruction quality": 12,
+              "Scripts": 10,
+              "Security & safety": 10
+            },
+            "postSections": {
+              "Structure & naming": 10,
+              "Frontmatter": 14,
+              "Description quality": 20,
+              "Body sections": 20,
+              "Instruction quality": 15,
+              "Scripts": 10,
+              "Security & safety": 10
+            },
+            "sectionDeltas": {
+              "Structure & naming": 0,
+              "Frontmatter": 0,
+              "Description quality": 0,
+              "Body sections": 18,
+              "Instruction quality": 3,
+              "Scripts": 0,
+              "Security & safety": 0
+            },
+            "baselineTotal": 78,
+            "postTotal": 99,
+            "totalDelta": 21,
+            "baselineGrade": "B",
+            "postGrade": "A"
+          }
+        }
+      ],
+      "baselineAttemptId": "20261201T184646Z-41d651a4",
+      "postAttempt": {
+        "attemptId": "20261201T190117Z-0c9b0c27",
+        "assessmentJson": "skills/continuous-improvement/attempts/20261201T190117Z-0c9b0c27/assessment.json",
+        "report": "skills/continuous-improvement/attempts/20261201T190117Z-0c9b0c27/post-assessment-report.md",
+        "sectionScores": {
+          "Structure & naming": 10,
+          "Frontmatter": 14,
+          "Description quality": 20,
+          "Body sections": 20,
+          "Instruction quality": 15,
+          "Scripts": 10,
+          "Security & safety": 10
+        },
+        "totalScore": 99,
+        "grade": "A",
+        "completedAt": "2026-12-01T13:32:19Z",
+        "comparison": {
+          "baselineSections": {
+            "Structure & naming": 10,
+            "Frontmatter": 14,
+            "Description quality": 20,
+            "Body sections": 2,
+            "Instruction quality": 12,
+            "Scripts": 10,
+            "Security & safety": 10
+          },
+          "postSections": {
+            "Structure & naming": 10,
+            "Frontmatter": 14,
+            "Description quality": 20,
+            "Body sections": 20,
+            "Instruction quality": 15,
+            "Scripts": 10,
+            "Security & safety": 10
+          },
+          "sectionDeltas": {
+            "Structure & naming": 0,
+            "Frontmatter": 0,
+            "Description quality": 0,
+            "Body sections": 18,
+            "Instruction quality": 3,
+            "Scripts": 0,
+            "Security & safety": 0
+          },
+          "baselineTotal": 78,
+          "postTotal": 99,
+          "totalDelta": 21,
+          "baselineGrade": "B",
+          "postGrade": "A"
+        }
+      }
+    },
+    "dsl-governance": {
+      "state": "COMPLETED",
+      "attempts": [
+        {
+          "attemptId": "20261201T191556Z-13148d06",
+          "stage": "post",
+          "state": "COMPLETED",
+          "phase": "COMPLETED",
+          "startedAt": "2026-12-01T13:45:56Z",
+          "checkerExitCode": 0,
+          "checkerJson": "skills/dsl-governance/attempts/20261201T191556Z-13148d06/checker.json",
+          "stderr": "skills/dsl-governance/attempts/20261201T191556Z-13148d06/stderr.txt",
+          "assessmentJson": "skills/dsl-governance/attempts/20261201T191556Z-13148d06/assessment.json",
+          "report": "skills/dsl-governance/attempts/20261201T191556Z-13148d06/post-assessment-report.md",
+          "finishedAt": "2026-12-01T13:45:56Z",
+          "failureCount": 0,
+          "warningCount": 1,
+          "completedAt": "2026-12-01T13:49:31Z",
+          "comparison": {
+            "baselineSections": {
+              "Structure & naming": 10,
+              "Frontmatter": 14,
+              "Description quality": 20,
+              "Body sections": 4,
+              "Instruction quality": 15,
+              "Scripts": 10,
+              "Security & safety": 10
+            },
+            "postSections": {
+              "Structure & naming": 10,
+              "Frontmatter": 14,
+              "Description quality": 20,
+              "Body sections": 20,
+              "Instruction quality": 15,
+              "Scripts": 10,
+              "Security & safety": 10
+            },
+            "sectionDeltas": {
+              "Structure & naming": 0,
+              "Frontmatter": 0,
+              "Description quality": 0,
+              "Body sections": 16,
+              "Instruction quality": 0,
+              "Scripts": 0,
+              "Security & safety": 0
+            },
+            "baselineTotal": 83,
+            "postTotal": 99,
+            "totalDelta": 16,
+            "baselineGrade": "B",
+            "postGrade": "A"
+          }
+        }
+      ],
+      "baselineAttemptId": "20261201T190305Z-f7bbdbd8",
+      "postAttempt": {
+        "attemptId": "20261201T191556Z-13148d06",
+        "assessmentJson": "skills/dsl-governance/attempts/20261201T191556Z-13148d06/assessment.json",
+        "report": "skills/dsl-governance/attempts/20261201T191556Z-13148d06/post-assessment-report.md",
+        "sectionScores": {
+          "Structure & naming": 10,
+          "Frontmatter": 14,
+          "Description quality": 20,
+          "Body sections": 20,
+          "Instruction quality": 15,
+          "Scripts": 10,
+          "Security & safety": 10
+        },
+        "totalScore": 99,
+        "grade": "A",
+        "completedAt": "2026-12-01T13:49:31Z",
+        "comparison": {
+          "baselineSections": {
+            "Structure & naming": 10,
+            "Frontmatter": 14,
+            "Description quality": 20,
+            "Body sections": 4,
+            "Instruction quality": 15,
+            "Scripts": 10,
+            "Security & safety": 10
+          },
+          "postSections": {
+            "Structure & naming": 10,
+            "Frontmatter": 14,
+            "Description quality": 20,
+            "Body sections": 20,
+            "Instruction quality": 15,
+            "Scripts": 10,
+            "Security & safety": 10
+          },
+          "sectionDeltas": {
+            "Structure & naming": 0,
+            "Frontmatter": 0,
+            "Description quality": 0,
+            "Body sections": 16,
+            "Instruction quality": 0,
+            "Scripts": 0,
+            "Security & safety": 0
+          },
+          "baselineTotal": 83,
+          "postTotal": 99,
+          "totalDelta": 16,
+          "baselineGrade": "B",
+          "postGrade": "A"
+        }
+      }
+    }
+  },
+  "currentSkillId": "execution-stabilization",
+  "orchestration": {
+    "schemaVersion": 1,
+    "planSets": {
+      "bdd32c3cb61d562a5b1d52ccc7e2de2b8a505ee886412a46578684b896ce4cbd": {
+        "planSet": "skills/api-testing-strategy/plan-set-api-testing-strategy.json",
+        "planSetSha256": "bdd32c3cb61d562a5b1d52ccc7e2de2b8a505ee886412a46578684b896ce4cbd",
+        "status": "APPLIED",
+        "approvedAt": "2026-12-01T13:01:13Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B2, B3, B5, and B6.",
+        "findingIds": [
+          "api-testing-strategy-B2",
+          "api-testing-strategy-B3",
+          "api-testing-strategy-B5",
+          "api-testing-strategy-B6"
+        ],
+        "plans": {
+          "api-testing-strategy-B2": {
+            "changePlan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B2.json",
+            "planSha256": "43d10aa1814902e9caba05d4ede1b6e908f0173716603c357fc6b54eccb9cb0c",
+            "proposalSha256": "67a268727cf380cd22c863c8934b4ed990f46aae90505bc6186cebc525c90d2c"
+          },
+          "api-testing-strategy-B3": {
+            "changePlan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B3.json",
+            "planSha256": "768f16d4c74c07e1a512c975b4a580ebdf4d8f2cd25b02401b0df9d62c20fc73",
+            "proposalSha256": "451fe1d7b64aa84e06a6e4fa9130de866cd272f6011b1bf29a8dfd6976710b4c"
+          },
+          "api-testing-strategy-B5": {
+            "changePlan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B5.json",
+            "planSha256": "0904ec65ef98765891cc90e5971d534e5a4bfbcc118d3aea05769e7431860f8c",
+            "proposalSha256": "3850523932fd656a1dfc50d7b2f8c51b5c1d6ff23f8aef1d0442222bd04b7cc3"
+          },
+          "api-testing-strategy-B6": {
+            "changePlan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B6.json",
+            "planSha256": "782336af5e26c47e142ee53af3cd94d95cbab45c8f0cc5a769b6e5297fd32926",
+            "proposalSha256": "cb3031062a6a3d0f92cd922c2d19a50094740e5c7279af739cead3bec2f00853"
+          }
+        },
+        "appliedFindingIds": [
+          "api-testing-strategy-B2",
+          "api-testing-strategy-B3",
+          "api-testing-strategy-B5",
+          "api-testing-strategy-B6"
+        ],
+        "appliedAt": "2026-12-01T13:01:18Z"
+      },
+      "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b": {
+        "planSet": "skills/assertion-strategy/plan-set-assertion-strategy.json",
+        "planSetSha256": "828d26dd87d9f7d723017aecc14cdc752148b6688effe745b0f9341717eddc0b",
+        "status": "APPLIED",
+        "approvedAt": "2026-12-01T13:14:48Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, B6, Q2, and QM3.",
+        "findingIds": [
+          "assertion-strategy-B1",
+          "assertion-strategy-B2",
+          "assertion-strategy-B3",
+          "assertion-strategy-B4",
+          "assertion-strategy-B5",
+          "assertion-strategy-B6",
+          "assertion-strategy-Q2",
+          "assertion-strategy-QM3"
+        ],
+        "plans": {
+          "assertion-strategy-B1": {
+            "changePlan": "skills/assertion-strategy/change-plan-assertion-strategy-B1.json",
+            "planSha256": "a37aa9b243680e136a07f26866d784186ec0d18861c7b74dc24e42ee4441a45f",
+            "proposalSha256": "9f957fbc9bda82498206edd8a285a8e7ad55f707417cda32be5fe7db8cfbb8a7"
+          },
+          "assertion-strategy-B2": {
+            "changePlan": "skills/assertion-strategy/change-plan-assertion-strategy-B2.json",
+            "planSha256": "52539cdc3d611dd120be4f3b9cf2be6ffe6ab6ce91f3215e839fe8821e1d2d3e",
+            "proposalSha256": "0b0451dcbb1fa693cd1bde1812840d6405274d2fbf7a0bca2eca2d74356558b8"
+          },
+          "assertion-strategy-B3": {
+            "changePlan": "skills/assertion-strategy/change-plan-assertion-strategy-B3.json",
+            "planSha256": "d5b202e60ecf85b348e5eec8f46656065ac312d08899711c3276fe40dace548e",
+            "proposalSha256": "745eca5dae24e35a934158ffa48525be33838ce37ecbe49fc82d4364b32bb26a"
+          },
+          "assertion-strategy-B4": {
+            "changePlan": "skills/assertion-strategy/change-plan-assertion-strategy-B4.json",
+            "planSha256": "fefb8d559061fe28de9008300b789f90a5073ce231465b406b18bbf64b93a36d",
+            "proposalSha256": "e378785a961dbb3019772fffbc04e6d7f67a4b269d4848da92ca3e1f578d37c3"
+          },
+          "assertion-strategy-B5": {
+            "changePlan": "skills/assertion-strategy/change-plan-assertion-strategy-B5.json",
+            "planSha256": "20d59d7da5593955df8443c0f7f56e9f303724ad64cd8910a8e38a80dd0e158a",
+            "proposalSha256": "f79f4b6925fae52520f9e89e9919b0f6408da1361ca1c35c3ec8e27a74e11c05"
+          },
+          "assertion-strategy-B6": {
+            "changePlan": "skills/assertion-strategy/change-plan-assertion-strategy-B6.json",
+            "planSha256": "8b4e69f769f175e79a05ecb2b0007f00e55d6e33d54b682bd7f4464ef774c489",
+            "proposalSha256": "077f11e16076dcd6353831531668c44ad54477d0a94c5cd7a74d53459964d68e"
+          },
+          "assertion-strategy-Q2": {
+            "changePlan": "skills/assertion-strategy/change-plan-assertion-strategy-Q2.json",
+            "planSha256": "a5801da96ce35e7ba805aa9641ec8626c096da698fa169f8ffe1648275202db6",
+            "proposalSha256": "bd349c824bbda9002e842cb38aa19bbb3701635dd7a26311ec5a40088795faa7"
+          },
+          "assertion-strategy-QM3": {
+            "changePlan": "skills/assertion-strategy/change-plan-assertion-strategy-QM3.json",
+            "planSha256": "4e3039f383e26b7c34ab8d2b9e8d03556ffd46bf57b46c9ff7b60b38ae7bafe3",
+            "proposalSha256": "c5ea1eb6e35effc121ab7ef358d06df8fdbbc6fd9b088c9c918191d7918982d7"
+          }
+        },
+        "appliedFindingIds": [
+          "assertion-strategy-B1",
+          "assertion-strategy-B2",
+          "assertion-strategy-B3",
+          "assertion-strategy-B4",
+          "assertion-strategy-B5",
+          "assertion-strategy-B6",
+          "assertion-strategy-Q2",
+          "assertion-strategy-QM3"
+        ],
+        "appliedAt": "2026-12-01T13:14:59Z"
+      },
+      "cfcd0a7e12d03bc6f316430dd81a758195ab328a624068c558f434109bc39f75": {
+        "planSet": "skills/continuous-improvement/plan-set-continuous-improvement.json",
+        "planSetSha256": "cfcd0a7e12d03bc6f316430dd81a758195ab328a624068c558f434109bc39f75",
+        "status": "APPLIED",
+        "approvedAt": "2026-12-01T13:26:54Z",
+        "approvalRationale": "Explicitly approved this exact plan-set SHA-256 for B1, B2, B3, B4, B5, and Q2.",
+        "findingIds": [
+          "continuous-improvement-B1",
+          "continuous-improvement-B2",
+          "continuous-improvement-B3",
+          "continuous-improvement-B4",
+          "continuous-improvement-B5",
+          "continuous-improvement-Q2"
+        ],
+        "plans": {
+          "continuous-improvement-B1": {
+            "changePlan": "skills/continuous-improvement/change-plan-continuous-improvement-B1.json",
+            "planSha256": "78172b007223ef22d31e9a88aec4e11d27bd1b65e29faf4d2de8d94ca059f9ba",
+            "proposalSha256": "5f0f99db2815c82bae3935e8d93ed8745085bef1bd607bc2803728c1bee9f639"
+          },
+          "continuous-improvement-B2": {
+            "changePlan": "skills/continuous-improvement/change-plan-continuous-improvement-B2.json",
+            "planSha256": "a9c4a083d97a393822abd2c9a99017375f8c84ce449b932874eecc8471fc4ada",
+            "proposalSha256": "76933d1f0f0a845269e0bb28601e7ebeb0a13ae89be7f6a0b05a81ed171dd360"
+          },
+          "continuous-improvement-B3": {
+            "changePlan": "skills/continuous-improvement/change-plan-continuous-improvement-B3.json",
+            "planSha256": "d38f87c17fab8f8be6807b5d092db07d80bc55fa4ad5fc5c7d48163bb06d2144",
+            "proposalSha256": "cf276f08614c602a6fda45ac834c2aad0636253ffb89d09de8db5d86c47ba341"
+          },
+          "continuous-improvement-B4": {
+            "changePlan": "skills/continuous-improvement/change-plan-continuous-improvement-B4.json",
+            "planSha256": "d9d00ab8d4abc550900f15ff004a92e9aeb842586b90127bed6976bb7d5a6b88",
+            "proposalSha256": "eb9c957e736fb11dd52e8bb60f467addcb87802e1e089ea6964636696078c430"
+          },
+          "continuous-improvement-B5": {
+            "changePlan": "skills/continuous-improvement/change-plan-continuous-improvement-B5.json",
+            "planSha256": "218136e539ec78612993d9fbdcac1bca49ce10cbf9d53bc48324a31443d709da",
+            "proposalSha256": "8038173c1150e819995d3de8cd713edf050fcde0c9a80839fa235089702d1f4a"
+          },
+          "continuous-improvement-Q2": {
+            "changePlan": "skills/continuous-improvement/change-plan-continuous-improvement-Q2.json",
+            "planSha256": "0ee8de78b7586a79c00c0bd5e32f23fa7cf23767012e9e24184f3b8a857743e4",
+            "proposalSha256": "24b4ab0dd8e7c3791aa632dd186c6c417227dfc71e9f9c6e817ed75366e3254c"
+          }
+        },
+        "appliedFindingIds": [
+          "continuous-improvement-B1",
+          "continuous-improvement-B2",
+          "continuous-improvement-B3",
+          "continuous-improvement-B4",
+          "continuous-improvement-Q2"
+        ],
+        "updatedAt": "2026-12-01T13:27:15Z",
+        "appliedAt": "2026-12-01T13:31:17Z"
+      },
+      "f46d11c620127e20e2fc5b0718fbd1d9759ddd8a2ea41ac6b8e56d0a047143ce": {
+        "planSet": "skills/dsl-governance/plan-set-dsl-governance.json",
+        "planSetSha256": "f46d11c620127e20e2fc5b0718fbd1d9759ddd8a2ea41ac6b8e56d0a047143ce",
+        "status": "APPLIED",
+        "approvedAt": "2026-12-01T13:43:05Z",
+        "approvalRationale": "Approved exact plan-set hash for dsl-governance B1, B2, B3, B5, and B6.",
+        "findingIds": [
+          "dsl-governance-B1",
+          "dsl-governance-B2",
+          "dsl-governance-B3",
+          "dsl-governance-B5",
+          "dsl-governance-B6"
+        ],
+        "plans": {
+          "dsl-governance-B1": {
+            "changePlan": "skills/dsl-governance/change-plan-dsl-governance-B1.json",
+            "planSha256": "b5d3bb35dacc0de13e50e4c43705b46a8e61199a591eceaed4cbd3a2f4d18ffe",
+            "proposalSha256": "113dba448bed3a4f22bdac7c08856c035a0136b820a7b72351886992a645cbcb"
+          },
+          "dsl-governance-B2": {
+            "changePlan": "skills/dsl-governance/change-plan-dsl-governance-B2.json",
+            "planSha256": "fbf22284225f6bc58c531df57ba90d3620bbb71ecd5db035ce521918254ccd64",
+            "proposalSha256": "5cb1071f800f07f7fcb2c9a8db2a0b0184d59cd4e6c84d657cad7ab70e6bb3d7"
+          },
+          "dsl-governance-B3": {
+            "changePlan": "skills/dsl-governance/change-plan-dsl-governance-B3.json",
+            "planSha256": "9d3407fd93cb95ab8641c66b098a5ec74c87223d0ce1355c77925e48b112f415",
+            "proposalSha256": "297158a74c4f019b1a2a333c5b007e6609808f01dff54eac0588e2384ed4a0e6"
+          },
+          "dsl-governance-B5": {
+            "changePlan": "skills/dsl-governance/change-plan-dsl-governance-B5.json",
+            "planSha256": "594ea9f59082771152c4dc46dea6013852c2fd4c35bf199cd5dc6766ed15a929",
+            "proposalSha256": "8d7294c0e1a1f5697f3076fb048ee8ec4a9a46a136248193b8dacf300c635279"
+          },
+          "dsl-governance-B6": {
+            "changePlan": "skills/dsl-governance/change-plan-dsl-governance-B6.json",
+            "planSha256": "27341e050da44c9931fb9c538ca8bb081d914d953ca9b9b1c332688f30450fc7",
+            "proposalSha256": "9aee872a96d0017be41a0e44d34fa76abece99f819a9aad8825244391b140bb3"
+          }
+        },
+        "appliedFindingIds": [
+          "dsl-governance-B1",
+          "dsl-governance-B2",
+          "dsl-governance-B3",
+          "dsl-governance-B5",
+          "dsl-governance-B6"
+        ],
+        "updatedAt": "2026-12-01T13:43:30Z",
+        "appliedAt": "2026-12-01T13:45:56Z"
+      }
+    }
+  },
+  "schemaMigrations": [
+    {
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-01T12:56:10Z"
+    }
+  ]
+}

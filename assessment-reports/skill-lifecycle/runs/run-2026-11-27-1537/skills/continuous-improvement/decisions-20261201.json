@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "skillId": "continuous-improvement",
+  "decisions": [
+    {"findingId": "continuous-improvement-F6", "decision": "SKIP", "rationale": "not provided"},
+    {"findingId": "continuous-improvement-B1", "decision": "APPROVE", "rationale": "not provided"},
+    {"findingId": "continuous-improvement-B2", "decision": "APPROVE", "rationale": "not provided"},
+    {"findingId": "continuous-improvement-B3", "decision": "APPROVE", "rationale": "not provided"},
+    {"findingId": "continuous-improvement-B4", "decision": "APPROVE", "rationale": "not provided"},
+    {"findingId": "continuous-improvement-B5", "decision": "APPROVE", "rationale": "not provided"},
+    {"findingId": "continuous-improvement-Q2", "decision": "APPROVE", "rationale": "not provided"}
+  ]
+}

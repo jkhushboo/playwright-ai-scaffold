@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-2026-11-27-1537",
+  "skillId": "assertion-strategy",
+  "plans": [
+    {
+      "findingId": "assertion-strategy-B1",
+      "changePlan": "skills/assertion-strategy/change-plan-assertion-strategy-B1.json",
+      "planSha256": "a37aa9b243680e136a07f26866d784186ec0d18861c7b74dc24e42ee4441a45f"
+    },
+    {
+      "findingId": "assertion-strategy-B2",
+      "changePlan": "skills/assertion-strategy/change-plan-assertion-strategy-B2.json",
+      "planSha256": "52539cdc3d611dd120be4f3b9cf2be6ffe6ab6ce91f3215e839fe8821e1d2d3e"
+    },
+    {
+      "findingId": "assertion-strategy-B3",
+      "changePlan": "skills/assertion-strategy/change-plan-assertion-strategy-B3.json",
+      "planSha256": "d5b202e60ecf85b348e5eec8f46656065ac312d08899711c3276fe40dace548e"
+    },
+    {
+      "findingId": "assertion-strategy-B4",
+      "changePlan": "skills/assertion-strategy/change-plan-assertion-strategy-B4.json",
+      "planSha256": "fefb8d559061fe28de9008300b789f90a5073ce231465b406b18bbf64b93a36d"
+    },
+    {
+      "findingId": "assertion-strategy-B5",
+      "changePlan": "skills/assertion-strategy/change-plan-assertion-strategy-B5.json",
+      "planSha256": "20d59d7da5593955df8443c0f7f56e9f303724ad64cd8910a8e38a80dd0e158a"
+    },
+    {
+      "findingId": "assertion-strategy-B6",
+      "changePlan": "skills/assertion-strategy/change-plan-assertion-strategy-B6.json",
+      "planSha256": "8b4e69f769f175e79a05ecb2b0007f00e55d6e33d54b682bd7f4464ef774c489"
+    },
+    {
+      "findingId": "assertion-strategy-Q2",
+      "changePlan": "skills/assertion-strategy/change-plan-assertion-strategy-Q2.json",
+      "planSha256": "a5801da96ce35e7ba805aa9641ec8626c096da698fa169f8ffe1648275202db6"
+    },
+    {
+      "findingId": "assertion-strategy-QM3",
+      "changePlan": "skills/assertion-strategy/change-plan-assertion-strategy-QM3.json",
+      "planSha256": "4e3039f383e26b7c34ab8d2b9e8d03556ffd46bf57b46c9ff7b60b38ae7bafe3"
+    }
+  ]
+}

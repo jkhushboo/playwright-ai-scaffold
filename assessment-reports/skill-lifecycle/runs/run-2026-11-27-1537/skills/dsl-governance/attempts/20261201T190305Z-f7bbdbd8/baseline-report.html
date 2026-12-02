@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>dsl-governance — Baseline assessment</title><style>body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f5f7fa;color:#17212b}main{max-width:1100px;margin:2rem auto;padding:2rem;background:#fff}table{border-collapse:collapse;width:100%;margin:1rem 0;display:block;overflow-x:auto}th,td{border:1px solid #ccd4dc;padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#eef2f6}pre{overflow:auto;background:#f2f4f7;padding:1rem}code{background:#eef2f6;padding:.08rem .25rem}.warning{padding:1rem;background:#fff0d6;border-left:4px solid #b66a00}.source{border-top:1px solid #ccd4dc;margin-top:2rem;padding-top:1rem}</style></head><body><main><header><p>Skill lifecycle report</p><h1>dsl-governance — Baseline assessment</h1><p><strong>Run:</strong> run-2026-11-27-1537 &nbsp; <strong>Skill:</strong> dsl-governance</p></header><section><h2>Assessment evidence</h2><p><strong>Score:</strong> 83/100 &nbsp; <strong>Grade:</strong> B</p><table><thead><tr><th>Section</th><th>Score</th><th>Maximum</th></tr></thead><tbody><tr><th>Structure &amp; naming</th><td>10</td><td>10</td></tr><tr><th>Frontmatter</th><td>14</td><td>15</td></tr><tr><th>Description quality</th><td>20</td><td>20</td></tr><tr><th>Body sections</th><td>4</td><td>20</td></tr><tr><th>Instruction quality</th><td>15</td><td>15</td></tr><tr><th>Scripts</th><td>10</td><td>10</td></tr><tr><th>Security &amp; safety</th><td>10</td><td>10</td></tr></tbody></table><p><strong>Checker exit code:</strong> 1 &nbsp; <strong>Checks:</strong> 19 passed, 5 failed, 1 warnings (25 total)</p></section><section><h2>Findings and SME decisions</h2><table><thead><tr><th>Finding</th><th>Priority</th><th>Decision</th><th>Implementation</th><th>Evidence</th><th>Proposed remediation</th><th>Expected outcome</th></tr></thead><tbody><tr><td>dsl-governance-B1</td><td>P2</td><td>APPROVE</td><td>APPLIED</td><td>.claude/skills/dsl-governance/SKILL.md:10</td><td>Add `## When to use` to state that this skill applies when generating, editing, or reviewing a file under `output/dsl/testcases/`, before the DSL is handed to the next agent.</td><td>The skill&#x27;s use boundary is explicit in the body and checker B1 passes.</td></tr><tr><td>dsl-governance-B2</td><td>P3</td><td>APPROVE</td><td>APPLIED</td><td>.claude/skills/dsl-governance/SKILL.md:15</td><td>Add `## Prerequisites` identifying the DSL file under review and the current `governance/dsl-schema.json` and `governance/ai-policy.md` that must be consulted.</td><td>Required inputs and governing sources are explicit before the workflow begins, and checker B2 passes.</td></tr><tr><td>dsl-governance-B3</td><td>P2</td><td>APPROVE</td><td>APPLIED</td><td>.claude/skills/dsl-governance/SKILL.md:15</td><td>Add `## Steps` and organize the existing schema, traceability, policy, and JSON-validity procedure under it, preserving the current three-step validation order and all rules.</td><td>The current validation sequence is grouped under a discoverable Steps heading without changing its order, and checker B3 passes.</td></tr><tr><td>dsl-governance-B5</td><td>P3</td><td>APPROVE</td><td>APPLIED</td><td>.claude/skills/dsl-governance/SKILL.md:68</td><td>Add `## Examples` with repository-grounded examples using the existing `npm run dsl:validate` command and existing schema/policy paths; do not invent DSL fields or sample behavior.</td><td>Examples demonstrate the documented validation workflow using existing project artifacts, and checker B5 passes.</td></tr><tr><td>dsl-governance-B6</td><td>P3</td><td>APPROVE</td><td>APPLIED</td><td>.claude/skills/dsl-governance/SKILL.md:25; .claude/skills/dsl-governance/SKILL.md:56</td><td>Add `## Conventions / rules` and group the existing policy, traceability, and pure-JSON prohibitions beneath it without weakening or changing them.</td><td>The existing hard rules are discoverable under the expected heading and checker B6 passes.</td></tr><tr><td>dsl-governance-F6</td><td>P3</td><td>SKIP</td><td>NOT_AUTHORIZED</td><td>.claude/skills/dsl-governance/SKILL.md:4; .claude/skills/dsl-governance/SKILL.md:5</td><td>No safe target-only edit is recommended on current evidence. Preserve the Copilot `user-invocable` and `argument-hint` metadata and seek a rubric/checker-owner decision on their treatment; do not remove them unless the SME confirms that changing invocation behavior is acceptable.</td><td>Avoid breaking Copilot skill invocation or its argument prompt. The F6 warning remains pending policy/checker alignment, so no score improvement is projected.</td></tr></tbody></table></section><section><h2>Before-and-after comparison</h2><table><thead><tr><th>Skill</th><th>Baseline</th><th>Revised</th><th>Delta</th><th>Baseline grade</th><th>Revised grade</th></tr></thead><tbody><tr><td>dsl-governance</td><td>83/100</td><td>99/100</td><td>16</td><td>B</td><td>A</td></tr></tbody></table><h3>Section comparison</h3><table><thead><tr><th>Skill</th><th>Section</th><th>Baseline</th><th>Revised</th><th>Delta</th></tr></thead><tbody><tr><td>dsl-governance</td><td>Structure &amp; naming</td><td>10</td><td>10</td><td>0</td></tr><tr><td>dsl-governance</td><td>Frontmatter</td><td>14</td><td>14</td><td>0</td></tr><tr><td>dsl-governance</td><td>Description quality</td><td>20</td><td>20</td><td>0</td></tr><tr><td>dsl-governance</td><td>Body sections</td><td>4</td><td>20</td><td>16</td></tr><tr><td>dsl-governance</td><td>Instruction quality</td><td>15</td><td>15</td><td>0</td></tr><tr><td>dsl-governance</td><td>Scripts</td><td>10</td><td>10</td><td>0</td></tr><tr><td>dsl-governance</td><td>Security &amp; safety</td><td>10</td><td>10</td><td>0</td></tr></tbody></table></section><section class="source"><h2>Source Markdown report</h2><h1>Skill Assessment and Remediation: <code>dsl-governance</code></h1>
+<table><thead><tr><th></th><th></th></tr></thead><tbody>
+<tr><td><strong>Target path</strong></td><td><code>.claude/skills/dsl-governance</code></td></tr>
+<tr><td><strong>Assessed on</strong></td><td>2026-12-01</td></tr>
+<tr><td><strong>Checker / rubric</strong></td><td><code>check_skill.py</code> / <code>references/rubric.md</code></td></tr>
+<tr><td><strong>Acceptance benchmark</strong></td><td>Not supplied</td></tr>
+<tr><td><strong>Benchmark source</strong></td><td>Not supplied</td></tr>
+<tr><td><strong>Workflow stage</strong></td><td>Baseline assessment / Awaiting SME decisions</td></tr>
+</tbody></table>
+<h2>Baseline assessment</h2>
+<table><thead><tr><th></th><th></th></tr></thead><tbody>
+<tr><td><strong>Baseline score</strong></td><td><strong>83/100</strong></td></tr>
+<tr><td><strong>Baseline grade</strong></td><td><strong>B</strong></td></tr>
+<tr><td><strong>P1 / P2 / P3 findings</strong></td><td>0 / 2 / 4</td></tr>
+</tbody></table>
+<h3>Baseline checker execution</h3>
+<table><thead><tr><th>Detail</th><th>Result</th></tr></thead><tbody>
+<tr><td><strong>Command</strong></td><td><code>python .claude\skills\assess-skill\scripts\check_skill.py .claude\skills\dsl-governance --json</code></td></tr>
+<tr><td><strong>Exit code</strong></td><td>1</td></tr>
+<tr><td><strong>Checks passed</strong></td><td>19</td></tr>
+<tr><td><strong>Checks failed</strong></td><td>5</td></tr>
+<tr><td><strong>Checks warned</strong></td><td>1</td></tr>
+<tr><td><strong>Preserved JSON output</strong></td><td><code>skills/dsl-governance/attempts/20261201T190305Z-f7bbdbd8/checker.json</code></td></tr>
+</tbody></table>
+<h3>Baseline section scores</h3>
+<table><thead><tr><th>#</th><th>Section</th><th>Score</th><th>Weight</th><th>Status</th></tr></thead><tbody>
+<tr><td>1</td><td>Structure &amp; naming</td><td>10</td><td>10</td><td>Pass</td></tr>
+<tr><td>2</td><td>Frontmatter</td><td>14</td><td>15</td><td>Warning deduction</td></tr>
+<tr><td>3</td><td>Description quality</td><td>20</td><td>20</td><td>Pass</td></tr>
+<tr><td>4</td><td>Body sections</td><td>4</td><td>20</td><td>Findings</td></tr>
+<tr><td>5</td><td>Instruction quality</td><td>15</td><td>15</td><td>Pass</td></tr>
+<tr><td>6</td><td>Scripts</td><td>10</td><td>10</td><td>Pass</td></tr>
+<tr><td>7</td><td>Security &amp; safety</td><td>10</td><td>10</td><td>Pass</td></tr>
+<tr><td></td><td><strong>Total</strong></td><td><strong>83</strong></td><td><strong>100</strong></td><td></td></tr>
+</tbody></table>
+<h3>Findings and evidence</h3>
+<table><thead><tr><th>Check</th><th>Status</th><th>Section</th><th>Detail / evidence</th><th>Score impact</th></tr></thead><tbody>
+<tr><td>S1</td><td>pass</td><td>Structure &amp; naming</td><td>SKILL.md exists.</td><td>0</td></tr>
+<tr><td>S2</td><td>pass</td><td>Structure &amp; naming</td><td>Located under a recognised skills root.</td><td>0</td></tr>
+<tr><td>S3</td><td>pass</td><td>Structure &amp; naming</td><td>Subfolders OK.</td><td>0</td></tr>
+<tr><td>S4</td><td>pass</td><td>Structure &amp; naming</td><td>All supporting files are referenced.</td><td>0</td></tr>
+<tr><td>F1</td><td>pass</td><td>Frontmatter</td><td>Frontmatter found.</td><td>0</td></tr>
+<tr><td>F2</td><td>pass</td><td>Frontmatter</td><td>name = <code>dsl-governance</code>.</td><td>0</td></tr>
+<tr><td>F3</td><td>pass</td><td>Frontmatter</td><td>Name format OK.</td><td>0</td></tr>
+<tr><td>F4</td><td>pass</td><td>Frontmatter</td><td>Name matches folder.</td><td>0</td></tr>
+<tr><td>F5</td><td>pass</td><td>Frontmatter</td><td>Description present.</td><td>0</td></tr>
+<tr><td>F6</td><td>warn</td><td>Frontmatter</td><td>Finding <code>dsl-governance-F6</code>; <code>.claude/skills/dsl-governance/SKILL.md:4</code> <code>user-invocable: true</code>; <code>.claude/skills/dsl-governance/SKILL.md:5</code> <code>argument-hint: path to the DSL file to validate (defaults to the one just written)</code>.</td><td>-1</td></tr>
+<tr><td>D1</td><td>pass</td><td>Description quality</td><td>Description length 212 (needs 50–1024).</td><td>0</td></tr>
+<tr><td>D2</td><td>pass</td><td>Description quality</td><td>Has a "when to use" clause.</td><td>0</td></tr>
+<tr><td>B1</td><td>fail</td><td>Body sections</td><td>Finding <code>dsl-governance-B1</code>; missing <code>When to use</code> heading; <code>.claude/skills/dsl-governance/SKILL.md:10</code> states the governed output requirement.</td><td>-4</td></tr>
+<tr><td>B2</td><td>fail</td><td>Body sections</td><td>Finding <code>dsl-governance-B2</code>; missing <code>Prerequisites</code> heading; <code>.claude/skills/dsl-governance/SKILL.md:15</code> begins the schema procedure without a prerequisite section.</td><td>-3</td></tr>
+<tr><td>B3</td><td>fail</td><td>Body sections</td><td>Finding <code>dsl-governance-B3</code>; missing <code>Steps</code> heading; <code>.claude/skills/dsl-governance/SKILL.md:15</code> is a topic heading, though the procedure itself is numbered.</td><td>-5</td></tr>
+<tr><td>B4</td><td>pass</td><td>Body sections</td><td><code>Validation</code> section present.</td><td>0</td></tr>
+<tr><td>B5</td><td>fail</td><td>Body sections</td><td>Finding <code>dsl-governance-B5</code>; missing <code>Examples</code> heading before <code>.claude/skills/dsl-governance/SKILL.md:68</code>, <code>## Changelog</code>.</td><td>-2</td></tr>
+<tr><td>B6</td><td>fail</td><td>Body sections</td><td>Finding <code>dsl-governance-B6</code>; missing <code>Conventions / rules</code> heading; existing prohibitions include <code>.claude/skills/dsl-governance/SKILL.md:25</code> and <code>:56</code>.</td><td>-2</td></tr>
+<tr><td>Q1</td><td>pass</td><td>Instruction quality</td><td>71 lines (limit 500).</td><td>0</td></tr>
+<tr><td>Q2</td><td>pass</td><td>Instruction quality</td><td>Numbered steps found.</td><td>0</td></tr>
+<tr><td>Q3</td><td>pass</td><td>Instruction quality</td><td>No vague filler.</td><td>0</td></tr>
+<tr><td>X0</td><td>pass</td><td>Scripts</td><td>No <code>scripts/</code> folder; manually judged whether automation is needed.</td><td>0</td></tr>
+<tr><td>C1</td><td>pass</td><td>Security &amp; safety</td><td>No secret-like strings.</td><td>0</td></tr>
+<tr><td>C2</td><td>pass</td><td>Security &amp; safety</td><td>No unguarded destructive commands.</td><td>0</td></tr>
+<tr><td>C3</td><td>pass</td><td>Security &amp; safety</td><td>Does not bypass checks.</td><td>0</td></tr>
+</tbody></table>
+<h3>Manual criteria</h3>
+<table><thead><tr><th>Criterion</th><th>Result</th><th>Exact evidence</th><th>Assessment</th></tr></thead><tbody>
+<tr><td>One skill does one job</td><td>Met</td><td><code>.claude/skills/dsl-governance/SKILL.md:8,10</code> — <code># DSL Governance</code>; both named agents must leave DSL files schema-valid and policy-compliant.</td><td>The skill governs DSL conformance before handoff.</td></tr>
+<tr><td>Description states what the skill does and a concrete outcome</td><td>Met</td><td><code>.claude/skills/dsl-governance/SKILL.md:3</code> — “validate a DSL test-case file against governance/dsl-schema.json and governance/ai-policy.md.”</td><td>The task and compliant output are explicit.</td></tr>
+<tr><td>Description includes user trigger terms</td><td>Met</td><td><code>.claude/skills/dsl-governance/SKILL.md:3</code> — “Use when generating, editing, or reviewing any file under output/dsl/testcases/.”</td><td>Concrete user actions and target path are named.</td></tr>
+<tr><td>Description is specific and non-colliding</td><td>Met</td><td><code>.claude/skills/dsl-governance/SKILL.md:3</code> — validation against the DSL schema and AI policy.</td><td>This is conformance guidance rather than test-step parsing or locator sourcing.</td></tr>
+<tr><td>Instructions are imperative and agent-directed</td><td>Met</td><td><code>.claude/skills/dsl-governance/SKILL.md:17</code> — “Read governance/dsl-schema.json in full before writing or editing a DSL file.”</td><td>The numbered procedure directly instructs the agent.</td></tr>
+<tr><td>Real paths, commands, and names are used</td><td>Met</td><td><code>.claude/skills/dsl-governance/SKILL.md:17,30,42</code>; <code>package.json:22</code></td><td>The schema, policy, validator command, and package script were verified.</td></tr>
+<tr><td>Hard constraints use MUST/NEVER language</td><td>Met</td><td><code>.claude/skills/dsl-governance/SKILL.md:25,56</code> — “never pass a known-invalid DSL file”; “Never embed comments...”</td><td>Hard prohibitions use explicit never wording.</td></tr>
+<tr><td>Script arguments, errors, and repeatability</td><td>Not applicable</td><td><code>.claude/skills/dsl-governance/</code> contains only <code>SKILL.md</code>; no <code>scripts/</code> folder.</td><td>It uses the existing project validator and needs no skill-specific automation, so the rubric awards full Scripts-section weight.</td></tr>
+<tr><td>No internal hostnames, customer data, or personal data</td><td>Met</td><td>Complete target skill, <code>governance/dsl-schema.json</code>, and <code>governance/ai-policy.md</code> reviewed; e.g. <code>.claude/skills/dsl-governance/SKILL.md:56</code>.</td><td>No internal hostname or customer/personal data was found in the reviewed materials.</td></tr>
+</tbody></table>
+<h2>Remediation proposals</h2>
+<p>These are proposals only. No target-skill changes have been authorized or made.</p>
+<table><thead><tr><th>Finding</th><th>Priority</th><th>Reason</th><th>Proposed change</th><th>Expected outcome</th><th>Projected score effect</th></tr></thead><tbody>
+<tr><td>dsl-governance-F6</td><td>P3</td><td>The checker warns on Copilot metadata; removing it could impair invocation or its argument prompt.</td><td>No safe target-only edit is recommended on current evidence. Preserve the Copilot <code>user-invocable</code> and <code>argument-hint</code> metadata and seek a rubric/checker-owner decision on their treatment; do not remove them unless the SME confirms that changing invocation behavior is acceptable.</td><td>Avoid breaking Copilot skill invocation or its argument prompt. The F6 warning remains pending policy/checker alignment, so no score improvement is projected.</td><td>+0</td></tr>
+<tr><td>dsl-governance-B1</td><td>P2</td><td>The body lacks an explicit use boundary.</td><td>Add <code>## When to use</code> to state that this skill applies when generating, editing, or reviewing a file under <code>output/dsl/testcases/</code>, before the DSL is handed to the next agent.</td><td>The skill's use boundary is explicit in the body and checker B1 passes.</td><td>+4</td></tr>
+<tr><td>dsl-governance-B2</td><td>P3</td><td>Required inputs are not grouped under a prerequisite heading.</td><td>Add <code>## Prerequisites</code> identifying the DSL file under review and the current <code>governance/dsl-schema.json</code> and <code>governance/ai-policy.md</code> that must be consulted.</td><td>Required inputs and governing sources are explicit before the workflow begins, and checker B2 passes.</td><td>+3</td></tr>
+<tr><td>dsl-governance-B3</td><td>P2</td><td>The numbered procedure lacks the expected Steps heading.</td><td>Add <code>## Steps</code> and organize the existing schema, traceability, policy, and JSON-validity procedure under it, preserving the current three-step validation order and all rules.</td><td>The current validation sequence is grouped under a discoverable Steps heading without changing its order, and checker B3 passes.</td><td>+5</td></tr>
+<tr><td>dsl-governance-B5</td><td>P3</td><td>The body has no Examples section.</td><td>Add <code>## Examples</code> with repository-grounded examples using the existing <code>npm run dsl:validate</code> command and existing schema/policy paths; do not invent DSL fields or sample behavior.</td><td>Examples demonstrate the documented validation workflow using existing project artifacts, and checker B5 passes.</td><td>+2</td></tr>
+<tr><td>dsl-governance-B6</td><td>P3</td><td>Existing constraints are not grouped under the expected heading.</td><td>Add <code>## Conventions / rules</code> and group the existing policy, traceability, and pure-JSON prohibitions beneath it without weakening or changing them.</td><td>The existing hard rules are discoverable under the expected heading and checker B6 passes.</td><td>+2</td></tr>
+</tbody></table>
+<h3>Proposed snippets</h3>
+<p>No snippet is authorized or prepared at baseline; proposals require the SME's decision and a separately approved exact plan set.</p>
+<h2>SME decisions</h2>
+<table><thead><tr><th>Finding</th><th>Decision</th><th>SME rationale / custom solution</th><th>Explicit approval of custom solution</th></tr></thead><tbody>
+<tr><td>dsl-governance-F6</td><td>Undecided</td><td>Not provided</td><td>N/A</td></tr>
+<tr><td>dsl-governance-B1</td><td>Undecided</td><td>Not provided</td><td>N/A</td></tr>
+<tr><td>dsl-governance-B2</td><td>Undecided</td><td>Not provided</td><td>N/A</td></tr>
+<tr><td>dsl-governance-B3</td><td>Undecided</td><td>Not provided</td><td>N/A</td></tr>
+<tr><td>dsl-governance-B5</td><td>Undecided</td><td>Not provided</td><td>N/A</td></tr>
+<tr><td>dsl-governance-B6</td><td>Undecided</td><td>Not provided</td><td>N/A</td></tr>
+</tbody></table>
+<p>Only individually approved findings may be implemented. A custom solution requires separate explicit approval of its exact text.</p>
+<h2>Approved implementation</h2>
+<p>None. No finding has been approved or applied.</p>
+<h3>Not implemented</h3>
+<table><thead><tr><th>Finding</th><th>Status</th><th>Reason left unchanged</th></tr></thead><tbody>
+<tr><td>dsl-governance-F6</td><td>Undecided</td><td>No SME decision recorded.</td></tr>
+<tr><td>dsl-governance-B1</td><td>Undecided</td><td>No SME decision recorded.</td></tr>
+<tr><td>dsl-governance-B2</td><td>Undecided</td><td>No SME decision recorded.</td></tr>
+<tr><td>dsl-governance-B3</td><td>Undecided</td><td>No SME decision recorded.</td></tr>
+<tr><td>dsl-governance-B5</td><td>Undecided</td><td>No SME decision recorded.</td></tr>
+<tr><td>dsl-governance-B6</td><td>Undecided</td><td>No SME decision recorded.</td></tr>
+</tbody></table>
+<h2>Reassessment</h2>
+<p>No remediation has been approved or applied; reassessment has not run.</p>
+<table><thead><tr><th></th><th></th></tr></thead><tbody>
+<tr><td><strong>Revised measured score</strong></td><td>Not run</td></tr>
+<tr><td><strong>Revised measured grade</strong></td><td>Not run</td></tr>
+<tr><td><strong>Checker result</strong></td><td>Not run</td></tr>
+</tbody></table>
+<h3>Baseline versus revised section scores</h3>
+<table><thead><tr><th>#</th><th>Section</th><th>Baseline</th><th>Revised</th><th>Change</th></tr></thead><tbody>
+<tr><td>1</td><td>Structure &amp; naming</td><td>10</td><td>Not run</td><td>Not run</td></tr>
+<tr><td>2</td><td>Frontmatter</td><td>14</td><td>Not run</td><td>Not run</td></tr>
+<tr><td>3</td><td>Description quality</td><td>20</td><td>Not run</td><td>Not run</td></tr>
+<tr><td>4</td><td>Body sections</td><td>4</td><td>Not run</td><td>Not run</td></tr>
+<tr><td>5</td><td>Instruction quality</td><td>15</td><td>Not run</td><td>Not run</td></tr>
+<tr><td>6</td><td>Scripts</td><td>10</td><td>Not run</td><td>Not run</td></tr>
+<tr><td>7</td><td>Security &amp; safety</td><td>10</td><td>Not run</td><td>Not run</td></tr>
+<tr><td></td><td><strong>Total</strong></td><td><strong>83</strong></td><td><strong>Not run</strong></td><td><strong>Not run</strong></td></tr>
+<tr><td></td><td><strong>Grade</strong></td><td><strong>B</strong></td><td><strong>Not run</strong></td><td></td></tr>
+</tbody></table>
+<h3>Finding comparison</h3>
+<table><thead><tr><th>Finding</th><th>Baseline status</th><th>Revised status</th><th>Notes</th></tr></thead><tbody>
+<tr><td>dsl-governance-F6</td><td>warn</td><td>Not assessed</td><td>No remediation approved.</td></tr>
+<tr><td>dsl-governance-B1</td><td>fail</td><td>Not assessed</td><td>No remediation approved.</td></tr>
+<tr><td>dsl-governance-B2</td><td>fail</td><td>Not assessed</td><td>No remediation approved.</td></tr>
+<tr><td>dsl-governance-B3</td><td>fail</td><td>Not assessed</td><td>No remediation approved.</td></tr>
+<tr><td>dsl-governance-B5</td><td>fail</td><td>Not assessed</td><td>No remediation approved.</td></tr>
+<tr><td>dsl-governance-B6</td><td>fail</td><td>Not assessed</td><td>No remediation approved.</td></tr>
+</tbody></table>
+<h2>Projected scores (not measured results)</h2>
+<p>P1-only proposal scenario: <strong>83/100</strong> · P1 + P2 proposal scenario: <strong>92/100</strong> · All score-recovering proposals scenario: <strong>99/100</strong>. These projections assume the score-recovering findings are resolved; F6 remains a warning unless policy owners determine a safe metadata treatment. They are not measured results.</p>
+<h2>Acceptance</h2>
+<ul>
+<li><strong>SME-supplied benchmark:</strong> Not supplied</li>
+<li><strong>Acceptance status:</strong> Pending - no benchmark supplied</li>
+<li><strong>Basis:</strong> No acceptance benchmark was provided. The score and grade do not establish acceptance.</li>
+</ul></section></main></body></html>

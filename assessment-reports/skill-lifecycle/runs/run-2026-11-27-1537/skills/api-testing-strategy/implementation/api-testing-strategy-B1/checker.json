@@ -1,0 +1,157 @@
+{
+  "skill": "C:\\Users\\dell\\Documents\\playwright-ai-scaffold\\.claude\\skills\\api-testing-strategy",
+  "failures": 4,
+  "warnings": 1,
+  "checks": [
+    {
+      "id": "S1",
+      "section": "Structure & naming",
+      "status": "pass",
+      "detail": "SKILL.md exists"
+    },
+    {
+      "id": "S2",
+      "section": "Structure & naming",
+      "status": "pass",
+      "detail": "Located under a recognised skills root"
+    },
+    {
+      "id": "S3",
+      "section": "Structure & naming",
+      "status": "pass",
+      "detail": "Subfolders OK"
+    },
+    {
+      "id": "S4",
+      "section": "Structure & naming",
+      "status": "pass",
+      "detail": "All supporting files are referenced"
+    },
+    {
+      "id": "F1",
+      "section": "Frontmatter",
+      "status": "pass",
+      "detail": "Frontmatter found"
+    },
+    {
+      "id": "F2",
+      "section": "Frontmatter",
+      "status": "pass",
+      "detail": "name = 'api-testing-strategy'"
+    },
+    {
+      "id": "F3",
+      "section": "Frontmatter",
+      "status": "pass",
+      "detail": "name format OK"
+    },
+    {
+      "id": "F4",
+      "section": "Frontmatter",
+      "status": "pass",
+      "detail": "name matches folder"
+    },
+    {
+      "id": "F5",
+      "section": "Frontmatter",
+      "status": "pass",
+      "detail": "description present"
+    },
+    {
+      "id": "F6",
+      "section": "Frontmatter",
+      "status": "warn",
+      "detail": "Unknown keys: ['argument-hint', 'user-invocable']"
+    },
+    {
+      "id": "D1",
+      "section": "Description quality",
+      "status": "pass",
+      "detail": "description length 308 (needs 50-1024)"
+    },
+    {
+      "id": "D2",
+      "section": "Description quality",
+      "status": "pass",
+      "detail": "Has a 'when to use' clause"
+    },
+    {
+      "id": "B1",
+      "section": "Body sections",
+      "status": "pass",
+      "detail": "'When to use' section present"
+    },
+    {
+      "id": "B2",
+      "section": "Body sections",
+      "status": "fail",
+      "detail": "Missing 'Prerequisites' section"
+    },
+    {
+      "id": "B3",
+      "section": "Body sections",
+      "status": "fail",
+      "detail": "Missing 'Steps' section"
+    },
+    {
+      "id": "B4",
+      "section": "Body sections",
+      "status": "pass",
+      "detail": "'Validation' section present"
+    },
+    {
+      "id": "B5",
+      "section": "Body sections",
+      "status": "fail",
+      "detail": "Missing 'Examples' section"
+    },
+    {
+      "id": "B6",
+      "section": "Body sections",
+      "status": "fail",
+      "detail": "Missing 'Conventions / rules' section"
+    },
+    {
+      "id": "Q1",
+      "section": "Instruction quality",
+      "status": "pass",
+      "detail": "106 lines (limit 500)"
+    },
+    {
+      "id": "Q2",
+      "section": "Instruction quality",
+      "status": "pass",
+      "detail": "Numbered steps found"
+    },
+    {
+      "id": "Q3",
+      "section": "Instruction quality",
+      "status": "pass",
+      "detail": "No vague filler"
+    },
+    {
+      "id": "X0",
+      "section": "Scripts",
+      "status": "pass",
+      "detail": "No scripts/ folder (judge manually whether automation is needed)"
+    },
+    {
+      "id": "C1",
+      "section": "Security & safety",
+      "status": "pass",
+      "detail": "No secret-like strings"
+    },
+    {
+      "id": "C2",
+      "section": "Security & safety",
+      "status": "pass",
+      "detail": "No unguarded destructive commands"
+    },
+    {
+      "id": "C3",
+      "section": "Security & safety",
+      "status": "pass",
+      "detail": "Does not bypass checks"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "runId": "run-2026-11-27-1537",
+  "fromSchemaVersion": 2,
+  "toSchemaVersion": 3,
+  "sourceProgressSha256": "28dc490fbd5939ab3d49c7fdec5d23d016fbdb3ed422e2f44048fd75e769b2fe",
+  "migratedAt": "2026-12-01T12:56:10Z"
+}

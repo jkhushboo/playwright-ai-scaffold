@@ -1,0 +1,228 @@
+{
+  "skillId": "continuous-improvement",
+  "attemptId": "20261201T184646Z-41d651a4",
+  "assessedOn": "2026-12-01",
+  "checkerCommand": "python .claude\\skills\\assess-skill\\scripts\\check_skill.py .claude\\skills\\continuous-improvement --json",
+  "checkerExitCode": 1,
+  "checkerTotals": {
+    "passed": 18,
+    "failed": 6,
+    "warnings": 1
+  },
+  "checks": [
+    {"id": "S1", "section": "Structure & naming", "status": "pass", "detail": "SKILL.md exists"},
+    {"id": "S2", "section": "Structure & naming", "status": "pass", "detail": "Located under a recognised skills root"},
+    {"id": "S3", "section": "Structure & naming", "status": "pass", "detail": "Subfolders OK"},
+    {"id": "S4", "section": "Structure & naming", "status": "pass", "detail": "All supporting files are referenced"},
+    {"id": "F1", "section": "Frontmatter", "status": "pass", "detail": "Frontmatter found"},
+    {"id": "F2", "section": "Frontmatter", "status": "pass", "detail": "name = 'continuous-improvement'"},
+    {"id": "F3", "section": "Frontmatter", "status": "pass", "detail": "name format OK"},
+    {"id": "F4", "section": "Frontmatter", "status": "pass", "detail": "name matches folder"},
+    {"id": "F5", "section": "Frontmatter", "status": "pass", "detail": "description present"},
+    {"id": "F6", "section": "Frontmatter", "status": "warn", "detail": "Unknown keys: ['user-invocable']"},
+    {"id": "D1", "section": "Description quality", "status": "pass", "detail": "description length 294 (needs 50-1024)"},
+    {"id": "D2", "section": "Description quality", "status": "pass", "detail": "Has a 'when to use' clause"},
+    {"id": "B1", "section": "Body sections", "status": "fail", "detail": "Missing 'When to use' section"},
+    {"id": "B2", "section": "Body sections", "status": "fail", "detail": "Missing 'Prerequisites' section"},
+    {"id": "B3", "section": "Body sections", "status": "fail", "detail": "Missing 'Steps' section"},
+    {"id": "B4", "section": "Body sections", "status": "fail", "detail": "Missing 'Validation' section"},
+    {"id": "B5", "section": "Body sections", "status": "fail", "detail": "Missing 'Examples' section"},
+    {"id": "B6", "section": "Body sections", "status": "pass", "detail": "'Conventions / rules' section present"},
+    {"id": "Q1", "section": "Instruction quality", "status": "pass", "detail": "130 lines (limit 500)"},
+    {"id": "Q2", "section": "Instruction quality", "status": "fail", "detail": "No numbered list of steps"},
+    {"id": "Q3", "section": "Instruction quality", "status": "pass", "detail": "No vague filler"},
+    {"id": "X0", "section": "Scripts", "status": "pass", "detail": "No scripts/ folder (judge manually whether automation is needed)"},
+    {"id": "C1", "section": "Security & safety", "status": "pass", "detail": "No secret-like strings"},
+    {"id": "C2", "section": "Security & safety", "status": "pass", "detail": "No unguarded destructive commands"},
+    {"id": "C3", "section": "Security & safety", "status": "pass", "detail": "Does not bypass checks"}
+  ],
+  "sectionScores": {
+    "Structure & naming": 10,
+    "Frontmatter": 14,
+    "Description quality": 20,
+    "Body sections": 2,
+    "Instruction quality": 12,
+    "Scripts": 10,
+    "Security & safety": 10
+  },
+  "totalScore": 78,
+  "grade": "B",
+  "acceptanceBenchmark": {
+    "value": "Not supplied",
+    "scope": "Not supplied",
+    "source": "Not supplied",
+    "status": "Pending - no benchmark supplied"
+  },
+  "manualCriteria": [
+    {
+      "criterionId": "S-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 7, "quote": "# Continuous Improvement Loop"},
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 9, "quote": "This is the mechanism for the SME-correction feedback loop"}
+      ],
+      "rationale": "The skill covers a single continuous-improvement feedback loop rather than unrelated tasks."
+    },
+    {
+      "criterionId": "D-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 3, "quote": "How every agent logs a correction signal, how those signals turn into ranked skill-attention data, and how the skill-curator agent turns that into reviewed SKILL.md updates."}
+      ],
+      "rationale": "The description states the process and concrete output: reviewed skill updates."
+    },
+    {
+      "criterionId": "D-M2",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 3, "quote": "Use whenever any agent deviates from a skill's guidance, has to fix its own output, or is corrected by a human reviewer."}
+      ],
+      "rationale": "The description names clear triggers based on agent deviation, self-correction, or reviewer correction."
+    },
+    {
+      "criterionId": "D-M3",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 3, "quote": "ranked skill-attention data"}
+      ],
+      "rationale": "The skill's feedback and skill-attention loop is distinguishable from the implementation-focused fix-knowledge-base skill."
+    },
+    {
+      "criterionId": "Q-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 35, "quote": "Any time ... log it"},
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 40, "quote": "npm run log-correction"}
+      ],
+      "rationale": "The instructions directly tell the agent when and how to log a correction."
+    },
+    {
+      "criterionId": "Q-M2",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 40, "quote": "npm run log-correction -- <skillArea> <testFileOrDslFile>"},
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 60, "quote": "npm run analyze-skills"},
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 67, "quote": ".github/agents/skill-curator.agent.md"},
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 84, "quote": "npm run learn-efficacy"},
+        {"path": "package.json", "line": 32, "quote": "\"log-correction\""}
+      ],
+      "rationale": "Referenced commands and paths are concrete; the package script and skill-curator agent file exist in the repository."
+    },
+    {
+      "criterionId": "Q-M3",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 113, "quote": "It never edits or merges a SKILL.md without a human reviewing the diff first"}
+      ],
+      "rationale": "The skill states its hard constraint using explicit 'never' wording."
+    },
+    {
+      "criterionId": "X-M1",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "There is no scripts/ folder. The workflow uses existing project commands and does not require skill-specific automation, so the rubric awards the full 10 points."
+    },
+    {
+      "criterionId": "C-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 113, "quote": "It never edits or merges a SKILL.md without a human reviewing the diff first"}
+      ],
+      "rationale": "The complete target skill was reviewed; it contains no internal hostnames, customer data, or personal data."
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "continuous-improvement-F6",
+      "criterionRef": "F6",
+      "priority": "P3",
+      "scoreImpact": -1,
+      "evidence": [
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 4, "quote": "user-invocable: true"}
+      ],
+      "proposedRemediation": "No safe target-only edit is recommended on current evidence. Preserve the Copilot `user-invocable` field and seek a rubric/checker-owner decision on its treatment; do not remove it unless the SME confirms that changing invocation behavior is acceptable.",
+      "expectedOutcome": "Avoid breaking Copilot skill invocation. The F6 warning remains pending policy/checker alignment, so no score improvement is projected.",
+      "affectedPaths": [".claude/skills/continuous-improvement/SKILL.md"]
+    },
+    {
+      "findingId": "continuous-improvement-B1",
+      "criterionRef": "B1",
+      "priority": "P2",
+      "scoreImpact": -4,
+      "evidence": [
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 9, "quote": "This is the mechanism that makes every skill in `.claude/skills/` a living document"}
+      ],
+      "proposedRemediation": "Add `## When to use` and state that the skill applies when an agent correction, recurring failure signal, or engineer fix should be logged or fed into the repository's skills-improvement loop.",
+      "expectedOutcome": "The body has a discoverable use boundary consistent with the description, and checker B1 passes.",
+      "affectedPaths": [".claude/skills/continuous-improvement/SKILL.md"]
+    },
+    {
+      "findingId": "continuous-improvement-B2",
+      "criterionRef": "B2",
+      "priority": "P3",
+      "scoreImpact": -3,
+      "evidence": [
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 9, "quote": "It closes the SME-correction feedback loop"}
+      ],
+      "proposedRemediation": "Add `## Prerequisites` to identify the relevant correction signal, skill-area tag, and repository commands or artifacts needed before following the workflow.",
+      "expectedOutcome": "Prerequisites are explicitly discoverable and checker B2 passes without changing the existing process.",
+      "affectedPaths": [".claude/skills/continuous-improvement/SKILL.md"]
+    },
+    {
+      "findingId": "continuous-improvement-B3",
+      "criterionRef": "B3",
+      "priority": "P2",
+      "scoreImpact": -5,
+      "evidence": [
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 15, "quote": "## The ten skill areas"}
+      ],
+      "proposedRemediation": "Add `## Steps` and organize the existing logging, signal aggregation, fix learning, efficacy measurement, and changelog guidance under a numbered workflow without changing its technical rules.",
+      "expectedOutcome": "The workflow has a discoverable numbered sequence and checker B3 passes.",
+      "affectedPaths": [".claude/skills/continuous-improvement/SKILL.md"]
+    },
+    {
+      "findingId": "continuous-improvement-B4",
+      "criterionRef": "B4",
+      "priority": "P2",
+      "scoreImpact": -4,
+      "evidence": [
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 111, "quote": "## What this loop does not do"}
+      ],
+      "proposedRemediation": "Add `## Validation` with checks for recording the correction, using the expected signal inputs, preserving human approval gates, and measuring outcomes before publishing or retiring patterns.",
+      "expectedOutcome": "The workflow's verification criteria are explicit under a Validation heading and checker B4 passes.",
+      "affectedPaths": [".claude/skills/continuous-improvement/SKILL.md"]
+    },
+    {
+      "findingId": "continuous-improvement-B5",
+      "criterionRef": "B5",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 119, "quote": "## Changelog"}
+      ],
+      "proposedRemediation": "Add `## Examples` with a minimal, repository-grounded correction logging example and a measured-signal-to-reviewed-proposal example, using only existing commands and paths.",
+      "expectedOutcome": "Examples make the existing workflow concrete without inventing behavior, and checker B5 passes.",
+      "affectedPaths": [".claude/skills/continuous-improvement/SKILL.md"]
+    },
+    {
+      "findingId": "continuous-improvement-Q2",
+      "criterionRef": "Q2",
+      "priority": "P3",
+      "scoreImpact": -3,
+      "evidence": [
+        {"path": ".claude/skills/continuous-improvement/SKILL.md", "line": 15, "quote": "## The ten skill areas"}
+      ],
+      "proposedRemediation": "Present the workflow from correction logging through signal aggregation, review, efficacy measurement, and human-approved retirement as a numbered list.",
+      "expectedOutcome": "The skill contains a numbered workflow and checker Q2 passes.",
+      "affectedPaths": [".claude/skills/continuous-improvement/SKILL.md"]
+    }
+  ],
+  "scoringNotes": [
+    "The F6 warning deducts half of its listed 2 points: 1 point, leaving Frontmatter at 14/15.",
+    "Body sections lose 18 points across failed B1 through B5, leaving 2/20; B6 passes.",
+    "Instruction quality loses 3 points for failed Q2, leaving 12/15; all three manual instruction criteria are met.",
+    "The Scripts section receives 10/10 under the rubric because no scripts folder exists and no skill-specific automation is required.",
+    "Section scores sum to 78. Grade B follows the unchanged 75-89 band; no P1 finding or grade cap applies.",
+    "No SME acceptance benchmark was supplied; acceptance remains pending."
+  ]
+}

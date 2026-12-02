@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-2026-11-27-1537",
+  "skillId": "dsl-governance",
+  "plans": [
+    {
+      "findingId": "dsl-governance-B1",
+      "changePlan": "skills/dsl-governance/change-plan-dsl-governance-B1.json",
+      "planSha256": "b5d3bb35dacc0de13e50e4c43705b46a8e61199a591eceaed4cbd3a2f4d18ffe"
+    },
+    {
+      "findingId": "dsl-governance-B2",
+      "changePlan": "skills/dsl-governance/change-plan-dsl-governance-B2.json",
+      "planSha256": "fbf22284225f6bc58c531df57ba90d3620bbb71ecd5db035ce521918254ccd64"
+    },
+    {
+      "findingId": "dsl-governance-B3",
+      "changePlan": "skills/dsl-governance/change-plan-dsl-governance-B3.json",
+      "planSha256": "9d3407fd93cb95ab8641c66b098a5ec74c87223d0ce1355c77925e48b112f415"
+    },
+    {
+      "findingId": "dsl-governance-B5",
+      "changePlan": "skills/dsl-governance/change-plan-dsl-governance-B5.json",
+      "planSha256": "594ea9f59082771152c4dc46dea6013852c2fd4c35bf199cd5dc6766ed15a929"
+    },
+    {
+      "findingId": "dsl-governance-B6",
+      "changePlan": "skills/dsl-governance/change-plan-dsl-governance-B6.json",
+      "planSha256": "27341e050da44c9931fb9c538ca8bb081d914d953ca9b9b1c332688f30450fc7"
+    }
+  ]
+}

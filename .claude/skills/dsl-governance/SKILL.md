@@ -12,7 +12,20 @@ Both **step-parser** and **locator-strategist** must leave every
 Rather than each agent re-deriving these rules from scratch, this skill is
 the single place that procedure lives.
 
-## Validating against the schema
+## When to use
+
+Use this skill when generating, editing, or reviewing a file under
+`output/dsl/testcases/`, before handing the DSL file to the next agent.
+
+## Prerequisites
+
+- Identify the DSL file under review.
+- Read the current `governance/dsl-schema.json` and
+  `governance/ai-policy.md`.
+
+## Steps
+
+### Validating against the schema
 
 1. Read `governance/dsl-schema.json` in full before writing or editing a DSL
    file - do not rely on a remembered shape from a previous run, the schema
@@ -25,7 +38,9 @@ the single place that procedure lives.
 3. If the file fails validation, fix it before handing off - never pass a
    known-invalid DSL file to the next agent in the chain "for them to fix."
 
-## Traceability (checked, not just asked for)
+### Conventions / rules
+
+#### Traceability (checked, not just asked for)
 
 `npm run dsl:validate` also enforces:
 
@@ -37,13 +52,13 @@ the single place that procedure lives.
 - A `<name>.blocked.json` next to the DSL means locator-strategist stopped the chain;
   validation fails until it is resolved and deleted.
 
-## Applying governance/ai-policy.md
+#### Applying governance/ai-policy.md
 
 Read `governance/ai-policy.md` before every run, not just the first one in a
 session - policy documents change independently of code, and a stale cached
 understanding of it is a compliance gap, not a shortcut.
 
-## Comments vs. valid JSON
+#### Comments vs. valid JSON
 
 DSL output files are pure JSON and must stay parseable - JSON has no comment
 syntax. Explanations, rationale, and inferred-vs-reused notes belong in:
@@ -55,6 +70,17 @@ syntax. Explanations, rationale, and inferred-vs-reused notes belong in:
 
 Never embed `//` or `/* */` comments inside a `.dsl.json` file - it will fail
 to parse.
+
+## Examples
+
+Before handoff, validate the DSL output using the repository command:
+
+```powershell
+npm run dsl:validate
+```
+
+Read `governance/dsl-schema.json` and `governance/ai-policy.md` before
+each run; the validator applies the repository checks to the DSL output.
 
 ## Keeping this skill current
 

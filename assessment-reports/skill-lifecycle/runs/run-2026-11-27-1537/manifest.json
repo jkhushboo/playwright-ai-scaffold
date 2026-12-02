@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-2026-11-27-1537",
+  "createdAt": "2026-11-27T10:16:28Z",
+  "targetCount": 15,
+  "targets": [
+    {
+      "id": "api-testing-strategy",
+      "path": ".claude/skills/api-testing-strategy",
+      "sourceFingerprint": "23d843b2c3a6f4ccb07f40000049e696f05427840c2adfe23a9ce23ee545a565",
+      "sourceFileCount": 1
+    },
+    {
+      "id": "assertion-strategy",
+      "path": ".claude/skills/assertion-strategy",
+      "sourceFingerprint": "7ea4793282d42adf9fca1d6c2c084216b20a7c81f2ca0f11b1e5e8b08bd64938",
+      "sourceFileCount": 2
+    },
+    {
+      "id": "continuous-improvement",
+      "path": ".claude/skills/continuous-improvement",
+      "sourceFingerprint": "cee8c010a1e960c957473654ee3b18f29cbb7f4d1ce5c6da8cde8b9862477b0d",
+      "sourceFileCount": 1
+    },
+    {
+      "id": "dsl-governance",
+      "path": ".claude/skills/dsl-governance",
+      "sourceFingerprint": "3f69d59968cf56a82744b8db3dd89643bc30c82544fffd5d48a12764d71b183a",
+      "sourceFileCount": 1
+    },
+    {
+      "id": "execution-stabilization",
+      "path": ".claude/skills/execution-stabilization",
+      "sourceFingerprint": "a5c5844bd95abc2272646192943a399e233c2a7fec321a36f929b6ad30f77d7c",
+      "sourceFileCount": 1
+    },
+    {
+      "id": "failure-healing",
+      "path": ".claude/skills/failure-healing",
+      "sourceFingerprint": "eb7a8937c722d803f5c734d03399e30e5a57ee7059bb0b22f5cd197b25feb402",
+      "sourceFileCount": 2
+    },
+    {
+      "id": "fix-knowledge-base",
+      "path": ".claude/skills/fix-knowledge-base",
+      "sourceFingerprint": "823084d3f97d9affba2ac95cb90e6d093595ebc9efd97489b4139d9f611981ab",
+      "sourceFileCount": 2
+    },
+    {
+      "id": "framework-scaffolding",
+      "path": ".claude/skills/framework-scaffolding",
+      "sourceFingerprint": "8fe3ec469245a4beb73b253ba1ee205ce34b1fcc1915dbf6e7904ed9311ccb63",
+      "sourceFileCount": 2
+    },
+    {
+      "id": "locator-naming-convention",
+      "path": ".claude/skills/locator-naming-convention",
+      "sourceFingerprint": "eb4c421a21dca2d5f3cd462f569bdf87e00153602fd9de12e3dd5237193a80e3",
+      "sourceFileCount": 1
+    },
+    {
+      "id": "locator-source-strategy",
+      "path": ".claude/skills/locator-source-strategy",
+      "sourceFingerprint": "0bd6cc4bbda55f5ea34d5d6198f5c6149121c4da1c53d1c611446d2c6dba1f04",
+      "sourceFileCount": 2
+    },
+    {
+      "id": "manual-to-playwright",
+      "path": ".claude/skills/manual-to-playwright",
+      "sourceFingerprint": "de5df2b86f8416515d73ef8a9424c392450adbdf368645c8c1eddcc279601009",
+      "sourceFileCount": 8
+    },
+    {
+      "id": "script-review",
+      "path": ".claude/skills/script-review",
+      "sourceFingerprint": "07d0c644eb82a6d7939bc079e2e5c9c3affbfde3795f1336215e10d6cfc07515",
+      "sourceFileCount": 4
+    },
+    {
+      "id": "spider",
+      "path": ".claude/skills/spider",
+      "sourceFingerprint": "11186749f8b8a32d697cd552f6aa4624f889c0b50149874f99657b7136e39bbb",
+      "sourceFileCount": 19
+    },
+    {
+      "id": "synchronization-strategy",
+      "path": ".claude/skills/synchronization-strategy",
+      "sourceFingerprint": "a5358792359ce7142836f1727890fcc87e8f5fb39bf06afc63dbf397161df256",
+      "sourceFileCount": 2
+    },
+    {
+      "id": "verification-strategy",
+      "path": ".claude/skills/verification-strategy",
+      "sourceFingerprint": "02c16d050916d1494c9805e637ccc7f3bbd966a66f201b12eedee09460989b57",
+      "sourceFileCount": 2
+    }
+  ],
+  "manifestSha256": "9cdcbc5dccd7d658408c34ba88a4101f8854c5f39431237cc7c79fe73cc752bb"
+}

@@ -1,0 +1,153 @@
+{
+  "skillId": "assertion-strategy",
+  "attemptId": "20261201T184500Z-6e55fa1b",
+  "assessedOn": "2026-12-01",
+  "checkerCommand": "python .claude\\skills\\assess-skill\\scripts\\check_skill.py .claude\\skills\\assertion-strategy --json",
+  "checkerExitCode": 0,
+  "checkerTotals": {
+    "passed": 24,
+    "failed": 0,
+    "warnings": 1
+  },
+  "checks": [
+    {"id": "S1", "section": "Structure & naming", "status": "pass", "detail": "SKILL.md exists"},
+    {"id": "S2", "section": "Structure & naming", "status": "pass", "detail": "Located under a recognised skills root"},
+    {"id": "S3", "section": "Structure & naming", "status": "pass", "detail": "Subfolders OK"},
+    {"id": "S4", "section": "Structure & naming", "status": "pass", "detail": "All supporting files are referenced"},
+    {"id": "F1", "section": "Frontmatter", "status": "pass", "detail": "Frontmatter found"},
+    {"id": "F2", "section": "Frontmatter", "status": "pass", "detail": "name = 'assertion-strategy'"},
+    {"id": "F3", "section": "Frontmatter", "status": "pass", "detail": "name format OK"},
+    {"id": "F4", "section": "Frontmatter", "status": "pass", "detail": "name matches folder"},
+    {"id": "F5", "section": "Frontmatter", "status": "pass", "detail": "description present"},
+    {"id": "F6", "section": "Frontmatter", "status": "warn", "detail": "Unknown keys: ['user-invocable']"},
+    {"id": "D1", "section": "Description quality", "status": "pass", "detail": "description length 227 (needs 50-1024)"},
+    {"id": "D2", "section": "Description quality", "status": "pass", "detail": "Has a 'when to use' clause"},
+    {"id": "B1", "section": "Body sections", "status": "pass", "detail": "'When to use' section present"},
+    {"id": "B2", "section": "Body sections", "status": "pass", "detail": "'Prerequisites' section present"},
+    {"id": "B3", "section": "Body sections", "status": "pass", "detail": "'Steps' section present"},
+    {"id": "B4", "section": "Body sections", "status": "pass", "detail": "'Validation' section present"},
+    {"id": "B5", "section": "Body sections", "status": "pass", "detail": "'Examples' section present"},
+    {"id": "B6", "section": "Body sections", "status": "pass", "detail": "'Conventions / rules' section present"},
+    {"id": "Q1", "section": "Instruction quality", "status": "pass", "detail": "112 lines (limit 500)"},
+    {"id": "Q2", "section": "Instruction quality", "status": "pass", "detail": "Numbered steps found"},
+    {"id": "Q3", "section": "Instruction quality", "status": "pass", "detail": "No vague filler"},
+    {"id": "X0", "section": "Scripts", "status": "pass", "detail": "No scripts/ folder (judge manually whether automation is needed)"},
+    {"id": "C1", "section": "Security & safety", "status": "pass", "detail": "No secret-like strings"},
+    {"id": "C2", "section": "Security & safety", "status": "pass", "detail": "No unguarded destructive commands"},
+    {"id": "C3", "section": "Security & safety", "status": "pass", "detail": "Does not bypass checks"}
+  ],
+  "sectionScores": {
+    "Structure & naming": 10,
+    "Frontmatter": 14,
+    "Description quality": 20,
+    "Body sections": 20,
+    "Instruction quality": 15,
+    "Scripts": 10,
+    "Security & safety": 10
+  },
+  "totalScore": 99,
+  "grade": "A",
+  "acceptanceBenchmark": {
+    "value": "Not supplied",
+    "scope": "Not supplied",
+    "source": "Not supplied",
+    "status": "Pending - no benchmark supplied"
+  },
+  "manualCriteria": [
+    {
+      "criterionId": "S-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/assertion-strategy/SKILL.md", "line": 7, "quote": "# Assertion Strategy"}
+      ],
+      "rationale": "The skill remains focused on choosing and writing Playwright assertions."
+    },
+    {
+      "criterionId": "D-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/assertion-strategy/SKILL.md", "line": 3, "quote": "How to turn a verified expected result into the right Playwright expect() call"}
+      ],
+      "rationale": "The description explains the task and concrete outcome: selecting an appropriate Playwright assertion."
+    },
+    {
+      "criterionId": "D-M2",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/assertion-strategy/SKILL.md", "line": 3, "quote": "Use whenever script-generator writes the verify step of a Page Object action."}
+      ],
+      "rationale": "The description includes an actionable generation trigger and verify-step context."
+    },
+    {
+      "criterionId": "D-M3",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/assertion-strategy/SKILL.md", "line": 3, "quote": "Playwright expect() call - matcher choice, soft vs. hard assertions"}
+      ],
+      "rationale": "The scope is specifically assertion implementation, distinct from deciding what signal proves success."
+    },
+    {
+      "criterionId": "Q-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/assertion-strategy/SKILL.md", "line": 25, "quote": "1. **Choose a matcher.**"}
+      ],
+      "rationale": "The numbered workflow directly instructs the agent how to choose and apply assertion behavior."
+    },
+    {
+      "criterionId": "Q-M2",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/assertion-strategy/SKILL.md", "line": 101, "quote": "references/learned-patterns.md"},
+        {"path": ".claude/skills/assertion-strategy/SKILL.md", "line": 103, "quote": "npm run lookup-fix"},
+        {"path": "package.json", "line": 40, "quote": "\"lookup-fix\""},
+        {"path": "src/core/BasePage.ts", "line": 84, "quote": "async verify("}
+      ],
+      "rationale": "The skill names real paths, project commands, and framework methods; the reference and implementation were verified."
+    },
+    {
+      "criterionId": "Q-M3",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/assertion-strategy/SKILL.md", "line": 88, "quote": "NEVER assert on exact pixel positions, computed CSS values, or class names"}
+      ],
+      "rationale": "Hard constraints now use explicit NEVER wording while preserving their original scope."
+    },
+    {
+      "criterionId": "X-M1",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "There is no scripts/ folder. The instructional workflow uses existing project commands and does not require skill-specific automation, so the rubric awards the full 10 points."
+    },
+    {
+      "criterionId": "C-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/assertion-strategy/SKILL.md", "line": 88, "quote": "NEVER assert on exact pixel positions, computed CSS values, or class names"}
+      ],
+      "rationale": "The complete updated skill and learned-patterns reference were reviewed; neither contains internal hostnames, customer data, or personal data."
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "assertion-strategy-F6",
+      "criterionRef": "F6",
+      "priority": "P3",
+      "scoreImpact": -1,
+      "evidence": [
+        {"path": ".claude/skills/assertion-strategy/SKILL.md", "line": 4, "quote": "user-invocable: true"}
+      ],
+      "proposedRemediation": "No safe target-only edit is recommended on current evidence. Preserve the Copilot `user-invocable` field and seek a rubric/checker-owner decision on its treatment; do not remove it unless the SME confirms that changing invocation behavior is acceptable.",
+      "expectedOutcome": "Avoid breaking Copilot skill invocation. The F6 warning remains pending policy/checker alignment, so no score improvement is projected.",
+      "affectedPaths": [".claude/skills/assertion-strategy/SKILL.md"]
+    }
+  ],
+  "scoringNotes": [
+    "F6 remains one warning and deducts half of its listed 2 points: 1 point.",
+    "All six body-heading checks and Q2 now pass.",
+    "Manual criterion Q-M3 is met; the existing prohibitions now use explicit NEVER wording without changing their scope.",
+    "The Scripts section receives 10/10 under the rubric because no scripts folder exists and no skill-specific automation is required.",
+    "Section scores sum to 99. Grade A follows the unchanged 90-100 band; no P1 finding or grade cap applies.",
+    "The measured score improved by 25 points from the preserved baseline of 74. Acceptance remains pending because no SME benchmark was supplied."
+  ]
+}

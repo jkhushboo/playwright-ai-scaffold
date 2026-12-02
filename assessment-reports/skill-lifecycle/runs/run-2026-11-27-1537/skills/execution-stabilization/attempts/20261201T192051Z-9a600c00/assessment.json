@@ -1,0 +1,232 @@
+{
+  "skillId": "execution-stabilization",
+  "attemptId": "20261201T192051Z-9a600c00",
+  "assessedOn": "2026-12-01",
+  "checkerCommand": "python .claude\\skills\\assess-skill\\scripts\\check_skill.py .claude\\skills\\execution-stabilization --json",
+  "checkerExitCode": 1,
+  "checkerTotals": {
+    "passed": 18,
+    "failed": 6,
+    "warnings": 1
+  },
+  "checks": [
+    {"id": "S1", "section": "Structure & naming", "status": "pass", "detail": "SKILL.md exists"},
+    {"id": "S2", "section": "Structure & naming", "status": "pass", "detail": "Located under a recognised skills root"},
+    {"id": "S3", "section": "Structure & naming", "status": "pass", "detail": "Subfolders OK"},
+    {"id": "S4", "section": "Structure & naming", "status": "pass", "detail": "All supporting files are referenced"},
+    {"id": "F1", "section": "Frontmatter", "status": "pass", "detail": "Frontmatter found"},
+    {"id": "F2", "section": "Frontmatter", "status": "pass", "detail": "name = 'execution-stabilization'"},
+    {"id": "F3", "section": "Frontmatter", "status": "pass", "detail": "name format OK"},
+    {"id": "F4", "section": "Frontmatter", "status": "pass", "detail": "name matches folder"},
+    {"id": "F5", "section": "Frontmatter", "status": "pass", "detail": "description present"},
+    {"id": "F6", "section": "Frontmatter", "status": "warn", "detail": "Unknown keys: ['user-invocable']"},
+    {"id": "D1", "section": "Description quality", "status": "pass", "detail": "description length 235 (needs 50-1024)"},
+    {"id": "D2", "section": "Description quality", "status": "pass", "detail": "Has a 'when to use' clause"},
+    {"id": "B1", "section": "Body sections", "status": "fail", "detail": "Missing 'When to use' section"},
+    {"id": "B2", "section": "Body sections", "status": "fail", "detail": "Missing 'Prerequisites' section"},
+    {"id": "B3", "section": "Body sections", "status": "fail", "detail": "Missing 'Steps' section"},
+    {"id": "B4", "section": "Body sections", "status": "fail", "detail": "Missing 'Validation' section"},
+    {"id": "B5", "section": "Body sections", "status": "fail", "detail": "Missing 'Examples' section"},
+    {"id": "B6", "section": "Body sections", "status": "fail", "detail": "Missing 'Conventions / rules' section"},
+    {"id": "Q1", "section": "Instruction quality", "status": "pass", "detail": "47 lines (limit 500)"},
+    {"id": "Q2", "section": "Instruction quality", "status": "pass", "detail": "Numbered steps found"},
+    {"id": "Q3", "section": "Instruction quality", "status": "pass", "detail": "No vague filler"},
+    {"id": "X0", "section": "Scripts", "status": "pass", "detail": "No scripts/ folder (judge manually whether automation is needed)"},
+    {"id": "C1", "section": "Security & safety", "status": "pass", "detail": "No secret-like strings"},
+    {"id": "C2", "section": "Security & safety", "status": "pass", "detail": "No unguarded destructive commands"},
+    {"id": "C3", "section": "Security & safety", "status": "pass", "detail": "Does not bypass checks"}
+  ],
+  "sectionScores": {
+    "Structure & naming": 10,
+    "Frontmatter": 14,
+    "Description quality": 20,
+    "Body sections": 0,
+    "Instruction quality": 15,
+    "Scripts": 10,
+    "Security & safety": 10
+  },
+  "totalScore": 79,
+  "grade": "B",
+  "acceptanceBenchmark": {
+    "value": "Not supplied",
+    "scope": "Not supplied",
+    "source": "Not supplied",
+    "status": "Pending - no benchmark supplied"
+  },
+  "manualCriteria": [
+    {
+      "criterionId": "S-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 7, "quote": "# Execution Stabilization"},
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 9, "quote": "## Order of operations for a failing test"}
+      ],
+      "rationale": "The skill covers deciding how to stabilize failing tests and reporting execution outcomes."
+    },
+    {
+      "criterionId": "D-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 3, "quote": "How to decide between fixing, retrying, and quarantining a failing generated test, and how to produce the configured execution report."}
+      ],
+      "rationale": "The description states the decision task and the concrete execution-report outcome."
+    },
+    {
+      "criterionId": "D-M2",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 3, "quote": "Use when running or re-running UI or API specs, or deciding what to do about a failing or flaky one."}
+      ],
+      "rationale": "The triggers include running/rerunning specs and handling failing or flaky tests."
+    },
+    {
+      "criterionId": "D-M3",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 3, "quote": "fixing, retrying, and quarantining a failing generated test"},
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 7, "quote": "# Execution Stabilization"}
+      ],
+      "rationale": "This scope is execution triage/stability and reporting, distinct from failure-healing diagnosis."
+    },
+    {
+      "criterionId": "Q-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 11, "quote": "Run it headed via the Playwright MCP server"}
+      ],
+      "rationale": "The numbered process uses direct imperative instructions to the agent."
+    },
+    {
+      "criterionId": "Q-M2",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 11, "quote": "Playwright MCP server"},
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 17, "quote": "stabilizer agent"},
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 28, "quote": "config/project.json"},
+        {"path": ".vscode/mcp.json", "line": 3, "quote": "\"playwright\""},
+        {"path": ".github/agents/stabilizer.agent.md", "line": 2, "quote": "name: stabilizer"},
+        {"path": "config/project.json", "line": 53, "quote": "\"reporting\": { \"html\": true, \"json\": true, \"junit\": true }"}
+      ],
+      "rationale": "The Playwright server, stabilizer agent, and configured reporting options were verified in the repository."
+    },
+    {
+      "criterionId": "Q-M3",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 17, "quote": "never a partial diff"},
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 21, "quote": "Only quarantine after repeated, confirmed flakiness"}
+      ],
+      "rationale": "The skill states hard prohibitions and conditions explicitly using never/only language."
+    },
+    {
+      "criterionId": "X-M1",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "There is no scripts/ folder. The workflow relies on the configured Playwright MCP/reporting setup and does not require skill-specific automation, so the rubric awards the full 10 points."
+    },
+    {
+      "criterionId": "C-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 34, "quote": "Every report should make it possible to answer, without re-running anything"}
+      ],
+      "rationale": "The complete target skill was reviewed; it contains no internal hostnames, customer data, or personal data."
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "execution-stabilization-F6",
+      "criterionRef": "F6",
+      "priority": "P3",
+      "scoreImpact": -1,
+      "evidence": [
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 4, "quote": "user-invocable: true"}
+      ],
+      "proposedRemediation": "No safe target-only edit is recommended on current evidence. Preserve the Copilot `user-invocable` metadata and seek a rubric/checker-owner decision on its treatment; do not remove it unless the SME confirms that changing skill invocation behavior is acceptable.",
+      "expectedOutcome": "Avoid breaking Copilot skill invocation. The F6 warning remains pending policy/checker alignment, so no score improvement is projected.",
+      "affectedPaths": [".claude/skills/execution-stabilization/SKILL.md"]
+    },
+    {
+      "findingId": "execution-stabilization-B1",
+      "criterionRef": "B1",
+      "priority": "P2",
+      "scoreImpact": -4,
+      "evidence": [
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 9, "quote": "## Order of operations for a failing test"}
+      ],
+      "proposedRemediation": "Add `## When to use` naming the existing triggers: running or rerunning UI/API specs and deciding how to handle failing or flaky tests.",
+      "expectedOutcome": "A discoverable body-level trigger boundary is added and checker B1 passes.",
+      "affectedPaths": [".claude/skills/execution-stabilization/SKILL.md"]
+    },
+    {
+      "findingId": "execution-stabilization-B2",
+      "criterionRef": "B2",
+      "priority": "P3",
+      "scoreImpact": -3,
+      "evidence": [
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 9, "quote": "## Order of operations for a failing test"}
+      ],
+      "proposedRemediation": "Add `## Prerequisites` identifying the failing test/run evidence and the repository's `config/project.json` reporting configuration needed to follow the current workflow.",
+      "expectedOutcome": "Required input evidence and configuration are explicit before the workflow begins, and checker B2 passes.",
+      "affectedPaths": [".claude/skills/execution-stabilization/SKILL.md"]
+    },
+    {
+      "findingId": "execution-stabilization-B3",
+      "criterionRef": "B3",
+      "priority": "P2",
+      "scoreImpact": -5,
+      "evidence": [
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 9, "quote": "## Order of operations for a failing test"}
+      ],
+      "proposedRemediation": "Add `## Steps` and organize the existing five numbered stabilization actions under it without changing their order or technical guidance.",
+      "expectedOutcome": "The existing operational sequence is grouped under the expected heading, and checker B3 passes.",
+      "affectedPaths": [".claude/skills/execution-stabilization/SKILL.md"]
+    },
+    {
+      "findingId": "execution-stabilization-B4",
+      "criterionRef": "B4",
+      "priority": "P2",
+      "scoreImpact": -4,
+      "evidence": [
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 26, "quote": "## Reporting"},
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 38, "quote": "## What \"stable\" means here"}
+      ],
+      "proposedRemediation": "Add `## Validation` to group the existing stability definition and report-completeness requirements; preserve the current two-consecutive-headed-pass criterion and required report contents.",
+      "expectedOutcome": "The existing validation criteria are discoverable under a Validation heading and checker B4 passes.",
+      "affectedPaths": [".claude/skills/execution-stabilization/SKILL.md"]
+    },
+    {
+      "findingId": "execution-stabilization-B5",
+      "criterionRef": "B5",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 45, "quote": "## Changelog"}
+      ],
+      "proposedRemediation": "Add `## Examples` with a repository-grounded walkthrough using the existing `config/project.json` reporting settings and the skill's established fix/re-run/report sequence; do not invent commands or execution behavior.",
+      "expectedOutcome": "A discoverable example illustrates the existing configured reporting workflow, and checker B5 passes.",
+      "affectedPaths": [".claude/skills/execution-stabilization/SKILL.md"]
+    },
+    {
+      "findingId": "execution-stabilization-B6",
+      "criterionRef": "B6",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 17, "quote": "never a partial diff"},
+        {"path": ".claude/skills/execution-stabilization/SKILL.md", "line": 21, "quote": "Only quarantine after repeated, confirmed flakiness"}
+      ],
+      "proposedRemediation": "Add `## Conventions / rules` and group the existing no-partial-diff, repeat-confirmation, and quarantine constraints beneath it without weakening them.",
+      "expectedOutcome": "Hard constraints are easy to find and checker B6 passes while the existing quarantine safeguards remain intact.",
+      "affectedPaths": [".claude/skills/execution-stabilization/SKILL.md"]
+    }
+  ],
+  "scoringNotes": [
+    "The F6 warning deducts half of its listed 2 points: 1 point, leaving Frontmatter at 14/15.",
+    "All six body-heading checks fail, deducting all 20 points from Body sections.",
+    "Q1, Q2, Q3, and all manual criteria pass; the existing procedure is numbered and written as direct instructions.",
+    "The Scripts section receives 10/10 under the rubric because no scripts folder exists and no skill-specific automation is required.",
+    "Section scores sum to 79. Grade B follows the unchanged 75-89 band; no P1 grade cap applies.",
+    "No SME acceptance benchmark was supplied; acceptance remains pending."
+  ]
+}

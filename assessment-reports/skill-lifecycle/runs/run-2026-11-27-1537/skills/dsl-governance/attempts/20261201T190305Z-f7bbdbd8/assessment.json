@@ -1,0 +1,217 @@
+{
+  "skillId": "dsl-governance",
+  "attemptId": "20261201T190305Z-f7bbdbd8",
+  "assessedOn": "2026-12-01",
+  "checkerCommand": "python .claude\\skills\\assess-skill\\scripts\\check_skill.py .claude\\skills\\dsl-governance --json",
+  "checkerExitCode": 1,
+  "checkerTotals": {
+    "passed": 19,
+    "failed": 5,
+    "warnings": 1
+  },
+  "checks": [
+    {"id": "S1", "section": "Structure & naming", "status": "pass", "detail": "SKILL.md exists"},
+    {"id": "S2", "section": "Structure & naming", "status": "pass", "detail": "Located under a recognised skills root"},
+    {"id": "S3", "section": "Structure & naming", "status": "pass", "detail": "Subfolders OK"},
+    {"id": "S4", "section": "Structure & naming", "status": "pass", "detail": "All supporting files are referenced"},
+    {"id": "F1", "section": "Frontmatter", "status": "pass", "detail": "Frontmatter found"},
+    {"id": "F2", "section": "Frontmatter", "status": "pass", "detail": "name = 'dsl-governance'"},
+    {"id": "F3", "section": "Frontmatter", "status": "pass", "detail": "name format OK"},
+    {"id": "F4", "section": "Frontmatter", "status": "pass", "detail": "name matches folder"},
+    {"id": "F5", "section": "Frontmatter", "status": "pass", "detail": "description present"},
+    {"id": "F6", "section": "Frontmatter", "status": "warn", "detail": "Unknown keys: ['argument-hint', 'user-invocable']"},
+    {"id": "D1", "section": "Description quality", "status": "pass", "detail": "description length 212 (needs 50-1024)"},
+    {"id": "D2", "section": "Description quality", "status": "pass", "detail": "Has a 'when to use' clause"},
+    {"id": "B1", "section": "Body sections", "status": "fail", "detail": "Missing 'When to use' section"},
+    {"id": "B2", "section": "Body sections", "status": "fail", "detail": "Missing 'Prerequisites' section"},
+    {"id": "B3", "section": "Body sections", "status": "fail", "detail": "Missing 'Steps' section"},
+    {"id": "B4", "section": "Body sections", "status": "pass", "detail": "'Validation' section present"},
+    {"id": "B5", "section": "Body sections", "status": "fail", "detail": "Missing 'Examples' section"},
+    {"id": "B6", "section": "Body sections", "status": "fail", "detail": "Missing 'Conventions / rules' section"},
+    {"id": "Q1", "section": "Instruction quality", "status": "pass", "detail": "71 lines (limit 500)"},
+    {"id": "Q2", "section": "Instruction quality", "status": "pass", "detail": "Numbered steps found"},
+    {"id": "Q3", "section": "Instruction quality", "status": "pass", "detail": "No vague filler"},
+    {"id": "X0", "section": "Scripts", "status": "pass", "detail": "No scripts/ folder (judge manually whether automation is needed)"},
+    {"id": "C1", "section": "Security & safety", "status": "pass", "detail": "No secret-like strings"},
+    {"id": "C2", "section": "Security & safety", "status": "pass", "detail": "No unguarded destructive commands"},
+    {"id": "C3", "section": "Security & safety", "status": "pass", "detail": "Does not bypass checks"}
+  ],
+  "sectionScores": {
+    "Structure & naming": 10,
+    "Frontmatter": 14,
+    "Description quality": 20,
+    "Body sections": 4,
+    "Instruction quality": 15,
+    "Scripts": 10,
+    "Security & safety": 10
+  },
+  "totalScore": 83,
+  "grade": "B",
+  "acceptanceBenchmark": {
+    "value": "Not supplied",
+    "scope": "Not supplied",
+    "source": "Not supplied",
+    "status": "Pending - no benchmark supplied"
+  },
+  "manualCriteria": [
+    {
+      "criterionId": "S-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 8, "quote": "# DSL Governance"},
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 10, "quote": "Both step-parser and locator-strategist must leave every output DSL file schema-valid and policy-compliant."}
+      ],
+      "rationale": "The skill has one purpose: govern DSL test-case conformance before handoff."
+    },
+    {
+      "criterionId": "D-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 3, "quote": "How to validate a DSL test-case file against governance/dsl-schema.json and governance/ai-policy.md"}
+      ],
+      "rationale": "The description explains the task and the concrete output: schema-valid and policy-compliant DSL files."
+    },
+    {
+      "criterionId": "D-M2",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 3, "quote": "Use when generating, editing, or reviewing any file under output/dsl/testcases/."}
+      ],
+      "rationale": "The description includes clear generating, editing, and reviewing triggers."
+    },
+    {
+      "criterionId": "D-M3",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 3, "quote": "validate a DSL test-case file against governance/dsl-schema.json and governance/ai-policy.md"}
+      ],
+      "rationale": "The scope is specifically governance and conformance, distinct from parsing test steps or sourcing locators."
+    },
+    {
+      "criterionId": "Q-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 17, "quote": "Read governance/dsl-schema.json in full before writing or editing a DSL file"}
+      ],
+      "rationale": "The numbered procedure directly instructs agents to read, validate, and repair DSL files before handoff."
+    },
+    {
+      "criterionId": "Q-M2",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 17, "quote": "governance/dsl-schema.json"},
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 30, "quote": "npm run dsl:validate"},
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 42, "quote": "governance/ai-policy.md"},
+        {"path": "package.json", "line": 22, "quote": "\"dsl:validate\""}
+      ],
+      "rationale": "The schema, policy path, validator command, and package script were verified in the repository."
+    },
+    {
+      "criterionId": "Q-M3",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 25, "quote": "never pass a known-invalid DSL file"},
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 56, "quote": "Never embed // or /* */ comments inside a .dsl.json file"}
+      ],
+      "rationale": "Hard constraints use explicit never wording."
+    },
+    {
+      "criterionId": "X-M1",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "There is no scripts/ folder. The workflow uses the existing dsl:validate command and requires no skill-specific automation, so the rubric awards the full 10 points."
+    },
+    {
+      "criterionId": "C-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 56, "quote": "Never embed comments inside a .dsl.json file"}
+      ],
+      "rationale": "The complete target skill, DSL schema, and AI policy were reviewed; no internal hostnames, customer data, or personal data were found."
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "dsl-governance-F6",
+      "criterionRef": "F6",
+      "priority": "P3",
+      "scoreImpact": -1,
+      "evidence": [
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 4, "quote": "user-invocable: true"},
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 5, "quote": "argument-hint: path to the DSL file to validate"}
+      ],
+      "proposedRemediation": "No safe target-only edit is recommended on current evidence. Preserve the Copilot `user-invocable` and `argument-hint` metadata and seek a rubric/checker-owner decision on their treatment; do not remove them unless the SME confirms that changing invocation behavior is acceptable.",
+      "expectedOutcome": "Avoid breaking Copilot skill invocation or its argument prompt. The F6 warning remains pending policy/checker alignment, so no score improvement is projected.",
+      "affectedPaths": [".claude/skills/dsl-governance/SKILL.md"]
+    },
+    {
+      "findingId": "dsl-governance-B1",
+      "criterionRef": "B1",
+      "priority": "P2",
+      "scoreImpact": -4,
+      "evidence": [
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 10, "quote": "Both step-parser and locator-strategist must leave every output DSL file schema-valid and policy-compliant."}
+      ],
+      "proposedRemediation": "Add `## When to use` to state that this skill applies when generating, editing, or reviewing a file under `output/dsl/testcases/`, before the DSL is handed to the next agent.",
+      "expectedOutcome": "The skill's use boundary is explicit in the body and checker B1 passes.",
+      "affectedPaths": [".claude/skills/dsl-governance/SKILL.md"]
+    },
+    {
+      "findingId": "dsl-governance-B2",
+      "criterionRef": "B2",
+      "priority": "P3",
+      "scoreImpact": -3,
+      "evidence": [
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 15, "quote": "## Validating against the schema"}
+      ],
+      "proposedRemediation": "Add `## Prerequisites` identifying the DSL file under review and the current `governance/dsl-schema.json` and `governance/ai-policy.md` that must be consulted.",
+      "expectedOutcome": "Required inputs and governing sources are explicit before the workflow begins, and checker B2 passes.",
+      "affectedPaths": [".claude/skills/dsl-governance/SKILL.md"]
+    },
+    {
+      "findingId": "dsl-governance-B3",
+      "criterionRef": "B3",
+      "priority": "P2",
+      "scoreImpact": -5,
+      "evidence": [
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 15, "quote": "## Validating against the schema"}
+      ],
+      "proposedRemediation": "Add `## Steps` and organize the existing schema, traceability, policy, and JSON-validity procedure under it, preserving the current three-step validation order and all rules.",
+      "expectedOutcome": "The current validation sequence is grouped under a discoverable Steps heading without changing its order, and checker B3 passes.",
+      "affectedPaths": [".claude/skills/dsl-governance/SKILL.md"]
+    },
+    {
+      "findingId": "dsl-governance-B5",
+      "criterionRef": "B5",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 68, "quote": "## Changelog"}
+      ],
+      "proposedRemediation": "Add `## Examples` with repository-grounded examples using the existing `npm run dsl:validate` command and existing schema/policy paths; do not invent DSL fields or sample behavior.",
+      "expectedOutcome": "Examples demonstrate the documented validation workflow using existing project artifacts, and checker B5 passes.",
+      "affectedPaths": [".claude/skills/dsl-governance/SKILL.md"]
+    },
+    {
+      "findingId": "dsl-governance-B6",
+      "criterionRef": "B6",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 25, "quote": "never pass a known-invalid DSL file to the next agent"},
+        {"path": ".claude/skills/dsl-governance/SKILL.md", "line": 56, "quote": "Never embed comments inside a .dsl.json file"}
+      ],
+      "proposedRemediation": "Add `## Conventions / rules` and group the existing policy, traceability, and pure-JSON prohibitions beneath it without weakening or changing them.",
+      "expectedOutcome": "The existing hard rules are discoverable under the expected heading and checker B6 passes.",
+      "affectedPaths": [".claude/skills/dsl-governance/SKILL.md"]
+    }
+  ],
+  "scoringNotes": [
+    "The F6 warning deducts half of its listed 2 points: 1 point, leaving Frontmatter at 14/15.",
+    "Body sections lose 16 points across failed B1, B2, B3, B5, and B6, leaving 4/20; B4 passes.",
+    "Q1, Q2, Q3, and all manual instruction criteria pass, leaving Instruction quality at 15/15.",
+    "The Scripts section receives 10/10 under the rubric because no scripts folder exists and no skill-specific automation is required.",
+    "Section scores sum to 83. Grade B follows the unchanged 75-89 band; no P1 finding or grade cap applies.",
+    "No SME acceptance benchmark was supplied; acceptance remains pending."
+  ]
+}

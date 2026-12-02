@@ -1,0 +1,42 @@
+{
+  "runId": "run-2026-11-27-1537",
+  "manifestSha256": "9cdcbc5dccd7d658408c34ba88a4101f8854c5f39431237cc7c79fe73cc752bb",
+  "generatedAt": "2026-12-01T13:50:51Z",
+  "skills": {
+    "dsl-governance": {
+      "baselineSections": {
+        "Structure & naming": 10,
+        "Frontmatter": 14,
+        "Description quality": 20,
+        "Body sections": 4,
+        "Instruction quality": 15,
+        "Scripts": 10,
+        "Security & safety": 10
+      },
+      "postSections": {
+        "Structure & naming": 10,
+        "Frontmatter": 14,
+        "Description quality": 20,
+        "Body sections": 20,
+        "Instruction quality": 15,
+        "Scripts": 10,
+        "Security & safety": 10
+      },
+      "sectionDeltas": {
+        "Structure & naming": 0,
+        "Frontmatter": 0,
+        "Description quality": 0,
+        "Body sections": 16,
+        "Instruction quality": 0,
+        "Scripts": 0,
+        "Security & safety": 0
+      },
+      "baselineTotal": 83,
+      "postTotal": 99,
+      "totalDelta": 16,
+      "baselineGrade": "B",
+      "postGrade": "A"
+    }
+  },
+  "report": "skills/dsl-governance/post-remediation-comparison.md"
+}

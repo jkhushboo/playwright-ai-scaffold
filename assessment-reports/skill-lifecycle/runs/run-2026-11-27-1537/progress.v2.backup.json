@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 2,
+  "runId": "run-2026-11-27-1537",
+  "manifestSha256": "9cdcbc5dccd7d658408c34ba88a4101f8854c5f39431237cc7c79fe73cc752bb",
+  "createdAt": "2026-11-27T10:16:28Z",
+  "updatedAt": "2026-12-01T12:10:07Z",
+  "workflowPhase": "REMEDIATION_REVIEW",
+  "resumePhase": null,
+  "baselineComplete": false,
+  "remediationGate": "PER_SKILL",
+  "active": null,
+  "skills": {
+    "api-testing-strategy": {
+      "state": "COMPLETED",
+      "attempts": [
+        {
+          "attemptId": "20261127T162717Z-2bf9c552",
+          "stage": "baseline",
+          "state": "COMPLETED",
+          "phase": "COMPLETED",
+          "startedAt": "2026-11-27T10:57:17Z",
+          "checkerExitCode": 1,
+          "checkerJson": "skills/api-testing-strategy/attempts/20261127T162717Z-2bf9c552/checker.json",
+          "stderr": "skills/api-testing-strategy/attempts/20261127T162717Z-2bf9c552/stderr.txt",
+          "assessmentJson": "skills/api-testing-strategy/attempts/20261127T162717Z-2bf9c552/assessment.json",
+          "report": "skills/api-testing-strategy/attempts/20261127T162717Z-2bf9c552/baseline-report-validated.md",
+          "finishedAt": "2026-11-27T10:57:25Z",
+          "failureCount": 5,
+          "warningCount": 1,
+          "completedAt": "2026-12-01T10:51:30Z"
+        }
+      ],
+      "baseline": {
+        "attemptId": "20261127T162717Z-2bf9c552",
+        "assessmentJson": "skills/api-testing-strategy/attempts/20261127T162717Z-2bf9c552/assessment.json",
+        "report": "skills/api-testing-strategy/attempts/20261127T162717Z-2bf9c552/baseline-report-validated.md",
+        "sectionScores": {
+          "Structure & naming": 10,
+          "Frontmatter": 14,
+          "Description quality": 20,
+          "Body sections": 4,
+          "Instruction quality": 15,
+          "Scripts": 10,
+          "Security & safety": 10
+        },
+        "totalScore": 83,
+        "grade": "B",
+        "completedAt": "2026-12-01T10:51:30Z",
+        "sourceFiles": [
+          {
+            "path": "SKILL.md",
+            "sha256": "1f690d0f1ac2cff43d43bfcbea2099666c833976e53173b26acfb4c5477ba60c"
+          }
+        ]
+      },
+      "blockReason": null,
+      "lifecyclePhase": "REMEDIATION_REVIEW",
+      "baselineFiles": [
+        {
+          "path": "SKILL.md",
+          "sha256": "1f690d0f1ac2cff43d43bfcbea2099666c833976e53173b26acfb4c5477ba60c"
+        }
+      ]
+    },
+    "assertion-strategy": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "continuous-improvement": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "dsl-governance": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "execution-stabilization": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "failure-healing": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "fix-knowledge-base": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "framework-scaffolding": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "locator-naming-convention": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "locator-source-strategy": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "manual-to-playwright": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "script-review": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "spider": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "synchronization-strategy": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    },
+    "verification-strategy": {
+      "state": "NOT_STARTED",
+      "attempts": [],
+      "baseline": null,
+      "blockReason": null,
+      "lifecyclePhase": "NOT_STARTED",
+      "baselineFiles": null
+    }
+  },
+  "findings": {
+    "api-testing-strategy-F6": {
+      "findingId": "api-testing-strategy-F6",
+      "criterionRef": "F6",
+      "priority": "P3",
+      "scoreImpact": -1,
+      "evidence": [
+        {
+          "path": ".claude/skills/api-testing-strategy/SKILL.md",
+          "line": 4,
+          "quote": "argument-hint: operationId(s) or a resource name (e.g. createItem, items)"
+        },
+        {
+          "path": ".claude/skills/api-testing-strategy/SKILL.md",
+          "line": 5,
+          "quote": "user-invocable: true"
+        }
+      ],
+      "proposedRemediation": "No safe target-only edit is recommended on current evidence. Preserve these Copilot extension fields and seek a rubric/checker-owner decision on their treatment; do not remove them unless the SME confirms any loss of invocation or argument-hint behavior is acceptable.",
+      "expectedOutcome": "Avoid breaking Copilot skill invocation or its argument hint. The F6 warning remains pending policy/checker alignment, so no score improvement is projected.",
+      "affectedPaths": [
+        ".claude/skills/api-testing-strategy/SKILL.md"
+      ],
+      "skillId": "api-testing-strategy",
+      "baselineAttemptId": "20261127T162717Z-2bf9c552",
+      "proposalSha256": "25d08cf1d4ced981cdbd276feeeba14d4cea10f4c320e303b9866352567b7b2e",
+      "decision": "SKIP",
+      "decisionHistory": [
+        {
+          "decision": "SKIP",
+          "timestamp": "2026-12-01T11:50:40Z",
+          "rationale": "Preserve argument-hint and user-invocable metadata. Do not modify these keys because their impact on skill invocation is not established."
+        }
+      ],
+      "approvedProposalSha256": null,
+      "customRemediation": null,
+      "implementationStatus": "NOT_AUTHORIZED",
+      "implementation": null,
+      "changePlanApproval": null,
+      "decisionTimestamp": "2026-12-01T11:50:40Z",
+      "decisionRationale": "Preserve argument-hint and user-invocable metadata. Do not modify these keys because their impact on skill invocation is not established."
+    },
+    "api-testing-strategy-B1": {
+      "findingId": "api-testing-strategy-B1",
+      "criterionRef": "B1",
+      "priority": "P2",
+      "scoreImpact": -4,
+      "evidence": [
+        {
+          "path": ".claude/skills/api-testing-strategy/SKILL.md",
+          "line": 15,
+          "quote": "## 1. Start from the contract, not from guesses"
+        }
+      ],
+      "proposedRemediation": "Add a dedicated '## When to use' section that states the skill's API-test authoring, review, and repair triggers and its boundary.",
+      "expectedOutcome": "The body explicitly defines when the skill applies, and checker B1 passes.",
+      "affectedPaths": [
+        ".claude/skills/api-testing-strategy/SKILL.md"
+      ],
+      "skillId": "api-testing-strategy",
+      "baselineAttemptId": "20261127T162717Z-2bf9c552",
+      "proposalSha256": "c3473c48a857fb41bc69430df20861c4dbb2a5bb26c05f69d72f2aeeb05d672c",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T11:50:40Z",
+          "rationale": "Add the When to use section with clear API-testing triggers and scope."
+        },
+        {
+          "decision": "CHANGE_PLAN_APPROVED",
+          "timestamp": "2026-12-01T12:08:18Z",
+          "rationale": "Approved: adds the missing When to use section using the existing API testing scope.",
+          "planSha256": "77b9879e9e82b67efe44b61d2f2ecbc92fea9199a0a8d61cceb432df6b3cced2",
+          "proposalSha256": "c3473c48a857fb41bc69430df20861c4dbb2a5bb26c05f69d72f2aeeb05d672c",
+          "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B1.json"
+        }
+      ],
+      "approvedProposalSha256": "c3473c48a857fb41bc69430df20861c4dbb2a5bb26c05f69d72f2aeeb05d672c",
+      "customRemediation": null,
+      "implementationStatus": "APPLIED",
+      "implementation": {
+        "startedAt": "2026-12-01T12:10:07Z",
+        "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B1.json",
+        "planSha256": "77b9879e9e82b67efe44b61d2f2ecbc92fea9199a0a8d61cceb432df6b3cced2",
+        "backups": [
+          {
+            "path": ".claude/skills/api-testing-strategy/SKILL.md",
+            "backup": "skills/api-testing-strategy/implementation/api-testing-strategy-B1/backup-0.bin"
+          }
+        ],
+        "changedPaths": [
+          ".claude/skills/api-testing-strategy/SKILL.md"
+        ],
+        "finishedAt": "2026-12-01T12:10:07Z",
+        "verification": {
+          "status": "VERIFIED",
+          "verifiedAt": "2026-12-01T12:13:47Z",
+          "targetPath": ".claude/skills/api-testing-strategy/SKILL.md",
+          "targetSha256": "abbe5ba5099dad2555aca6be7ddf94929534f6620ae710f215ea1532431a6c27",
+          "findingCheck": {
+            "id": "B1",
+            "status": "pass"
+          },
+          "checkerArtifact": "skills/api-testing-strategy/implementation/api-testing-strategy-B1/checker.json",
+          "checkerSha256": "40a104c0f8c0f7e2d186cf3692f4c45204ee028e73e4cbba889ab8bc5b1eed1a",
+          "checkerStderrArtifact": "skills/api-testing-strategy/implementation/api-testing-strategy-B1/checker.stderr.txt",
+          "checkerExitCode": 1,
+          "failureCount": 4,
+          "failedCheckIds": [
+            "B2",
+            "B3",
+            "B5",
+            "B6"
+          ],
+          "warningCount": 1,
+          "warningCheckIds": [
+            "F6"
+          ],
+          "verificationArtifact": "skills/api-testing-strategy/implementation/api-testing-strategy-B1/verification.json",
+          "baselineCheckerArtifact": "skills/api-testing-strategy/attempts/20261127T162717Z-2bf9c552/checker.json",
+          "baselineCheckerSha256": "09bdc52ea2f865ce13d8ce631b8fd6e3250f50843e17fe72685a847623770ba6"
+        }
+      },
+      "changePlanApproval": {
+        "plan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B1.json",
+        "planSha256": "77b9879e9e82b67efe44b61d2f2ecbc92fea9199a0a8d61cceb432df6b3cced2",
+        "proposalSha256": "c3473c48a857fb41bc69430df20861c4dbb2a5bb26c05f69d72f2aeeb05d672c",
+        "approvalTimestamp": "2026-12-01T12:08:18Z",
+        "approvalRationale": "Approved: adds the missing When to use section using the existing API testing scope."
+      },
+      "decisionTimestamp": "2026-12-01T11:50:40Z",
+      "decisionRationale": "Add the When to use section with clear API-testing triggers and scope."
+    },
+    "api-testing-strategy-B2": {
+      "findingId": "api-testing-strategy-B2",
+      "criterionRef": "B2",
+      "priority": "P3",
+      "scoreImpact": -3,
+      "evidence": [
+        {
+          "path": ".claude/skills/api-testing-strategy/SKILL.md",
+          "line": 15,
+          "quote": "## 1. Start from the contract, not from guesses"
+        }
+      ],
+      "proposedRemediation": "Add a '## Prerequisites' section listing the contract/configuration inputs and required fixtures or project setup before applying the strategy.",
+      "expectedOutcome": "Required inputs and setup are explicit, and checker B2 passes.",
+      "affectedPaths": [
+        ".claude/skills/api-testing-strategy/SKILL.md"
+      ],
+      "skillId": "api-testing-strategy",
+      "baselineAttemptId": "20261127T162717Z-2bf9c552",
+      "proposalSha256": "67a268727cf380cd22c863c8934b4ed990f46aae90505bc6186cebc525c90d2c",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T11:50:40Z",
+          "rationale": "Add the Prerequisites section covering required contracts, configuration, fixtures, and setup."
+        }
+      ],
+      "approvedProposalSha256": "67a268727cf380cd22c863c8934b4ed990f46aae90505bc6186cebc525c90d2c",
+      "customRemediation": null,
+      "implementationStatus": "READY",
+      "implementation": null,
+      "changePlanApproval": null,
+      "decisionTimestamp": "2026-12-01T11:50:40Z",
+      "decisionRationale": "Add the Prerequisites section covering required contracts, configuration, fixtures, and setup."
+    },
+    "api-testing-strategy-B3": {
+      "findingId": "api-testing-strategy-B3",
+      "criterionRef": "B3",
+      "priority": "P2",
+      "scoreImpact": -5,
+      "evidence": [
+        {
+          "path": ".claude/skills/api-testing-strategy/SKILL.md",
+          "line": 15,
+          "quote": "## 1. Start from the contract, not from guesses"
+        }
+      ],
+      "proposedRemediation": "Organize the existing ordered workflow under a '## Steps' heading while preserving the contract-first, client, assertion, case, data, and tagging guidance.",
+      "expectedOutcome": "The execution sequence is clearly grouped and checker B3 passes without changing the existing testing rules.",
+      "affectedPaths": [
+        ".claude/skills/api-testing-strategy/SKILL.md"
+      ],
+      "skillId": "api-testing-strategy",
+      "baselineAttemptId": "20261127T162717Z-2bf9c552",
+      "proposalSha256": "451fe1d7b64aa84e06a6e4fa9130de866cd272f6011b1bf29a8dfd6976710b4c",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T11:50:40Z",
+          "rationale": "Add the Steps heading and organize the existing workflow under it without changing its guidance."
+        }
+      ],
+      "approvedProposalSha256": "451fe1d7b64aa84e06a6e4fa9130de866cd272f6011b1bf29a8dfd6976710b4c",
+      "customRemediation": null,
+      "implementationStatus": "READY",
+      "implementation": null,
+      "changePlanApproval": null,
+      "decisionTimestamp": "2026-12-01T11:50:40Z",
+      "decisionRationale": "Add the Steps heading and organize the existing workflow under it without changing its guidance."
+    },
+    "api-testing-strategy-B5": {
+      "findingId": "api-testing-strategy-B5",
+      "criterionRef": "B5",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {
+          "path": ".claude/skills/api-testing-strategy/SKILL.md",
+          "line": 97,
+          "quote": "## Changelog"
+        }
+      ],
+      "proposedRemediation": "Add an '## Examples' section with a concise, verified walkthrough based on tests/api/items.api.spec.ts, covering status, contract, business fields, and cleanup.",
+      "expectedOutcome": "The guidance has a discoverable example section grounded in an existing API spec, and checker B5 passes.",
+      "affectedPaths": [
+        ".claude/skills/api-testing-strategy/SKILL.md"
+      ],
+      "skillId": "api-testing-strategy",
+      "baselineAttemptId": "20261127T162717Z-2bf9c552",
+      "proposalSha256": "d4bbb7b87717af5273b43f29ff7880eea0b41db230bf9131ec46caf69adb6e1b",
+      "decision": "CUSTOM",
+      "decisionHistory": [
+        {
+          "decision": "CUSTOM",
+          "timestamp": "2026-12-01T11:50:52Z",
+          "rationale": "Custom example proposed from the existing items API spec; awaiting explicit approval of this exact text.",
+          "customRemediation": "## Examples\n\n```ts\nimport { test, expect } from \"../../src/fixtures\";\nimport { uniqueName } from \"../../src/data/testData\";\n\ntest.describe(\"Items API @api @regression\", () => {\n  test(\"create, read and delete an item @op:createItem @op:getItem @op:deleteItem\", async ({ itemsApi, contract, testData }) => {\n    const name = uniqueName(\"item\");\n    const created = await itemsApi.createItem({ ...testData.items.valid, name });\n    await expect(created).toHaveStatus(201);\n    expect(created).toMatchContract(contract, \"createItem\");\n    const item = created.json();\n    expect(item).toMatchObject({ name, quantity: testData.items.valid.quantity });\n\n    const fetched = await itemsApi.getItem(item.id);\n    await expect(fetched).toHaveStatus(200);\n    expect(fetched).toMatchContract(contract, \"getItem\");\n    expect(fetched.json()).toEqual(item);\n\n    const deleted = await itemsApi.deleteItem(item.id);\n    await expect(deleted).toHaveStatus(204);\n    await expect(await itemsApi.getItem(item.id)).toHaveStatus(404);\n  });\n});\n```",
+          "customProposalSha256": "3850523932fd656a1dfc50d7b2f8c51b5c1d6ff23f8aef1d0442222bd04b7cc3"
+        },
+        {
+          "decision": "CUSTOM_APPROVED",
+          "timestamp": "2026-12-01T11:53:06Z",
+          "rationale": "SME explicitly approved the exact B5 example text.",
+          "customProposalSha256": "3850523932fd656a1dfc50d7b2f8c51b5c1d6ff23f8aef1d0442222bd04b7cc3"
+        }
+      ],
+      "approvedProposalSha256": "3850523932fd656a1dfc50d7b2f8c51b5c1d6ff23f8aef1d0442222bd04b7cc3",
+      "customRemediation": {
+        "text": "## Examples\n\n```ts\nimport { test, expect } from \"../../src/fixtures\";\nimport { uniqueName } from \"../../src/data/testData\";\n\ntest.describe(\"Items API @api @regression\", () => {\n  test(\"create, read and delete an item @op:createItem @op:getItem @op:deleteItem\", async ({ itemsApi, contract, testData }) => {\n    const name = uniqueName(\"item\");\n    const created = await itemsApi.createItem({ ...testData.items.valid, name });\n    await expect(created).toHaveStatus(201);\n    expect(created).toMatchContract(contract, \"createItem\");\n    const item = created.json();\n    expect(item).toMatchObject({ name, quantity: testData.items.valid.quantity });\n\n    const fetched = await itemsApi.getItem(item.id);\n    await expect(fetched).toHaveStatus(200);\n    expect(fetched).toMatchContract(contract, \"getItem\");\n    expect(fetched.json()).toEqual(item);\n\n    const deleted = await itemsApi.deleteItem(item.id);\n    await expect(deleted).toHaveStatus(204);\n    await expect(await itemsApi.getItem(item.id)).toHaveStatus(404);\n  });\n});\n```",
+        "sha256": "3850523932fd656a1dfc50d7b2f8c51b5c1d6ff23f8aef1d0442222bd04b7cc3",
+        "approval": "APPROVED",
+        "approvalTimestamp": "2026-12-01T11:53:06Z",
+        "approvalRationale": "SME explicitly approved the exact B5 example text."
+      },
+      "implementationStatus": "READY",
+      "implementation": null,
+      "changePlanApproval": null,
+      "decisionTimestamp": "2026-12-01T11:50:52Z",
+      "decisionRationale": "Custom example proposed from the existing items API spec; awaiting explicit approval of this exact text."
+    },
+    "api-testing-strategy-B6": {
+      "findingId": "api-testing-strategy-B6",
+      "criterionRef": "B6",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {
+          "path": ".claude/skills/api-testing-strategy/SKILL.md",
+          "line": 90,
+          "quote": "## 7. Never"
+        }
+      ],
+      "proposedRemediation": "Add a '## Conventions / rules' section and organize existing constraints under it, preserving the current explicit security and assertion prohibitions.",
+      "expectedOutcome": "The constraints are collected under the rubric-recognized section heading, and checker B6 passes.",
+      "affectedPaths": [
+        ".claude/skills/api-testing-strategy/SKILL.md"
+      ],
+      "skillId": "api-testing-strategy",
+      "baselineAttemptId": "20261127T162717Z-2bf9c552",
+      "proposalSha256": "cb3031062a6a3d0f92cd922c2d19a50094740e5c7279af739cead3bec2f00853",
+      "decision": "APPROVE",
+      "decisionHistory": [
+        {
+          "decision": "APPROVE",
+          "timestamp": "2026-12-01T11:50:41Z",
+          "rationale": "Organize the existing constraints under Conventions / rules, preserving all security and assertion prohibitions."
+        }
+      ],
+      "approvedProposalSha256": "cb3031062a6a3d0f92cd922c2d19a50094740e5c7279af739cead3bec2f00853",
+      "customRemediation": null,
+      "implementationStatus": "READY",
+      "implementation": null,
+      "changePlanApproval": null,
+      "decisionTimestamp": "2026-12-01T11:50:41Z",
+      "decisionRationale": "Organize the existing constraints under Conventions / rules, preserving all security and assertion prohibitions."
+    }
+  },
+  "postAssessments": {},
+  "currentSkillId": "api-testing-strategy"
+}

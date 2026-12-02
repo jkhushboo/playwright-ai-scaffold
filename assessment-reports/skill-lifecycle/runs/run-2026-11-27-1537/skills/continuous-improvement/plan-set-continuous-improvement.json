@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-2026-11-27-1537",
+  "skillId": "continuous-improvement",
+  "plans": [
+    {
+      "findingId": "continuous-improvement-B1",
+      "changePlan": "skills/continuous-improvement/change-plan-continuous-improvement-B1.json",
+      "planSha256": "78172b007223ef22d31e9a88aec4e11d27bd1b65e29faf4d2de8d94ca059f9ba"
+    },
+    {
+      "findingId": "continuous-improvement-B2",
+      "changePlan": "skills/continuous-improvement/change-plan-continuous-improvement-B2.json",
+      "planSha256": "a9c4a083d97a393822abd2c9a99017375f8c84ce449b932874eecc8471fc4ada"
+    },
+    {
+      "findingId": "continuous-improvement-B3",
+      "changePlan": "skills/continuous-improvement/change-plan-continuous-improvement-B3.json",
+      "planSha256": "d38f87c17fab8f8be6807b5d092db07d80bc55fa4ad5fc5c7d48163bb06d2144"
+    },
+    {
+      "findingId": "continuous-improvement-B4",
+      "changePlan": "skills/continuous-improvement/change-plan-continuous-improvement-B4.json",
+      "planSha256": "d9d00ab8d4abc550900f15ff004a92e9aeb842586b90127bed6976bb7d5a6b88"
+    },
+    {
+      "findingId": "continuous-improvement-B5",
+      "changePlan": "skills/continuous-improvement/change-plan-continuous-improvement-B5.json",
+      "planSha256": "218136e539ec78612993d9fbdcac1bca49ce10cbf9d53bc48324a31443d709da"
+    },
+    {
+      "findingId": "continuous-improvement-Q2",
+      "changePlan": "skills/continuous-improvement/change-plan-continuous-improvement-Q2.json",
+      "planSha256": "0ee8de78b7586a79c00c0bd5e32f23fa7cf23767012e9e24184f3b8a857743e4"
+    }
+  ]
+}

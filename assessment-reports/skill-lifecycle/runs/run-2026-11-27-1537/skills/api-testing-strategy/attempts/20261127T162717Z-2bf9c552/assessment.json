@@ -1,0 +1,214 @@
+{
+  "skillId": "api-testing-strategy",
+  "attemptId": "20261127T162717Z-2bf9c552",
+  "assessedOn": "2026-11-27",
+  "checkerCommand": "python .claude\\skills\\assess-skill\\scripts\\check_skill.py .claude\\skills\\api-testing-strategy --json",
+  "checkerExitCode": 1,
+  "checkerTotals": {
+    "passed": 19,
+    "failed": 5,
+    "warnings": 1
+  },
+  "checks": [
+    {"id": "S1", "section": "Structure & naming", "status": "pass", "detail": "SKILL.md exists"},
+    {"id": "S2", "section": "Structure & naming", "status": "pass", "detail": "Located under a recognised skills root"},
+    {"id": "S3", "section": "Structure & naming", "status": "pass", "detail": "Subfolders OK"},
+    {"id": "S4", "section": "Structure & naming", "status": "pass", "detail": "All supporting files are referenced"},
+    {"id": "F1", "section": "Frontmatter", "status": "pass", "detail": "Frontmatter found"},
+    {"id": "F2", "section": "Frontmatter", "status": "pass", "detail": "name = 'api-testing-strategy'"},
+    {"id": "F3", "section": "Frontmatter", "status": "pass", "detail": "name format OK"},
+    {"id": "F4", "section": "Frontmatter", "status": "pass", "detail": "name matches folder"},
+    {"id": "F5", "section": "Frontmatter", "status": "pass", "detail": "description present"},
+    {"id": "F6", "section": "Frontmatter", "status": "warn", "detail": "Unknown keys: ['argument-hint', 'user-invocable']"},
+    {"id": "D1", "section": "Description quality", "status": "pass", "detail": "description length 308 (needs 50-1024)"},
+    {"id": "D2", "section": "Description quality", "status": "pass", "detail": "Has a 'when to use' clause"},
+    {"id": "B1", "section": "Body sections", "status": "fail", "detail": "Missing 'When to use' section"},
+    {"id": "B2", "section": "Body sections", "status": "fail", "detail": "Missing 'Prerequisites' section"},
+    {"id": "B3", "section": "Body sections", "status": "fail", "detail": "Missing 'Steps' section"},
+    {"id": "B4", "section": "Body sections", "status": "pass", "detail": "'Validation' section present"},
+    {"id": "B5", "section": "Body sections", "status": "fail", "detail": "Missing 'Examples' section"},
+    {"id": "B6", "section": "Body sections", "status": "fail", "detail": "Missing 'Conventions / rules' section"},
+    {"id": "Q1", "section": "Instruction quality", "status": "pass", "detail": "100 lines (limit 500)"},
+    {"id": "Q2", "section": "Instruction quality", "status": "pass", "detail": "Numbered steps found"},
+    {"id": "Q3", "section": "Instruction quality", "status": "pass", "detail": "No vague filler"},
+    {"id": "X0", "section": "Scripts", "status": "pass", "detail": "No scripts/ folder (judge manually whether automation is needed)"},
+    {"id": "C1", "section": "Security & safety", "status": "pass", "detail": "No secret-like strings"},
+    {"id": "C2", "section": "Security & safety", "status": "pass", "detail": "No unguarded destructive commands"},
+    {"id": "C3", "section": "Security & safety", "status": "pass", "detail": "Does not bypass checks"}
+  ],
+  "sectionScores": {
+    "Structure & naming": 10,
+    "Frontmatter": 14,
+    "Description quality": 20,
+    "Body sections": 4,
+    "Instruction quality": 15,
+    "Scripts": 10,
+    "Security & safety": 10
+  },
+  "totalScore": 83,
+  "grade": "B",
+  "acceptanceBenchmark": {
+    "value": "Not supplied",
+    "scope": "Not supplied",
+    "source": "Not supplied",
+    "status": "Pending - no benchmark supplied"
+  },
+  "manualCriteria": [
+    {
+      "criterionId": "S-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 8, "quote": "# API Testing Strategy"}
+      ],
+      "rationale": "The skill consistently addresses one job: designing and writing API tests."
+    },
+    {
+      "criterionId": "D-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 3, "quote": "How to design and write Playwright API tests in this repo"}
+      ],
+      "rationale": "The description states the task and concrete API-test outcomes, including assertions, negative/auth cases, data handling, and traceability."
+    },
+    {
+      "criterionId": "D-M2",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 3, "quote": "Use whenever writing, generating, reviewing or fixing"}
+      ],
+      "rationale": "It includes user-action triggers and relevant repository paths."
+    },
+    {
+      "criterionId": "D-M3",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 3, "quote": "Playwright API tests ... operationId"},
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 8, "quote": "# API Testing Strategy"}
+      ],
+      "rationale": "The scope is specifically API test strategy and is distinct from general UI or manual-test conversion guidance."
+    },
+    {
+      "criterionId": "Q-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 17, "quote": "Run npm run api:inventory"}
+      ],
+      "rationale": "The instructions directly address the agent and use imperative actions."
+    },
+    {
+      "criterionId": "Q-M2",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 17, "quote": "npm run api:inventory"},
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 27, "quote": "src/api/clients/<Resource>Api.ts"},
+        {"path": "package.json", "line": 23, "quote": "api:inventory"},
+        {"path": "tests/api/items.api.spec.ts", "line": 1, "quote": "Worked API example"}
+      ],
+      "rationale": "It names real repository paths and commands; the inventory command and referenced example file were verified."
+    },
+    {
+      "criterionId": "Q-M3",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 92, "quote": "Never disable TLS checks, hardcode tokens, or log full auth headers."}
+      ],
+      "rationale": "Hard constraints are stated as explicit prohibitions; the rubric's NEVER requirement is met by the directive 'Never'."
+    },
+    {
+      "criterionId": "X-M1",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "There is no scripts/ folder. The skill is instructional; its workflow uses existing project commands and does not require a skill-specific automation script, so the rubric awards the full 10 points."
+    },
+    {
+      "criterionId": "C-M1",
+      "status": "met",
+      "evidence": [
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 92, "quote": "Never disable TLS checks, hardcode tokens, or log full auth headers."}
+      ],
+      "rationale": "Manual review of the complete 100-line skill found no internal hostnames, customer data, or personal data; the cited security guidance uses generic examples."
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "api-testing-strategy-F6",
+      "criterionRef": "F6",
+      "priority": "P3",
+      "scoreImpact": -1,
+      "evidence": [
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 4, "quote": "argument-hint: operationId(s) or a resource name (e.g. createItem, items)"},
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 5, "quote": "user-invocable: true"}
+      ],
+      "proposedRemediation": "No safe target-only edit is recommended on current evidence. Preserve these Copilot extension fields and seek a rubric/checker-owner decision on their treatment; do not remove them unless the SME confirms any loss of invocation or argument-hint behavior is acceptable.",
+      "expectedOutcome": "Avoid breaking Copilot skill invocation or its argument hint. The F6 warning remains pending policy/checker alignment, so no score improvement is projected.",
+      "affectedPaths": [".claude/skills/api-testing-strategy/SKILL.md"]
+    },
+    {
+      "findingId": "api-testing-strategy-B1",
+      "criterionRef": "B1",
+      "priority": "P2",
+      "scoreImpact": -4,
+      "evidence": [
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 15, "quote": "## 1. Start from the contract, not from guesses"}
+      ],
+      "proposedRemediation": "Add a dedicated '## When to use' section that states the skill's API-test authoring, review, and repair triggers and its boundary.",
+      "expectedOutcome": "The body explicitly defines when the skill applies, and checker B1 passes.",
+      "affectedPaths": [".claude/skills/api-testing-strategy/SKILL.md"]
+    },
+    {
+      "findingId": "api-testing-strategy-B2",
+      "criterionRef": "B2",
+      "priority": "P3",
+      "scoreImpact": -3,
+      "evidence": [
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 15, "quote": "## 1. Start from the contract, not from guesses"}
+      ],
+      "proposedRemediation": "Add a '## Prerequisites' section listing the contract/configuration inputs and required fixtures or project setup before applying the strategy.",
+      "expectedOutcome": "Required inputs and setup are explicit, and checker B2 passes.",
+      "affectedPaths": [".claude/skills/api-testing-strategy/SKILL.md"]
+    },
+    {
+      "findingId": "api-testing-strategy-B3",
+      "criterionRef": "B3",
+      "priority": "P2",
+      "scoreImpact": -5,
+      "evidence": [
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 15, "quote": "## 1. Start from the contract, not from guesses"}
+      ],
+      "proposedRemediation": "Organize the existing ordered workflow under a '## Steps' heading while preserving the contract-first, client, assertion, case, data, and tagging guidance.",
+      "expectedOutcome": "The execution sequence is clearly grouped and checker B3 passes without changing the existing testing rules.",
+      "affectedPaths": [".claude/skills/api-testing-strategy/SKILL.md"]
+    },
+    {
+      "findingId": "api-testing-strategy-B5",
+      "criterionRef": "B5",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 97, "quote": "## Changelog"}
+      ],
+      "proposedRemediation": "Add an '## Examples' section with a concise, verified walkthrough based on tests/api/items.api.spec.ts, covering status, contract, business fields, and cleanup.",
+      "expectedOutcome": "The guidance has a discoverable example section grounded in an existing API spec, and checker B5 passes.",
+      "affectedPaths": [".claude/skills/api-testing-strategy/SKILL.md"]
+    },
+    {
+      "findingId": "api-testing-strategy-B6",
+      "criterionRef": "B6",
+      "priority": "P3",
+      "scoreImpact": -2,
+      "evidence": [
+        {"path": ".claude/skills/api-testing-strategy/SKILL.md", "line": 90, "quote": "## 7. Never"}
+      ],
+      "proposedRemediation": "Add a '## Conventions / rules' section and organize existing constraints under it, preserving the current explicit security and assertion prohibitions.",
+      "expectedOutcome": "The constraints are collected under the rubric-recognized section heading, and checker B6 passes.",
+      "affectedPaths": [".claude/skills/api-testing-strategy/SKILL.md"]
+    }
+  ],
+  "scoringNotes": [
+    "F6 is one warning and deducts half of its listed 2 points: 1 point.",
+    "The five failed body-heading checks deduct 16 points total.",
+    "No P1 findings were identified; no P1 grade cap applies.",
+    "The scripts section receives 10/10 under the rubric because no scripts folder exists and no skill-specific automation is required.",
+    "Section scores sum to 83. Grade B follows the unchanged 75-89 band."
+  ]
+}

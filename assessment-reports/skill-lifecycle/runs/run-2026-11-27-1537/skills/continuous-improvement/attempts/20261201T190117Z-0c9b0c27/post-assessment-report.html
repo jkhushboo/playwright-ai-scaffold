@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>continuous-improvement — Post-remediation assessment</title><style>body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f5f7fa;color:#17212b}main{max-width:1100px;margin:2rem auto;padding:2rem;background:#fff}table{border-collapse:collapse;width:100%;margin:1rem 0;display:block;overflow-x:auto}th,td{border:1px solid #ccd4dc;padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#eef2f6}pre{overflow:auto;background:#f2f4f7;padding:1rem}code{background:#eef2f6;padding:.08rem .25rem}.warning{padding:1rem;background:#fff0d6;border-left:4px solid #b66a00}.source{border-top:1px solid #ccd4dc;margin-top:2rem;padding-top:1rem}</style></head><body><main><header><p>Skill lifecycle report</p><h1>continuous-improvement — Post-remediation assessment</h1><p><strong>Run:</strong> run-2026-11-27-1537 &nbsp; <strong>Skill:</strong> continuous-improvement</p></header><section><h2>Assessment evidence</h2><p><strong>Score:</strong> 99/100 &nbsp; <strong>Grade:</strong> A</p><table><thead><tr><th>Section</th><th>Score</th><th>Maximum</th></tr></thead><tbody><tr><th>Structure &amp; naming</th><td>10</td><td>10</td></tr><tr><th>Frontmatter</th><td>14</td><td>15</td></tr><tr><th>Description quality</th><td>20</td><td>20</td></tr><tr><th>Body sections</th><td>20</td><td>20</td></tr><tr><th>Instruction quality</th><td>15</td><td>15</td></tr><tr><th>Scripts</th><td>10</td><td>10</td></tr><tr><th>Security &amp; safety</th><td>10</td><td>10</td></tr></tbody></table><p><strong>Checker exit code:</strong> 0 &nbsp; <strong>Checks:</strong> 24 passed, 0 failed, 1 warnings (25 total)</p></section><section><h2>Findings and SME decisions</h2><table><thead><tr><th>Finding</th><th>Priority</th><th>Decision</th><th>Implementation</th><th>Evidence</th><th>Proposed remediation</th><th>Expected outcome</th></tr></thead><tbody><tr><td>continuous-improvement-B1</td><td>P2</td><td>APPROVE</td><td>APPLIED</td><td>.claude/skills/continuous-improvement/SKILL.md:9</td><td>Add `## When to use` and state that the skill applies when an agent correction, recurring failure signal, or engineer fix should be logged or fed into the repository&#x27;s skills-improvement loop.</td><td>The body has a discoverable use boundary consistent with the description, and checker B1 passes.</td></tr><tr><td>continuous-improvement-B2</td><td>P3</td><td>APPROVE</td><td>APPLIED</td><td>.claude/skills/continuous-improvement/SKILL.md:9</td><td>Add `## Prerequisites` to identify the relevant correction signal, skill-area tag, and repository commands or artifacts needed before following the workflow.</td><td>Prerequisites are explicitly discoverable and checker B2 passes without changing the existing process.</td></tr><tr><td>continuous-improvement-B3</td><td>P2</td><td>APPROVE</td><td>APPLIED</td><td>.claude/skills/continuous-improvement/SKILL.md:15</td><td>Add `## Steps` and organize the existing logging, signal aggregation, fix learning, efficacy measurement, and changelog guidance under a numbered workflow without changing its technical rules.</td><td>The workflow has a discoverable numbered sequence and checker B3 passes.</td></tr><tr><td>continuous-improvement-B4</td><td>P2</td><td>APPROVE</td><td>APPLIED</td><td>.claude/skills/continuous-improvement/SKILL.md:111</td><td>Add `## Validation` with checks for recording the correction, using the expected signal inputs, preserving human approval gates, and measuring outcomes before publishing or retiring patterns.</td><td>The workflow&#x27;s verification criteria are explicit under a Validation heading and checker B4 passes.</td></tr><tr><td>continuous-improvement-B5</td><td>P3</td><td>APPROVE</td><td>APPLIED</td><td>.claude/skills/continuous-improvement/SKILL.md:119</td><td>Add `## Examples` with a minimal, repository-grounded correction logging example and a measured-signal-to-reviewed-proposal example, using only existing commands and paths.</td><td>Examples make the existing workflow concrete without inventing behavior, and checker B5 passes.</td></tr><tr><td>continuous-improvement-F6</td><td>P3</td><td>SKIP</td><td>NOT_AUTHORIZED</td><td>.claude/skills/continuous-improvement/SKILL.md:4</td><td>No safe target-only edit is recommended on current evidence. Preserve the Copilot `user-invocable` field and seek a rubric/checker-owner decision on its treatment; do not remove it unless the SME confirms that changing invocation behavior is acceptable.</td><td>Avoid breaking Copilot skill invocation. The F6 warning remains pending policy/checker alignment, so no score improvement is projected.</td></tr><tr><td>continuous-improvement-Q2</td><td>P3</td><td>APPROVE</td><td>APPLIED</td><td>.claude/skills/continuous-improvement/SKILL.md:15</td><td>Present the workflow from correction logging through signal aggregation, review, efficacy measurement, and human-approved retirement as a numbered list.</td><td>The skill contains a numbered workflow and checker Q2 passes.</td></tr></tbody></table></section><section><h2>Before-and-after comparison</h2><table><thead><tr><th>Skill</th><th>Baseline</th><th>Revised</th><th>Delta</th><th>Baseline grade</th><th>Revised grade</th></tr></thead><tbody><tr><td>continuous-improvement</td><td>78/100</td><td>99/100</td><td>21</td><td>B</td><td>A</td></tr></tbody></table><h3>Section comparison</h3><table><thead><tr><th>Skill</th><th>Section</th><th>Baseline</th><th>Revised</th><th>Delta</th></tr></thead><tbody><tr><td>continuous-improvement</td><td>Structure &amp; naming</td><td>10</td><td>10</td><td>0</td></tr><tr><td>continuous-improvement</td><td>Frontmatter</td><td>14</td><td>14</td><td>0</td></tr><tr><td>continuous-improvement</td><td>Description quality</td><td>20</td><td>20</td><td>0</td></tr><tr><td>continuous-improvement</td><td>Body sections</td><td>2</td><td>20</td><td>18</td></tr><tr><td>continuous-improvement</td><td>Instruction quality</td><td>12</td><td>15</td><td>3</td></tr><tr><td>continuous-improvement</td><td>Scripts</td><td>10</td><td>10</td><td>0</td></tr><tr><td>continuous-improvement</td><td>Security &amp; safety</td><td>10</td><td>10</td><td>0</td></tr></tbody></table></section><section class="source"><h2>Source Markdown report</h2><h1>Skill Assessment and Remediation: <code>continuous-improvement</code></h1>
+<table><thead><tr><th></th><th></th></tr></thead><tbody>
+<tr><td><strong>Target path</strong></td><td><code>.claude/skills/continuous-improvement</code></td></tr>
+<tr><td><strong>Assessed on</strong></td><td>2026-12-01</td></tr>
+<tr><td><strong>Checker / rubric</strong></td><td><code>check_skill.py</code> / <code>references/rubric.md</code></td></tr>
+<tr><td><strong>Acceptance benchmark</strong></td><td>Not supplied</td></tr>
+<tr><td><strong>Benchmark source</strong></td><td>Not supplied</td></tr>
+<tr><td><strong>Workflow stage</strong></td><td>Reassessment complete; final comparison pending</td></tr>
+</tbody></table>
+<h2>Baseline assessment</h2>
+<table><thead><tr><th></th><th></th></tr></thead><tbody>
+<tr><td><strong>Baseline score</strong></td><td><strong>78/100</strong></td></tr>
+<tr><td><strong>Baseline grade</strong></td><td><strong>B</strong></td></tr>
+<tr><td><strong>P1 / P2 / P3 findings</strong></td><td>0 / 3 / 4</td></tr>
+</tbody></table>
+<h3>Baseline checker execution</h3>
+<table><thead><tr><th>Detail</th><th>Result</th></tr></thead><tbody>
+<tr><td><strong>Command</strong></td><td><code>python .claude\skills\assess-skill\scripts\check_skill.py .claude\skills\continuous-improvement --json</code></td></tr>
+<tr><td><strong>Exit code</strong></td><td>1</td></tr>
+<tr><td><strong>Checks passed</strong></td><td>18</td></tr>
+<tr><td><strong>Checks failed</strong></td><td>6</td></tr>
+<tr><td><strong>Checks warned</strong></td><td>1</td></tr>
+<tr><td><strong>Preserved JSON output</strong></td><td><code>skills/continuous-improvement/attempts/20261201T184646Z-41d651a4/checker.json</code></td></tr>
+</tbody></table>
+<h2>Reassessment</h2>
+<table><thead><tr><th></th><th></th></tr></thead><tbody>
+<tr><td><strong>Revised measured score</strong></td><td><strong>99/100</strong></td></tr>
+<tr><td><strong>Revised measured grade</strong></td><td><strong>A</strong></td></tr>
+<tr><td><strong>Checker result</strong></td><td>Exit code 0; 0 failures; 1 warning</td></tr>
+</tbody></table>
+<p>The same checker and rubric were used for reassessment. It reported 24 checks passed, 0 failed, and 1 warning. F6 remains warned because <code>user-invocable</code> is preserved as directed.</p>
+<h3>Post-assessment checker results</h3>
+<table><thead><tr><th>Check</th><th>Status</th><th>Detail</th></tr></thead><tbody>
+<tr><td>S1</td><td>pass</td><td>SKILL.md exists</td></tr>
+<tr><td>S2</td><td>pass</td><td>Located under a recognised skills root</td></tr>
+<tr><td>S3</td><td>pass</td><td>Subfolders OK</td></tr>
+<tr><td>S4</td><td>pass</td><td>All supporting files are referenced</td></tr>
+<tr><td>F1</td><td>pass</td><td>Frontmatter found</td></tr>
+<tr><td>F2</td><td>pass</td><td>name = 'continuous-improvement'</td></tr>
+<tr><td>F3</td><td>pass</td><td>Name format OK</td></tr>
+<tr><td>F4</td><td>pass</td><td>name matches folder</td></tr>
+<tr><td>F5</td><td>pass</td><td>Description present</td></tr>
+<tr><td>F6</td><td>warn</td><td>Unknown key: <code>user-invocable</code></td></tr>
+<tr><td>D1</td><td>pass</td><td>Description length 294 (needs 50–1024)</td></tr>
+<tr><td>D2</td><td>pass</td><td>Has a 'when to use' clause</td></tr>
+<tr><td>B1</td><td>pass</td><td>'When to use' section present</td></tr>
+<tr><td>B2</td><td>pass</td><td>'Prerequisites' section present</td></tr>
+<tr><td>B3</td><td>pass</td><td>'Steps' section present</td></tr>
+<tr><td>B4</td><td>pass</td><td>'Validation' section present</td></tr>
+<tr><td>B5</td><td>pass</td><td>'Examples' section present</td></tr>
+<tr><td>B6</td><td>pass</td><td>'Conventions / rules' section present</td></tr>
+<tr><td>Q1</td><td>pass</td><td>162 lines (limit 500)</td></tr>
+<tr><td>Q2</td><td>pass</td><td>Numbered steps found</td></tr>
+<tr><td>Q3</td><td>pass</td><td>No vague filler</td></tr>
+<tr><td>X0</td><td>pass</td><td>No scripts/ folder; manually judged whether automation is needed</td></tr>
+<tr><td>C1</td><td>pass</td><td>No secret-like strings</td></tr>
+<tr><td>C2</td><td>pass</td><td>No unguarded destructive commands</td></tr>
+<tr><td>C3</td><td>pass</td><td>Does not bypass checks</td></tr>
+</tbody></table>
+<h3>Baseline versus revised section scores</h3>
+<table><thead><tr><th>#</th><th>Section</th><th>Baseline</th><th>Revised</th><th>Change</th></tr></thead><tbody>
+<tr><td>1</td><td>Structure &amp; naming</td><td>10</td><td>10</td><td>0</td></tr>
+<tr><td>2</td><td>Frontmatter</td><td>14</td><td>14</td><td>0</td></tr>
+<tr><td>3</td><td>Description quality</td><td>20</td><td>20</td><td>0</td></tr>
+<tr><td>4</td><td>Body sections</td><td>2</td><td>20</td><td>+18</td></tr>
+<tr><td>5</td><td>Instruction quality</td><td>12</td><td>15</td><td>+3</td></tr>
+<tr><td>6</td><td>Scripts</td><td>10</td><td>10</td><td>0</td></tr>
+<tr><td>7</td><td>Security &amp; safety</td><td>10</td><td>10</td><td>0</td></tr>
+<tr><td></td><td><strong>Total</strong></td><td><strong>78</strong></td><td><strong>99</strong></td><td><strong>+21</strong></td></tr>
+<tr><td></td><td><strong>Grade</strong></td><td><strong>B</strong></td><td><strong>A</strong></td><td></td></tr>
+</tbody></table>
+<h3>Findings and evidence</h3>
+<table><thead><tr><th>Check</th><th>Status</th><th>Evidence</th><th>Score impact</th></tr></thead><tbody>
+<tr><td>F6</td><td>warn</td><td><code>.claude/skills/continuous-improvement/SKILL.md:4</code> — <code>user-invocable: true</code> remains preserved.</td><td>-1</td></tr>
+</tbody></table>
+<h4>Finding comparison</h4>
+<table><thead><tr><th>Finding</th><th>Baseline status</th><th>Revised status</th><th>Notes</th></tr></thead><tbody>
+<tr><td>continuous-improvement-F6</td><td>warn</td><td>Unresolved / skipped</td><td>Copilot metadata was preserved; warning remains.</td></tr>
+<tr><td>continuous-improvement-B1</td><td>fail</td><td>Resolved</td><td><code>## When to use</code> added; checker B1 passes.</td></tr>
+<tr><td>continuous-improvement-B2</td><td>fail</td><td>Resolved</td><td><code>## Prerequisites</code> added; checker B2 passes.</td></tr>
+<tr><td>continuous-improvement-B3</td><td>fail</td><td>Resolved</td><td>Existing workflow is organized under <code>## Steps</code>; checker B3 passes.</td></tr>
+<tr><td>continuous-improvement-B4</td><td>fail</td><td>Resolved</td><td><code>## Validation</code> added; checker B4 passes.</td></tr>
+<tr><td>continuous-improvement-B5</td><td>fail</td><td>Resolved</td><td><code>## Examples</code> added with existing commands and paths; checker B5 passes.</td></tr>
+<tr><td>continuous-improvement-Q2</td><td>fail</td><td>Resolved</td><td>Workflow is numbered; checker Q2 passes.</td></tr>
+</tbody></table>
+<h2>Remediation proposals</h2>
+<p>These are the preserved baseline proposals; reassessment created no new findings.</p>
+<table><thead><tr><th>Finding</th><th>Priority</th><th>Reason</th><th>Proposed change</th><th>Expected outcome</th><th>Projected score effect</th></tr></thead><tbody>
+<tr><td>continuous-improvement-F6</td><td>P3</td><td>The checker warns on Copilot metadata; removing it could impair invocation.</td><td>No safe target-only edit is recommended on current evidence. Preserve the Copilot <code>user-invocable</code> field and seek a rubric/checker-owner decision on its treatment; do not remove it unless the SME confirms that changing invocation behavior is acceptable.</td><td>Avoid breaking Copilot skill invocation. The F6 warning remains pending policy/checker alignment, so no score improvement is projected.</td><td>+0</td></tr>
+<tr><td>continuous-improvement-B1</td><td>P2</td><td>The loop lacks a discoverable use boundary in its body.</td><td>Add <code>## When to use</code> and state that the skill applies when an agent correction, recurring failure signal, or engineer fix should be logged or fed into the repository's skills-improvement loop.</td><td>The body has a discoverable use boundary consistent with the description, and checker B1 passes.</td><td>+4</td></tr>
+<tr><td>continuous-improvement-B2</td><td>P3</td><td>Required inputs are not grouped under a prerequisite heading.</td><td>Add <code>## Prerequisites</code> to identify the relevant correction signal, skill-area tag, and repository commands or artifacts needed before following the workflow.</td><td>Prerequisites are explicitly discoverable and checker B2 passes without changing the existing process.</td><td>+3</td></tr>
+<tr><td>continuous-improvement-B3</td><td>P2</td><td>The workflow lacks a numbered Steps section.</td><td>Add <code>## Steps</code> and organize the existing logging, signal aggregation, fix learning, efficacy measurement, and changelog guidance under a numbered workflow without changing its technical rules.</td><td>The workflow has a discoverable numbered sequence and checker B3 passes.</td><td>+5</td></tr>
+<tr><td>continuous-improvement-B4</td><td>P2</td><td>Verification and approval checks lack a Validation heading.</td><td>Add <code>## Validation</code> with checks for recording the correction, using the expected signal inputs, preserving human approval gates, and measuring outcomes before publishing or retiring patterns.</td><td>The workflow's verification criteria are explicit under a Validation heading and checker B4 passes.</td><td>+4</td></tr>
+<tr><td>continuous-improvement-B5</td><td>P3</td><td>The body has no Examples section.</td><td>Add <code>## Examples</code> with a minimal, repository-grounded correction logging example and a measured-signal-to-reviewed-proposal example, using only existing commands and paths.</td><td>Examples make the existing workflow concrete without inventing behavior, and checker B5 passes.</td><td>+2</td></tr>
+<tr><td>continuous-improvement-Q2</td><td>P3</td><td>Guidance is topic-organized rather than a numbered procedure.</td><td>Present the workflow from correction logging through signal aggregation, review, efficacy measurement, and human-approved retirement as a numbered list.</td><td>The skill contains a numbered workflow and checker Q2 passes.</td><td>+3</td></tr>
+</tbody></table>
+<h2>SME decisions</h2>
+<table><thead><tr><th>Finding</th><th>Decision</th><th>SME rationale / custom solution</th><th>Explicit approval of custom solution</th></tr></thead><tbody>
+<tr><td>continuous-improvement-F6</td><td>Skip</td><td>Not provided</td><td>N/A</td></tr>
+<tr><td>continuous-improvement-B1</td><td>Approve</td><td>Not provided</td><td>N/A</td></tr>
+<tr><td>continuous-improvement-B2</td><td>Approve</td><td>Not provided</td><td>N/A</td></tr>
+<tr><td>continuous-improvement-B3</td><td>Approve</td><td>Not provided</td><td>N/A</td></tr>
+<tr><td>continuous-improvement-B4</td><td>Approve</td><td>Not provided</td><td>N/A</td></tr>
+<tr><td>continuous-improvement-B5</td><td>Approve</td><td>Not provided</td><td>N/A</td></tr>
+<tr><td>continuous-improvement-Q2</td><td>Approve</td><td>Not provided</td><td>N/A</td></tr>
+</tbody></table>
+<h2>Approved implementation</h2>
+<table><thead><tr><th>Finding</th><th>Approved solution</th><th>SME approval recorded</th><th>Changed path(s)</th><th>Implementation result</th></tr></thead><tbody>
+<tr><td>continuous-improvement-B1</td><td>Add <code>## When to use</code> with a clear trigger boundary.</td><td>Decision and exact plan-set hash explicitly approved.</td><td><code>.claude/skills/continuous-improvement/SKILL.md</code></td><td>Applied.</td></tr>
+<tr><td>continuous-improvement-B2</td><td>Add prerequisites for relevant signals, tags, commands/artifacts, and human approval.</td><td>Decision and exact plan-set hash explicitly approved.</td><td><code>.claude/skills/continuous-improvement/SKILL.md</code></td><td>Applied.</td></tr>
+<tr><td>continuous-improvement-B3</td><td>Organize existing process guidance under <code>## Steps</code> as a numbered workflow.</td><td>Decision and exact plan-set hash explicitly approved.</td><td><code>.claude/skills/continuous-improvement/SKILL.md</code></td><td>Applied.</td></tr>
+<tr><td>continuous-improvement-B4</td><td>Add validation checks reflecting the existing signal, review, and approval process.</td><td>Decision and exact plan-set hash explicitly approved.</td><td><code>.claude/skills/continuous-improvement/SKILL.md</code></td><td>Applied.</td></tr>
+<tr><td>continuous-improvement-B5</td><td>Add examples using existing commands and repository paths.</td><td>Decision and exact plan-set hash explicitly approved.</td><td><code>.claude/skills/continuous-improvement/SKILL.md</code></td><td>Applied.</td></tr>
+<tr><td>continuous-improvement-Q2</td><td>Make the procedure an imperative numbered list with existing commands and approval constraints.</td><td>Decision and exact plan-set hash explicitly approved.</td><td><code>.claude/skills/continuous-improvement/SKILL.md</code></td><td>Applied.</td></tr>
+</tbody></table>
+<h3>Not implemented</h3>
+<table><thead><tr><th>Finding</th><th>Status</th><th>Reason left unchanged</th></tr></thead><tbody>
+<tr><td>continuous-improvement-F6</td><td>Skipped</td><td>The SME directed preserving <code>user-invocable</code>; no metadata change was authorized.</td></tr>
+</tbody></table>
+<h2>Projected scores (not measured results)</h2>
+<p>Historical baseline scenarios: P1-only proposal scenario <strong>78/100</strong> · P1 + P2 proposal scenario <strong>91/100</strong> · All score-recovering proposals scenario <strong>99/100</strong>. The revised measured score is <strong>99/100</strong>; historical projections are not substituted for the measured result.</p>
+<h2>Acceptance</h2>
+<ul>
+<li><strong>SME-supplied benchmark:</strong> Not supplied</li>
+<li><strong>Acceptance status:</strong> Pending - no benchmark supplied</li>
+<li><strong>Basis:</strong> No acceptance benchmark was provided. The score and grade do not establish acceptance.</li>
+</ul></section></main></body></html>

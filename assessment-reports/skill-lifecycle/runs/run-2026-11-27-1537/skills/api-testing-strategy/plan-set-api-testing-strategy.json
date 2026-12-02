@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "runId": "run-2026-11-27-1537",
+  "skillId": "api-testing-strategy",
+  "plans": [
+    {
+      "findingId": "api-testing-strategy-B2",
+      "changePlan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B2.json",
+      "planSha256": "43d10aa1814902e9caba05d4ede1b6e908f0173716603c357fc6b54eccb9cb0c"
+    },
+    {
+      "findingId": "api-testing-strategy-B3",
+      "changePlan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B3.json",
+      "planSha256": "768f16d4c74c07e1a512c975b4a580ebdf4d8f2cd25b02401b0df9d62c20fc73"
+    },
+    {
+      "findingId": "api-testing-strategy-B5",
+      "changePlan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B5.json",
+      "planSha256": "0904ec65ef98765891cc90e5971d534e5a4bfbcc118d3aea05769e7431860f8c"
+    },
+    {
+      "findingId": "api-testing-strategy-B6",
+      "changePlan": "skills/api-testing-strategy/change-plan-api-testing-strategy-B6.json",
+      "planSha256": "782336af5e26c47e142ee53af3cd94d95cbab45c8f0cc5a769b6e5297fd32926"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "skillId": "assertion-strategy",
+  "decisions": [
+    {"findingId": "assertion-strategy-F6", "decision": "SKIP", "rationale": "not provided"},
+    {"findingId": "assertion-strategy-B1", "decision": "APPROVE", "rationale": "not provided"},
+    {"findingId": "assertion-strategy-B2", "decision": "APPROVE", "rationale": "not provided"},
+    {"findingId": "assertion-strategy-B3", "decision": "APPROVE", "rationale": "not provided"},
+    {"findingId": "assertion-strategy-B4", "decision": "APPROVE", "rationale": "not provided"},
+    {"findingId": "assertion-strategy-B5", "decision": "APPROVE", "rationale": "not provided"},
+    {"findingId": "assertion-strategy-B6", "decision": "APPROVE", "rationale": "not provided"},
+    {"findingId": "assertion-strategy-Q2", "decision": "APPROVE", "rationale": "not provided"},
+    {"findingId": "assertion-strategy-QM3", "decision": "APPROVE", "rationale": "not provided"}
+  ]
+}

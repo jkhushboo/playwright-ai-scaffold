@@ -1,0 +1,13 @@
+{
+  "command": [
+    "C:\\Users\\dell\\AppData\\Local\\Programs\\Python\\Python315\\python.exe",
+    "C:\\Users\\dell\\Documents\\playwright-ai-scaffold\\.claude\\skills\\assess-skill\\scripts\\check_skill.py",
+    "C:\\Users\\dell\\Documents\\playwright-ai-scaffold\\.claude\\skills\\assertion-strategy",
+    "--json"
+  ],
+  "startedAt": "2026-12-01T13:15:00Z",
+  "finishedAt": "2026-12-01T13:15:00Z",
+  "exitCode": 0,
+  "failureCount": 0,
+  "warningCount": 1
+}
